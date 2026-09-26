@@ -163,6 +163,7 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         all_val_preds = []
         all_val_labels = []
         num_val_batches = 0
+        num_val_batches_with_loss = 0
 
         with torch.no_grad():
             for batch_X, batch_y in val_loader:
@@ -172,16 +173,27 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                 # Forward pass
                 embedding, normalized_embedding, distances, min_distances_per_class = model(batch_X)
 
-                # Compute losses
-                class_loss = classification_loss(min_distances_per_class, batch_y, class_weights)
-                compact_loss = compactness_loss(normalized_embedding, batch_y,
-                                                model.prototype_layer, model.num_classes)
-                loss = class_loss + lambda_compact * compact_loss
+                # Determine known samples in this batch
+                known_mask = batch_y != model.unknown_class_index
+                if known_mask.any():
+                    # Compute losses only on known samples
+                    class_loss = classification_loss(min_distances_per_class[known_mask], batch_y[known_mask], class_weights)
+                    compact_loss = compactness_loss(normalized_embedding[known_mask], batch_y[known_mask],
+                                                    model.prototype_layer, model.num_classes)
+                    loss = class_loss + lambda_compact * compact_loss
 
-                # Accumulate losses
-                val_loss += loss.item()
-                val_class_loss += class_loss.item()
-                val_compact_loss += compact_loss.item()
+                    # Accumulate losses
+                    val_loss += loss.item()
+                    val_class_loss += class_loss.item()
+                    val_compact_loss += compact_loss.item()
+                    num_val_batches_with_loss += 1
+                else:
+                    # No known samples in this batch: set loss to zero (so we don't have undefined variables)
+                    loss = torch.tensor(0.0, device=device)
+                    class_loss = torch.tensor(0.0, device=device)
+                    compact_loss = torch.tensor(0.0, device=device)
+
+                # Still count batch for num_val_batches (for averaging later if needed, but we'll use num_val_batches_with_loss for loss averaging)
                 num_val_batches += 1
 
                 # Get predictions for metrics
@@ -190,9 +202,9 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                 all_val_labels.append(batch_y.cpu())
 
         # Average validation losses
-        avg_val_loss = val_loss / num_val_batches if num_val_batches > 0 else 0.0
-        avg_val_class_loss = val_class_loss / num_val_batches if num_val_batches > 0 else 0.0
-        avg_val_compact_loss = val_compact_loss / num_val_batches if num_val_batches > 0 else 0.0
+        avg_val_loss = val_loss / num_val_batches_with_loss if num_val_batches_with_loss > 0 else 0.0
+        avg_val_class_loss = val_class_loss / num_val_batches_with_loss if num_val_batches_with_loss > 0 else 0.0
+        avg_val_compact_loss = val_compact_loss / num_val_batches_with_loss if num_val_batches_with_loss > 0 else 0.0
 
         # Compute validation metrics
         if len(all_val_preds) > 0:

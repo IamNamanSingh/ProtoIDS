@@ -13,3 +13,4 @@ __pycache__/
 .claude/
 .gemini/
 .basemem.code.db
+experiments/processed/
