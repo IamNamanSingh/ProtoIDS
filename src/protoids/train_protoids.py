@@ -12,12 +12,13 @@ import numpy as np
 import json
 import time
 import argparse
+import joblib
 from typing import Dict, Tuple, Optional
 from sklearn.metrics import (
     accuracy_score, f1_score, precision_score, recall_score,
     matthews_corrcoef, roc_auc_score, average_precision_score
 )
-from protoids.dataset import create_data_loaders, CICIoT2023ProtoIDSDataset
+from protoids.dataset import create_data_loaders, MemmapDataset
 from protoids.protoids_model import ProtoIDS
 from protoids.training import train_protoids
 from torch.utils.data import DataLoader
@@ -203,14 +204,14 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
             )
 
             unknown_preds.append(predicted_classes.cpu())
-            # Create labels where unknown class is num_classes
-            unknown_labels.append(torch.full_like(batch_y, model.num_classes).cpu())
+            # Create labels where unknown class is model.unknown_class_index
+            unknown_labels.append(torch.full_like(batch_y, model.unknown_class_index).cpu())
 
     unknown_preds = torch.cat(unknown_preds).numpy()
     unknown_labels = torch.cat(unknown_labels).numpy()
 
     # Compute known-class metrics (only considering samples predicted as known)
-    known_mask = known_preds != model.num_classes
+    known_mask = known_preds != model.unknown_class_index
     if np.sum(known_mask) > 0:
         known_accuracy = accuracy_score(
             known_labels_thresh[known_mask],
@@ -232,8 +233,10 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
         known_recall = 0.0
 
     # Compute unknown detection metrics
-    # Known samples: label < num_classes, Predicted known: pred < num_classes
-    # Unknown samples: label == num_classes, Predicted unknown: pred == num_classes
+    # Known samples: label < model.unknown_class_index (since unknown class index is exactly num_known_classes)
+    # Predicted known: pred < model.unknown_class_index
+    # Unknown samples: label == model.unknown_class_index
+    # Predicted unknown: pred == model.unknown_class_index
 
     # Combine known and unknown data for overall metrics
     all_labels = np.concatenate([known_labels_thresh, unknown_labels])
@@ -248,8 +251,8 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
     # False negatives: known samples incorrectly predicted as unknown
     # True positives: unknown samples correctly predicted as unknown
 
-    y_true_binary = (all_labels == model.num_classes).astype(int)  # 1 = unknown, 0 = known
-    y_pred_binary = (all_preds == model.num_classes).astype(int)   # 1 = predicted unknown, 0 = predicted known
+    y_true_binary = (all_labels == model.unknown_class_index).astype(int)  # 1 = unknown, 0 = known
+    y_pred_binary = (all_preds == model.unknown_class_index).astype(int)   # 1 = predicted unknown, 0 = predicted known
 
     from sklearn.metrics import confusion_matrix
     tn, fp, fn, tp = confusion_matrix(y_true_binary, y_pred_binary).ravel()
@@ -375,7 +378,7 @@ def main():
     os.makedirs(model_save_dir, exist_ok=True)
     os.makedirs(results_save_dir, exist_ok=True)
 
-    # Create data loaders (with optional true open-set withholding)
+    # Determine withheld classes for open-set
     withheld_for_train = None
     open_set = False
     scaler_save_dir = None
@@ -392,7 +395,9 @@ def main():
         scaler_save_dir = f'experiments/results/{args.experiment_name}'
         # For open-set, we do not use the development subset to avoid leakage
         development_subset_path = None
+
     print("Loading data...")
+    load_start = time.time()
     train_loader, val_loader, test_loader, num_classes, input_dim = create_data_loaders(
         data_dir=data_dir,
         batch_size=args.batch_size,
@@ -402,6 +407,9 @@ def main():
         open_set=open_set,
         scaler_save_dir=scaler_save_dir
     )
+    load_end = time.time()
+    print(f"Data loading took {load_end - load_start:.2f} seconds.")
+    print(f"After data loading, train_loader length: {len(train_loader)}")
 
     print(f"Dataset loaded:")
     print(f"  - Number of classes: {num_classes}")
@@ -410,11 +418,38 @@ def main():
     print(f"  - Validation batches: {len(val_loader)}")
     print(f"  - Test batches: {len(test_loader)}")
 
+    # Determine unknown class index for open-set
+    unknown_class_index = None
+    if open_set:
+        # Retrieve from the training dataset (which is our MemmapDataset)
+        unknown_class_index = train_loader.dataset.get_unknown_class_index()
+        print(f"Unknown class index: {unknown_class_index}")
+
+    # Log scaler n_samples_seen_ and unknown counts
+    if open_set and scaler_save_dir:
+        scaler_path = os.path.join(scaler_save_dir, 'ciciot_preprocessor.joblib')
+        if os.path.exists(scaler_path):
+            scaler = joblib.load(scaler_path)
+            print(f"Scaler n_samples_seen_: {scaler.n_samples_seen_}")
+        else:
+            print("WARNING: Scaler not found.")
+
+    if open_set:
+        unknown_idx = train_loader.dataset.get_unknown_class_index()
+        if unknown_idx is not None:
+            # Count unknown samples in each dataset (using memmap)
+            train_unknown = np.count_nonzero(train_loader.dataset.labels == unknown_idx)
+            val_unknown = np.count_nonzero(val_loader.dataset.labels == unknown_idx)
+            test_unknown = np.count_nonzero(test_loader.dataset.labels == unknown_idx)
+            print(f"Unknown samples in training: {train_unknown}")
+            print(f"Unknown samples in validation: {val_unknown}")
+            print(f"Unknown samples in test: {test_unknown}")
+
     # Get class weights if requested
     class_weights = None
     if args.class_weights:
         # Create a temporary dataset to compute class weights (respect withholding)
-        temp_dataset = CICIoT2023ProtoIDSDataset(
+        temp_dataset = MemmapDataset(
             data_dir=data_dir,
             split='train',
             artifact_dir=artifact_dir,
@@ -435,7 +470,8 @@ def main():
             num_classes=num_classes,
             embedding_dim=args.embedding_dim,
             num_prototypes_per_class=args.num_prototypes,
-            dropout_rate=args.dropout_rate
+            dropout_rate=args.dropout_rate,
+            unknown_class_index=unknown_class_index
         )
         print(f"Model architecture:")
         print(f"  - Encoder: {input_dim} -> 128 -> BatchNorm -> ReLU -> Dropout({args.dropout_rate}) -> 64 -> ReLU -> {args.embedding_dim} -> L2 norm")
@@ -447,8 +483,6 @@ def main():
             ae_ckpt = torch.load(args.ae_init, map_location='cpu')
             model.encoder.load_state_dict(ae_ckpt['encoder_state'])
             print(f"    AE encoder loaded (train MSE 0.020 val 0.0033 pretrain)")
-
-
 
         # Initialize prototypes using K-means on training data
         print(f"\nInitializing prototypes using K-means on training data...")
@@ -485,7 +519,8 @@ def main():
             learning_rate=args.learning_rate,
             lambda_compact=args.lambda_compact,
             class_weights=class_weights,
-            verbose=True
+            verbose=True,
+            checkpoint_dir=model_save_dir
         )
 
         training_time = time.time() - start_time
@@ -500,7 +535,8 @@ def main():
                 'num_classes': num_classes,
                 'embedding_dim': args.embedding_dim,
                 'num_prototypes_per_class': args.num_prototypes,
-                'dropout_rate': args.dropout_rate
+                'dropout_rate': args.dropout_rate,
+                'unknown_class_index': unknown_class_index
             },
             'training_history': training_history,
             'experiment_id': experiment_id
@@ -524,7 +560,8 @@ def main():
             num_classes=checkpoint['protoids_args']['num_classes'],
             embedding_dim=checkpoint['protoids_args']['embedding_dim'],
             num_prototypes_per_class=checkpoint['protoids_args']['num_prototypes_per_class'],
-            dropout_rate=checkpoint['protoids_args']['dropout_rate']
+            dropout_rate=checkpoint['protoids_args']['dropout_rate'],
+            unknown_class_index=checkpoint['protoids_args'].get('unknown_class_index', None)
         )
         model.load_state_dict(checkpoint['model_state_dict'])
         model.to(device)
@@ -557,18 +594,11 @@ def main():
     print(f"  - MCC: {test_metrics['mcc']:.4f}")
 
     # Save closed-set results
-    closed_set_results = {
-        'validation': val_metrics,
-        'test': test_metrics
-    }
-
     closed_set_path = os.path.join(results_save_dir, 'closed_set_results.json')
     with open(closed_set_path, 'w') as f:
-        json.dump(closed_set_results, f, indent=2)
+        json.dump({'validation': val_metrics, 'test': test_metrics}, f, indent=2)
 
     # Run open-set evaluation
-    # For open-set, we need to withhold specific classes from training
-    # As specified: withhold MITM-ArpSpoofing, VulnerabilityScan, DictionaryBruteForce
     print(f"\nSetting up open-set evaluation...")
     print(f"Withholding classes: MITM-ArpSpoofing, VulnerabilityScan, DictionaryBruteForce")
 
@@ -601,7 +631,7 @@ def main():
 
     # We'll create temporary data loaders for this purpose
     # First, let's get the validation dataset
-    val_dataset = CICIoT2023ProtoIDSDataset(
+    val_dataset = MemmapDataset(
         data_dir=data_dir,
         split='validation',
         artifact_dir=artifact_dir
@@ -651,7 +681,7 @@ def main():
         threshold_percentile=90  # Use 90th percentile as threshold
     )
 
-    print(f"Open-set Evaluation Results:")
+    print(f"Open-set Validation Results:")
     print(f"  - Known Accuracy: {open_set_metrics['known_accuracy']:.4f}")
     print(f"  - Known Macro F1: {open_set_metrics['known_macro_f1']:.4f}")
     print(f"  - Known Recall: {open_set_metrics['known_recall']:.4f}")
@@ -673,7 +703,7 @@ def main():
     print(f"\nSetting up open-set evaluation on test set...")
     # We'll use the same withheld class indices as before
     # Load test dataset
-    test_dataset = CICIoT2023ProtoIDSDataset(
+    test_dataset = MemmapDataset(
         data_dir=data_dir,
         split='test',
         artifact_dir=artifact_dir
@@ -796,4 +826,9 @@ def main():
     print(f"Model saved to {model_save_dir}")
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as e:
+        print(f"ERROR: {e}")
+        import traceback
+        traceback.print_exc()

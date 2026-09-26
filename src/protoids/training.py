@@ -73,7 +73,7 @@ def classification_loss(distances_per_class, labels, weighting=None):
 
 def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                    learning_rate=0.001, lambda_compact=0.1,
-                   class_weights=None, verbose=True):
+                   class_weights=None, verbose=True, checkpoint_dir=None):
     """
     Train the ProtoIDS model.
 
@@ -87,6 +87,7 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         lambda_compact: Weight for compactness loss (default: 0.1)
         class_weights: Optional tensor of class weights for weighted loss
         verbose: Whether to print training progress
+        checkpoint_dir: Directory to save checkpoints (if None, no checkpoint saved)
 
     Returns:
         training_history: Dictionary containing training and validation metrics
@@ -109,12 +110,15 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         'val_loss': [],
         'val_accuracy': [],
         'val_macro_f1': [],
-        'learning_rates': []
+        'learning_rates': [],
+        'epoch_times': [],
+        'peak_memory_mb': [] if device.type == 'cuda' else None
     }
 
     best_val_loss = float('inf')
 
     for epoch in range(num_epochs):
+        epoch_start = time.time()
         # Training phase
         model.train()
         train_loss = 0.0
@@ -210,6 +214,16 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         scheduler.step(avg_val_loss)
         current_lr = optimizer.param_groups[0]['lr']
 
+        epoch_end = time.time()
+        epoch_duration = epoch_end - epoch_start
+
+        # Peak memory
+        peak_mem = None
+        if device.type == 'cuda':
+            peak_mem = torch.cuda.max_memory_allocated(device) / 1024 / 1024  # MB
+            # Reset peak memory stats for next epoch
+            torch.cuda.reset_peak_memory_stats(device)
+
         # Store history
         training_history['train_loss'].append(avg_train_loss)
         training_history['train_class_loss'].append(avg_train_class_loss)
@@ -218,20 +232,41 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         training_history['val_accuracy'].append(val_accuracy)
         training_history['val_macro_f1'].append(val_macro_f1)
         training_history['learning_rates'].append(current_lr)
+        training_history['epoch_times'].append(epoch_duration)
+        if device.type == 'cuda':
+            training_history['peak_memory_mb'].append(peak_mem)
 
         # Print progress
         if verbose and (epoch % 10 == 0 or epoch == num_epochs - 1):
+            mem_str = f' | Peak Mem: {peak_mem:.1f} MB' if peak_mem is not None else ''
             print(f'Epoch {epoch:3d} | '
                   f'Train Loss: {avg_train_loss:.4f} (Class: {avg_train_class_loss:.4f}, '
                   f'Compact: {avg_train_compact_loss:.4f}) | '
                   f'Val Loss: {avg_val_loss:.4f} | '
                   f'Val Acc: {val_accuracy:.4f} | '
                   f'Val Macro F1: {val_macro_f1:.4f} | '
-                  f'LR: {current_lr:.6f}')
+                  f'LR: {current_lr:.6f} | '
+                  f'Epoch Time: {epoch_duration:.1f}s{mem_str}')
 
-        # Save best model
-        if avg_val_loss < best_val_loss:
+        # Save best model checkpoint
+        if checkpoint_dir is not None and avg_val_loss < best_val_loss:
             best_val_loss = avg_val_loss
-            # Note: Model saving is handled in the main training script
+            checkpoint_path = os.path.join(checkpoint_dir, 'best_model.pth')
+            torch.save({
+                'epoch': epoch,
+                'model_state_dict': model.state_dict(),
+                'optimizer_state_dict': optimizer.state_dict(),
+                'val_loss': avg_val_loss,
+                'protoids_args': {
+                    'input_dim': model.input_dim,
+                    'num_classes': model.num_classes,
+                    'embedding_dim': model.embedding_dim,
+                    'num_prototypes_per_class': model.num_prototypes_per_class,
+                    'dropout_rate': model.dropout_rate,
+                    'unknown_class_index': model.unknown_class_index
+                }
+            }, checkpoint_path)
+            if verbose:
+                print(f"  --> Saved best model checkpoint to {checkpoint_path}")
 
     return training_history
