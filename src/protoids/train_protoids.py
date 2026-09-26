@@ -631,16 +631,15 @@ def main():
 
     # We'll create temporary data loaders for this purpose
     # First, let's get the validation dataset
-    val_dataset = MemmapDataset(
-        data_dir=data_dir,
-        split='validation',
-        artifact_dir=artifact_dir
-    )
+    # Reuse the already-created processed validation dataset.
+    # With true open-set preprocessing, withheld samples are already mapped
+    # to model.unknown_class_index.
+    val_dataset = val_loader.dataset
+    val_labels_array = val_dataset.labels
 
-    # Get indices for known and unknown samples in validation set
-    val_labels_array = val_dataset.y_multi
-    known_mask = np.isin(val_labels_array, withheld_class_indices, invert=True)
-    unknown_mask = np.isin(val_labels_array, withheld_class_indices)
+    unknown_class_index = model.unknown_class_index
+    known_mask = val_labels_array != unknown_class_index
+    unknown_mask = val_labels_array == unknown_class_index
 
     known_indices = np.where(known_mask)[0]
     unknown_indices = np.where(unknown_mask)[0]
@@ -702,16 +701,15 @@ def main():
     # Run open-set evaluation on test set
     print(f"\nSetting up open-set evaluation on test set...")
     # We'll use the same withheld class indices as before
-    # Load test dataset
-    test_dataset = MemmapDataset(
-        data_dir=data_dir,
-        split='test',
-        artifact_dir=artifact_dir
-    )
-    # Get indices for known and unknown samples in test set
-    test_labels_array = test_dataset.y_multi
-    known_mask_test = np.isin(test_labels_array, withheld_class_indices, invert=True)
-    unknown_mask_test = np.isin(test_labels_array, withheld_class_indices)
+    # Reuse the already-created processed test dataset.
+    # With true open-set preprocessing, withheld samples are already mapped
+    # to model.unknown_class_index.
+    test_dataset = test_loader.dataset
+    test_labels_array = test_dataset.labels
+
+    unknown_class_index = model.unknown_class_index
+    known_mask_test = test_labels_array != unknown_class_index
+    unknown_mask_test = test_labels_array == unknown_class_index
 
     known_indices_test = np.where(known_mask_test)[0]
     unknown_indices_test = np.where(unknown_mask_test)[0]
