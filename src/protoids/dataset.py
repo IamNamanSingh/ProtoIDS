@@ -332,10 +332,8 @@ def create_data_loaders(data_dir: str, batch_size: int = 256,
     for chunk_df in pd.read_csv(test_csv_path, chunksize=chunk_size, usecols=feature_cols + ['label']):
         y_chunk_raw = chunk_df['label'].values
         y_chunk_orig = np.vectorize(lambda x: label_mapping_orig['multiclass']['label_to_int'].get(x, -1))(y_chunk_raw)
-        if withheld_classes is not None and len(withheld_classes) > 0:
-            mask = (~np.isin(y_chunk_orig, withheld_classes)) & (y_chunk_orig != -1)
-        else:
-            mask = (y_chunk_orig != -1)
+        # For test, keep all valid labels (including withheld classes)
+        mask = (y_chunk_orig != -1)
         num_test_samples += np.sum(mask)
 
     # Create memmap arrays for test data
