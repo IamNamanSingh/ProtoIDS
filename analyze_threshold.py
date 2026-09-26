@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""
+Standalone script to analyze ProtoIDS threshold operating point.
+Loads saved model and validation data, sweeps threshold, computes metrics.
+DOES NOT modify any source files or experiment results.
+"""
+
+import argparse
+import os
+import sys
+import torch
+import numpy as np
+from sklearn.metrics import f1_score, roc_auc_score, average_precision_score
+import json
+
+# Add project root to path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from protoids.dataset import create_data_loaders
+from protoids.protoids_model import ProtoIDS
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description='Analyze ProtoIDS threshold operating point on validation set'
+    )
+    # Arguments must match those used in the original experiment
+    parser.add_argument('--experiment_name', type=str, default='protoids_v1',
+                       help='Experiment name (matches model/results directories)')
+    parser.add_argument('--withhold_open_set', action='store_true',
+                       help='True open-set: withhold MITM/VulnScan/BruteForce from TRAINING')
+    parser.add_argument('--batch_size', type=int, default=256,
+                       help='Batch size for data loading')
+    parser.add_argument('--embedding_dim', type=int, default=32,
+                       help='Dimension of embedding space')
+    parser.add_argument('--num_prototypes', type=int, default=3,
+                       help='Number of prototypes per class')
+    parser.add_argument('--dropout_rate', type=float, default=0.2,
+                       help='Dropout rate in encoder')
+    parser.add_argument('--lambda_compact', type=float, default=0.1,
+                       help='Weight for compactness loss')
+    parser.add_argument('--device', type=str, default='cpu',
+                       help='Device to use (cpu or cuda)')
+    parser.add_argument('--seed', type=int, default=42,
+                       help='Random seed')
+    parser.add_argument('--ae_init', type=str, default='',
+                       help='Path to ae_pretrain.pth for encoder init')
+    parser.add_argument('--full_data', action='store_true',
+                       help='Use full 5.5M CICIOT23 train (not 235k dev parquet)')
+    parser.add_argument('--threshold_steps', type=int, default=1000,
+                       help='Number of threshold steps to sweep')
+    parser.add_argument('--threshold_min', type=float, default=None,
+                       help='Minimum threshold for sweep (auto-computed if None)')
+    parser.add_argument('--threshold_max', type=float, default=None,
+                       help='Maximum threshold for sweep (auto-computed if None)')
+    return parser.parse_args()
+
+def main():
+    args = parse_args()
+
+    # Setup identical to train_protoids.py
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(args.seed)
+
+    device = torch.device(args.device if torch.cuda.is_available() else 'cpu')
+    print(f"Using device: {device}")
+
+    # Paths (must match train_protoids.py)
+    data_dir = 'CICIOT23'
+    artifact_dir = 'results/baselines'
+    development_subset_path = None if args.full_data else 'experiments/data/ciciot_dev.parquet'
+    model_save_dir = f'experiments/models/{args.experiment_name}'
+    results_save_dir = f'experiments/results/{args.experiment_name}'
+
+    # Determine withheld classes (same logic as train_protoids.py)
+    withheld_for_train = None
+    open_set = False
+    if args.withhold_open_set:
+        import json as _json
+        _lm_path = os.path.join(artifact_dir, 'ciciot_label_mapping.json')
+        with open(_lm_path) as _f: _lm = _json.load(_f)
+        _l2i = _lm['multiclass']['label_to_int']
+        withheld_names = ['MITM-ArpSpoofing', 'VulnerabilityScan', 'DictionaryBruteForce']
+        withheld_for_train = [_l2i[n] for n in withheld_names if n in _l2i]
+        print(f"True open-set enabled: withholding {withheld_names} -> indices {withheld_for_train} from TRAINING")
+        open_set = True
+        development_subset_path = None  # Avoid leakage for open-set
+
+    # Load data (returns all loaders; we only need validation)
+    print("Loading data...")
+    train_loader, val_loader, test_loader, num_classes, input_dim = create_data_loaders(
+        data_dir=data_dir,
+        batch_size=args.batch_size,
+        artifact_dir=artifact_dir,
+        development_subset_path=development_subset_path,
+        withheld_classes=withheld_for_train,
+        open_set=open_set,
+        scaler_save_dir=None  # Not needed for analysis
+    )
+    print(f"Validation batches: {len(val_loader)}")
+    print(f"Test batches: {len(test_loader)} (not used for threshold selection)")
+
+    # Get unknown class index (same as train_protoids.py)
+    unknown_class_index = None
+    if open_set:
+        unknown_class_index = train_loader.dataset.get_unknown_class_index()
+        print(f"Unknown class index: {unknown_class_index}")
+
+    # Load the saved model (same as train_protoids.py eval/training logic)
+    model_path = os.path.join(model_save_dir, 'model.pth')
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(f"Model not found at {model_path}. "
+                              f"Have you run the experiment for '{args.experiment_name}'?")
+
+    print(f"Loading model from {model_path}")
+    checkpoint = torch.load(model_path, map_location=device)
+    model = ProtoIDS(
+        input_dim=checkpoint['protoids_args']['input_dim'],
+        num_classes=checkpoint['protoids_args']['num_classes'],
+        embedding_dim=checkpoint['protoids_args']['embedding_dim'],
+        num_prototypes_per_class=checkpoint['protoids_args']['num_prototypes_per_class'],
+        dropout_rate=checkpoint['protoids_args']['dropout_rate'],
+        unknown_class_index=checkpoint['protoids_args'].get('unknown_class_index', None)
+    )
+    model.load_state_dict(checkpoint['model_state_dict'])
+    model.to(device)
+    model.eval()
+
+    # Collect validation data: min distances, true labels, pred-class (before thresholding)
+    all_min_dists = []    # Raw min distance to known prototypes (from predict_class)
+    all_true_labels = []  # True labels (0..num_classes-1, with unknown=unknown_class_index)
+    all_pred_labels = []  # Class predictions from predict_class (before unknown thresholding)
+
+    print("Collecting validation data...")
+    with torch.no_grad():
+        for batch_X, batch_y in val_loader:
+            batch_X = batch_X.to(device)
+            batch_y = batch_y.to(device)
+
+            # Forward pass to get embeddings
+            _, normalized_embedding, _, _ = model(batch_X)
+
+            # Get raw class predictions and min distances to known prototypes
+            predicted_classes, min_distances = model.predict_class(normalized_embedding)
+
+            all_min_dists.append(min_distances.cpu())
+            all_true_labels.append(batch_y.cpu())
+            all_pred_labels.append(predicted_classes.cpu())
+
+    # Concatenate all batches
+    all_min_dists = torch.cat(all_min_dists).numpy()
+    all_true_labels = torch.cat(all_true_labels).numpy()
+    all_pred_labels = torch.cat(all_pred_labels).numpy()
+
+    print(f"Collected {len(all_min_dists)} validation samples")
+
+    # Separate known and unknown samples based on true labels
+    known_mask = all_true_labels != unknown_class_index
+    unknown_mask = all_true_labels == unknown_class_index
+
+    known_dists = all_min_dists[known_mask]
+    unknown_dists = all_min_dists[unknown_mask]
+    known_true_labels = all_true_labels[known_mask]
+    known_pred_labels = all_pred_labels[known_mask]
+    unknown_true_labels = all_true_labels[unknown_mask]  # Should all equal unknown_class_index
+    unknown_pred_labels = all_pred_labels[unknown_mask]
+
+    print(f"Known samples: {len(known_dists)}")
+    print(f"Unknown samples: {len(unknown_dists)}")
+
+    # Determine threshold sweep range
+    if len(known_dists) == 0:
+        raise ValueError("No known samples found in validation set")
+
+    if args.threshold_min is None:
+        th_min = np.min(known_dists)
+    else:
+        th_min = args.threshold_min
+
+    if args.threshold_max is None:
+        th_max = np.max(known_dists)
+    else:
+        th_max = args.threshold_max
+
+    # Add small buffer to capture extremes
+    th_range = th_max - th_min
+    th_min = max(0.0, th_min - 0.05 * th_range)
+    th_max = th_max + 0.05 * th_range
+
+    thresholds = np.linspace(th_min, th_max, args.threshold_steps)
+    print(f"Sweeping threshold from {th_min:.4f} to {th_max:.4f} in {args.threshold_steps} steps")
+
+    # Arrays to store metrics per threshold
+    precisions = []   # Unknown precision
+    recalls = []      # Unknown recall
+    f1s = []          # Unknown F1
+    fars = []         # False Acceptance Rate
+    krrs = []         # Known Rejection Rate
+    known_acceptance_rates = []  # Known Acceptance Rate
+    known_macro_f1s = []         # Known Macro F1 (on true known samples that were accepted)
+
+    for T in thresholds:
+        # Binary prediction: 1 = unknown (predicted as unknown), 0 = known (predicted as known)
+        # Prediction rule: unknown if min_distance > T
+        y_pred_binary = (all_min_dists > T).astype(int)
+        y_true_binary = (all_true_labels == unknown_class_index).astype(int)
+
+        # Compute confusion matrix components:
+        #   TN: known predicted as known  (true=0, pred=0)
+        #   FP: unknown predicted as known (true=1, pred=0)  --> False Acceptance
+        #   FN: known predicted as unknown (true=0, pred=1)  --> Known Rejection
+        #   TP: unknown predicted as unknown (true=1, pred=1)
+        TN = np.sum((y_true_binary == 0) & (y_pred_binary == 0))
+        FP = np.sum((y_true_binary == 1) & (y_pred_binary == 0))
+        FN = np.sum((y_true_binary == 0) & (y_pred_binary == 1))
+        TP = np.sum((y_true_binary == 1) & (y_pred_binary == 1))
+
+        # Avoid division by zero
+        precision = TP / (TP + FP) if (TP + FP) > 0 else 0.0
+        recall = TP / (TP + FN) if (TP + FN) > 0 else 0.0
+        f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
+        far = FP / (FP + TP) if (FP + TP) > 0 else 0.0      # False Acceptance Rate
+        krr = FN / (FN + TN) if (FN + TN) > 0 else 0.0      # Known Rejection Rate
+        known_acceptance = TN / (TN + FN) if (TN + FN) > 0 else 0.0  # Known Acceptance Rate
+
+        # Known Macro F1: ONLY on true known samples that were accepted (min_distance <= T)
+        true_known_accepted_mask = (
+            (all_true_labels != unknown_class_index) &   # True known
+            (all_min_dists <= T)                         # Accepted as known (distance <= threshold)
+        )
+        if np.sum(true_known_accepted_mask) > 0:
+            true_labels_known = all_true_labels[true_known_accepted_mask]
+            pred_labels_known = all_pred_labels[true_known_accepted_mask]
+            try:
+                macro_f1 = f1_score(true_labels_known, pred_labels_known,
+                                  average='macro', zero_division=0)
+            except:
+                macro_f1 = 0.0  # Fallback if only one class present
+        else:
+            macro_f1 = 0.0
+
+        precisions.append(precision)
+        recalls.append(recall)
+        f1s.append(f1)
+        fars.append(far)
+        krrs.append(krr)
+        known_acceptance_rates.append(known_acceptance)
+        known_macro_f1s.append(macro_f1)
+
+    # Find threshold that maximizes validation unknown F1
+    f1s = np.array(f1s)
+    best_idx = np.argmax(f1s)
+    best_T = thresholds[best_idx]
+    best_f1 = f1s[best_idx]
+    best_precision = precisions[best_idx]
+    best_recall = recalls[best_idx]
+    best_far = fars[best_idx]
+    best_krr = krrs[best_idx]
+    best_known_acc = known_acceptance_rates[best_idx]
+    best_known_macro_f1 = known_macro_f1s[best_idx]
+
+    # Output results
+    print("\n" + "="*60)
+    print("THRESHOLD ANALYSIS RESULTS (VALIDATION SET)")
+    print("="*60)
+    print(f"Threshold that maximizes unknown F1: {best_T:.4f}")
+    print(f"  Unknown F1: {best_f1:.4f}")
+    print(f"  Unknown Precision: {best_precision:.4f}")
+    print(f"  Unknown Recall: {best_recall:.4f}")
+    print(f"  FAR: {best_far:.4f}")
+    print(f"  KRR: {best_krr:.4f}")
+    print(f"  Known Acceptance Rate: {best_known_acc:.4f}")
+    print(f"  Known Macro F1: {best_known_macro_f1:.4f}")
+
+    # Report thresholds for target FAR values
+    fars = np.array(fars)
+    target_fars = [0.01, 0.05, 0.10, 0.20, 0.30]  # 1%, 5%, 10%, 20%, 30%
+    print("\n" + "-"*60)
+    print("THRESHOLDS FOR TARGET FAR VALUES")
+    print("-"*60)
+    for target_far in target_fars:
+        # Find threshold where FAR is closest to target
+        far_errors = np.abs(fars - target_far)
+        idx = np.argmin(far_errors)
+        achieved_far = fars[idx]
+        T = thresholds[idx]
+        precision = precisions[idx]
+        recall = recalls[idx]
+        f1 = f1s[idx]
+        krr = krrs[idx]
+        known_acc = known_acceptance_rates[idx]
+        known_macro_f1 = known_macro_f1s[idx]
+        print(f"Target FAR {target_far:.0%}:")
+        print(f"  Threshold: {T:.4f}")
+        print(f"  Achieved FAR: {achieved_far:.4f}")
+        print(f"  Unknown Precision: {precision:.4f}")
+        print(f"  Unknown Recall: {recall:.4f}")
+        print(f"  Unknown F1: {f1:.4f}")
+        print(f"  KRR: {krr:.4f}")
+        print(f"  Known Acceptance Rate: {known_acc:.4f}")
+        print(f"  Known Macro F1: {known_macro_f1:.4f}")
+        print()
+
+    # Show current threshold from experiment if available
+    threshold_path = os.path.join(model_save_dir, 'threshold.npy')
+    if os.path.exists(threshold_path):
+        current_threshold = np.load(threshold_path)[0]
+        print("-"*60)
+        print(f"Current threshold from experiment: {current_threshold:.4f}")
+        # Find closest threshold in our sweep
+        th_errors = np.abs(thresholds - current_threshold)
+        idx = np.argmin(th_errors)
+        print(f"At this threshold:")
+        print(f"  Unknown F1: {f1s[idx]:.4f}")
+        print(f"  FAR: {fars[idx]:.4f}")
+    print("="*60)
+
+if __name__ == '__main__':
+    main()
