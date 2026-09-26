@@ -95,7 +95,7 @@ def main():
         development_subset_path=development_subset_path,
         withheld_classes=withheld_for_train,
         open_set=open_set,
-        scaler_save_dir=None  # Not needed for analysis
+        scaler_save_dir=os.path.join('experiments', 'results', args.experiment_name)
     )
     print(f"Validation batches: {len(val_loader)}")
     print(f"Test batches: {len(test_loader)} (not used for threshold selection)")
