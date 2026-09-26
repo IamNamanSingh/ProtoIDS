@@ -12,7 +12,7 @@ import argparse
 import os
 import sys
 import json
-
+import pandas as pd
 import torch
 import numpy as np
 from sklearn.metrics import f1_score, roc_auc_score, average_precision_score
@@ -386,6 +386,107 @@ def main():
     print(
         f"Known samples: {len(known_dists)}"
     )
+    # ============================================================
+    # PER-WITHHELD-CLASS DISTANCE ANALYSIS
+    # ============================================================
+
+    print("\n" + "=" * 60)
+    print("PER-WITHHELD-CLASS DISTANCE ANALYSIS")
+    print("=" * 60)
+
+    val_csv_path = os.path.join(
+        data_dir,
+        "validation",
+        "validation.csv",
+    )
+
+    # Recover original validation labels.
+    # The processed memmap maps all withheld classes to UNKNOWN,
+    # so we read only the original label column here.
+    original_val_labels = []
+
+    for chunk_df in pd.read_csv(
+        val_csv_path,
+        chunksize=100_000,
+        usecols=["label"],
+    ):
+        original_val_labels.extend(
+            chunk_df["label"].tolist()
+        )
+
+    original_val_labels = np.array(
+        original_val_labels
+    )
+
+    if len(original_val_labels) != len(all_min_dists):
+        raise RuntimeError(
+            "Validation label count does not match "
+            "distance count: "
+            f"{len(original_val_labels)} vs "
+            f"{len(all_min_dists)}"
+        )
+
+
+    print(
+        f"Original validation labels loaded: "
+        f"{len(original_val_labels)}"
+    )
+
+    print("\nWithheld-class distance distributions:")
+
+    print(
+        f"{'Class':<30}"
+        f"{'Count':>10}"
+        f"{'P50':>12}"
+        f"{'P75':>12}"
+        f"{'P90':>12}"
+        f"{'P95':>12}"
+        f"{'P99':>12}"
+        f"{'Mean':>12}"
+    )
+
+    for class_name in withheld_names:
+
+        class_mask = (
+            original_val_labels == class_name
+        )
+
+        class_dists = all_min_dists[class_mask]
+
+        if len(class_dists) == 0:
+            print(
+                f"{class_name:<30}"
+                f"{0:>10}"
+                f"{'N/A':>12}"
+                f"{'N/A':>12}"
+                f"{'N/A':>12}"
+                f"{'N/A':>12}"
+                f"{'N/A':>12}"
+                f"{'N/A':>12}"
+            )
+            continue
+
+        p50, p75, p90, p95, p99 = np.percentile(
+            class_dists,
+            [50, 75, 90, 95, 99],
+        )
+
+        print(
+            f"{class_name:<30}"
+            f"{len(class_dists):>10}"
+            f"{p50:>12.6f}"
+            f"{p75:>12.6f}"
+            f"{p90:>12.6f}"
+            f"{p95:>12.6f}"
+            f"{p99:>12.6f}"
+            f"{np.mean(class_dists):>12.6f}"
+        )
+
+        print(
+            f"  Range: "
+            f"{np.min(class_dists):.6f} - "
+            f"{np.max(class_dists):.6f}"
+        )
 
     print(
         f"Unknown samples: {len(unknown_dists)}"
