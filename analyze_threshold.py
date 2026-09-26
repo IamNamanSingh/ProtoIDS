@@ -14,7 +14,7 @@ from sklearn.metrics import f1_score, roc_auc_score, average_precision_score
 import json
 
 # Add project root to path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from protoids.dataset import create_data_loaders
 from protoids.protoids_model import ProtoIDS
 
