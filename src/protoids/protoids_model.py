@@ -40,6 +40,7 @@ class ProtoIDS(nn.Module):
         self.embedding_dim = embedding_dim
         self.num_prototypes_per_class = num_prototypes_per_class
         self.unknown_class_index = unknown_class_index
+        self.dropout_rate = dropout_rate
 
         # Determine number of classes that have prototypes (known classes)
         if unknown_class_index is not None:
