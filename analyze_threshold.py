@@ -487,6 +487,102 @@ def main():
             f"{np.min(class_dists):.6f} - "
             f"{np.max(class_dists):.6f}"
         )
+    # ============================================================
+    # UNKNOWN ATTACK ABSORPTION ANALYSIS
+    # ============================================================
+
+    print("\n" + "=" * 60)
+    print("UNKNOWN ATTACK ABSORPTION ANALYSIS")
+    print("=" * 60)
+
+    # Invert the original label mapping:
+    # integer class index -> class name
+    int_to_label = {
+        int(index): name
+        for name, index in label_to_int.items()
+    }
+
+    # Original validation labels are still available from the
+    # per-withheld-class analysis above.
+    print(
+        "\nKnown-class predictions for each withheld attack:"
+    )
+
+    for class_name in withheld_names:
+
+        class_mask = (
+            original_val_labels == class_name
+        )
+
+        class_pred_labels = all_pred_labels[
+            class_mask
+        ]
+
+        # Count predictions, excluding anything already represented
+        # as UNKNOWN.
+        known_predictions = (
+            class_pred_labels[
+                class_pred_labels != unknown_class_index
+            ]
+        )
+
+        if len(known_predictions) == 0:
+            print(
+                f"\n{class_name}: "
+                "No samples predicted as known."
+            )
+            continue
+
+        unique_preds, counts = np.unique(
+            known_predictions,
+            return_counts=True,
+        )
+
+        # Sort from most frequent to least frequent.
+        order = np.argsort(
+            counts
+        )[::-1]
+
+        print(f"\n{class_name}:")
+        print(
+            f"  Total samples: "
+            f"{len(class_pred_labels)}"
+        )
+        print(
+            f"  Predicted as UNKNOWN before threshold: "
+            f"{np.sum(class_pred_labels == unknown_class_index)}"
+        )
+        print(
+            f"  Predicted as known class: "
+            f"{len(known_predictions)}"
+        )
+
+        print("  Top known-class predictions:")
+
+        for idx in order[:10]:
+
+            predicted_index = int(
+                unique_preds[idx]
+            )
+
+            predicted_name = int_to_label.get(
+                predicted_index,
+                f"Class_{predicted_index}",
+            )
+
+            count = int(
+                counts[idx]
+            )
+
+            percentage = (
+                100.0 * count / len(class_pred_labels)
+            )
+
+            print(
+                f"    {predicted_name:<30} "
+                f"{count:>8} "
+                f"({percentage:>6.2f}%)"
+            )
 
     print(
         f"Unknown samples: {len(unknown_dists)}"
