@@ -300,6 +300,8 @@ def main():
     all_min_dists = []
     all_true_labels = []
     all_pred_labels = []
+    all_class_dists = []
+
 
     print("Collecting validation data...")
 
@@ -315,6 +317,14 @@ def main():
             # distances to known prototypes
             predicted_classes, min_distances = (
                 model.predict_class(normalized_embedding)
+            )
+            #Minimum distance to each known class
+            _, class_distances = model.prototype_layer(
+                normalized_embedding
+            )
+
+            all_class_dists.append(
+                class_distances.cpu()
             )
 
             all_min_dists.append(
@@ -342,6 +352,14 @@ def main():
         all_pred_labels
     ).numpy()
 
+    all_class_dists = torch.cat(
+        all_class_dists
+    ).numpy()
+
+    print(
+        f"Collected per-class distances: "
+        f"{all_class_dists.shape}"
+    )
     print(
         f"Collected {len(all_min_dists)} "
         "validation samples"
@@ -487,6 +505,65 @@ def main():
             f"{np.min(class_dists):.6f} - "
             f"{np.max(class_dists):.6f}"
         )
+    # ============================================================
+    # PER-WITHHELD-CLASS KNOWN-CLASS DISTANCE ANALYSIS
+    # ============================================================
+
+    print("\n" + "=" * 60)
+    print("PER-WITHHELD-CLASS KNOWN-CLASS DISTANCES")
+    print("=" * 60)
+
+    # all_class_dists has one column per known class. Each value is
+    # the minimum cosine distance to that class's 3 prototypes.
+    int_to_label = {
+        int(index): name
+        for name, index in label_to_int.items()
+    }
+
+    print(
+        "\nClosest known classes by median prototype distance:"
+    )
+
+    for class_name in withheld_names:
+
+        class_mask = (
+            original_val_labels == class_name
+        )
+
+        class_matrix = all_class_dists[class_mask]
+
+        if len(class_matrix) == 0:
+            print(f"\n{class_name}: no samples found")
+            continue
+
+        # Median distance is more robust to outliers than the mean.
+        class_medians = np.median(
+            class_matrix,
+            axis=0,
+        )
+
+        order = np.argsort(class_medians)
+
+        print(f"\n{class_name}:")
+        print(
+            f"  {'Known class':<30}"
+            f"{'Median':>12}"
+            f"{'Mean':>12}"
+            f"{'P90':>12}"
+        )
+
+        for class_idx in order[:10]:
+
+            class_idx = int(class_idx)
+            distances_to_class = class_matrix[:, class_idx]
+
+            print(
+                f"  {int_to_label.get(class_idx, f'Class_{class_idx}'):<30}"
+                f"{np.median(distances_to_class):>12.6f}"
+                f"{np.mean(distances_to_class):>12.6f}"
+                f"{np.percentile(distances_to_class, 90):>12.6f}"
+            )
+
     # ============================================================
     # UNKNOWN ATTACK ABSORPTION ANALYSIS
     # ============================================================
