@@ -62,6 +62,51 @@ def save_experiment_log(experiment_id: str, config: Dict, metrics: Dict,
         json.dump(log_data, f, indent=2)
 
 
+def validate_resume_checkpoint(checkpoint_path):
+    """
+    Validate that a checkpoint is suitable for resuming a fresh training run.
+
+    - Rejects the historical protoids_v1 checkpoint.
+    - Verifies the checkpoint contains all keys required for resume.
+
+    Args:
+        checkpoint_path: Path to the checkpoint file
+
+    Returns:
+        checkpoint: The loaded checkpoint dict
+
+    Raises:
+        ValueError: If the checkpoint is the historical protoids_v1 checkpoint
+            or is missing required keys.
+    """
+    HISTORICAL_CKPT = os.path.abspath(
+        os.path.join('experiments', 'models', 'protoids_v1', 'model.pth')
+    )
+    resume_abs = os.path.abspath(checkpoint_path)
+    if resume_abs == HISTORICAL_CKPT:
+        raise ValueError(
+            "Resume must not load the historical protoids_v1 checkpoint. "
+            f"Refused: {checkpoint_path}. Use a checkpoint from a fresh training run instead."
+        )
+
+    # weights_only=False: checkpoint contains numpy RNG state and other pickled
+    # objects (same requirement as load_checkpoint_for_resume).
+    checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+
+    required_keys = [
+        'model_state_dict', 'optimizer_state_dict', 'scheduler_state_dict',
+        'epoch', 'protoids_args', 'rng_state'
+    ]
+    missing = [k for k in required_keys if k not in checkpoint]
+    if missing:
+        raise ValueError(
+            f"Checkpoint {checkpoint_path} is missing keys required for resume: {missing}. "
+            f"Only fresh-run checkpoints produced by this training script are supported."
+        )
+
+    return checkpoint
+
+
 def evaluate_closed_set(model, data_loader, device, threshold=None):
     """
     Evaluate the model in closed-set mode (known classes only).
@@ -245,27 +290,36 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
     # Overall accuracy (including unknown as a class)
     overall_accuracy = accuracy_score(all_labels, all_preds)
 
-    # Unknown detection metrics
-    # True negatives: known samples correctly predicted as known
-    # False positives: unknown samples incorrectly predicted as known
-    # False negatives: known samples incorrectly predicted as unknown
-    # True positives: unknown samples correctly predicted as unknown
-
+    # Unknown detection metrics.
+    #
+    # confusion_matrix(y_true, y_pred).ravel() returns [tn, fp, fn, tp] where
+    # rows are true labels [0, 1] and columns are predicted labels [0, 1].
+    # Here y == 1 means UNKNOWN and y == 0 means KNOWN, so:
+    #   tn = known  -> predicted known  (known correctly accepted)
+    #   fp = known  -> predicted unknown (known rejected as unknown)
+    #   fn = unknown-> predicted known  (unknown accepted as known)
+    #   tp = unknown-> predicted unknown (unknown correctly rejected)
     y_true_binary = (all_labels == model.unknown_class_index).astype(int)  # 1 = unknown, 0 = known
     y_pred_binary = (all_preds == model.unknown_class_index).astype(int)   # 1 = predicted unknown, 0 = predicted known
 
     from sklearn.metrics import confusion_matrix
     tn, fp, fn, tp = confusion_matrix(y_true_binary, y_pred_binary).ravel()
 
+    # Semantic aliases matching the definitions below.
+    known_accepted_as_known = tn
+    known_rejected_as_unknown = fp
+    unknown_accepted_as_known = fn
+    unknown_rejected_as_unknown = tp
+
     unknown_precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     unknown_recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     unknown_f1 = 2 * unknown_precision * unknown_recall / (unknown_precision + unknown_recall) if (unknown_precision + unknown_recall) > 0 else 0.0
 
-    # False acceptance rate (FAR): unknown samples predicted as known / total unknown samples
-    far = fp / (fp + tp) if (fp + tp) > 0 else 0.0
+    # False acceptance rate (FAR): unknown samples accepted as KNOWN / total actual UNKNOWN samples
+    far = unknown_accepted_as_known / (unknown_accepted_as_known + unknown_rejected_as_unknown) if (unknown_accepted_as_known + unknown_rejected_as_unknown) > 0 else 0.0
 
-    # Known rejection rate (KRR): known samples predicted as unknown / total known samples
-    krr = fn / (fn + tn) if (fn + tn) > 0 else 0.0
+    # Known rejection rate (KRR): known samples rejected as UNKNOWN / total actual KNOWN samples
+    krr = known_rejected_as_unknown / (known_rejected_as_unknown + known_accepted_as_known) if (known_rejected_as_unknown + known_accepted_as_known) > 0 else 0.0
 
     # Compute ROC-AUC and AUPR for unknown detection
     try:
@@ -310,10 +364,10 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
         'auc_roc': float(auc_roc),
         'auc_pr': float(auc_pr),
         'threshold': float(threshold),
-        'known_samples_correctly_accepted': int(tn),
-        'known_samples_rejected_as_unknown': int(fn),
-        'unknown_samples_correctly_rejected': int(tp),
-        'unknown_samples_incorrectly_accepted': int(fp)
+        'known_samples_correctly_accepted': int(known_accepted_as_known),
+        'known_samples_rejected_as_unknown': int(known_rejected_as_unknown),
+        'unknown_samples_correctly_rejected': int(unknown_rejected_as_unknown),
+        'unknown_samples_incorrectly_accepted': int(unknown_accepted_as_known)
     }
 
     return metrics
@@ -343,6 +397,9 @@ def main():
                        help='Device to use (cpu or cuda)')
     parser.add_argument('--seed', type=int, default=42,
                        help='Random seed')
+    parser.add_argument('--resume', type=str, default='',
+                       help='Path to a fresh-run checkpoint to resume training from. '
+                            'Must not be the historical protoids_v1 checkpoint.')
     parser.add_argument('--eval_only', action='store_true',
                        help='Only run evaluation, skip training')
     parser.add_argument('--model_path', type=str, default='',
@@ -459,20 +516,94 @@ def main():
         class_weights = temp_dataset.get_class_weights().to(device)
         print(f"Using class weights: {class_weights}")
 
-    # Create experiment ID
-    experiment_id = f"{args.experiment_name}_{int(time.time())}"
+    # Resume state
+    start_epoch = 0
+    resume_best_val_loss = float('inf')
+    resume_ckpt = None
+
+    # Safety: do not overwrite the checkpoint we are resuming from.
+    resume_output_path = os.path.abspath(os.path.join(model_save_dir, 'best_model.pth'))
+
+    if args.resume:
+        print(f"\nResuming from checkpoint: {args.resume}")
+        resume_abs = os.path.abspath(args.resume)
+        if resume_abs == resume_output_path:
+            raise ValueError(
+                f"Resume checkpoint path {args.resume} is the same as the output "
+                f"checkpoint {resume_output_path}. Refusing to overwrite the "
+                f"checkpoint being resumed from. Copy the checkpoint to a different "
+                f"path before resuming."
+            )
+        resume_ckpt = validate_resume_checkpoint(args.resume)
+        ckpt_args = resume_ckpt['protoids_args']
+
+        # Configuration compatibility check: the resumed model must match the
+        # CLI-specified architecture exactly (input_dim, embedding_dim,
+        # num_prototypes, dropout_rate, unknown_class_index).
+        mismatch = []
+        if ckpt_args['input_dim'] != input_dim:
+            mismatch.append(f"input_dim: checkpoint={ckpt_args['input_dim']}, cli={input_dim}")
+        if ckpt_args['embedding_dim'] != args.embedding_dim:
+            mismatch.append(f"embedding_dim: checkpoint={ckpt_args['embedding_dim']}, cli={args.embedding_dim}")
+        if ckpt_args['num_prototypes_per_class'] != args.num_prototypes:
+            mismatch.append(f"num_prototypes_per_class: checkpoint={ckpt_args['num_prototypes_per_class']}, cli={args.num_prototypes}")
+        if ckpt_args['dropout_rate'] != args.dropout_rate:
+            mismatch.append(f"dropout_rate: checkpoint={ckpt_args['dropout_rate']}, cli={args.dropout_rate}")
+        if ckpt_args['unknown_class_index'] != unknown_class_index:
+            mismatch.append(f"unknown_class_index: checkpoint={ckpt_args['unknown_class_index']}, cli={unknown_class_index}")
+        if mismatch:
+            raise ValueError(
+                "Configuration mismatch between checkpoint and CLI arguments. "
+                f"Cannot resume safely: {'; '.join(mismatch)}"
+            )
+
+        start_epoch = int(resume_ckpt['epoch']) + 1
+        resume_best_val_loss = float(resume_ckpt.get('best_val_loss', float('inf')))
+        print(f"  -> Resume will start at epoch {start_epoch} "
+              f"(best val loss so far: {resume_best_val_loss:.6f})")
 
     if not args.eval_only:
         # Initialize model
         print(f"\nInitializing ProtoIDS model...")
-        model = ProtoIDS(
-            input_dim=input_dim,
-            num_classes=num_classes,
-            embedding_dim=args.embedding_dim,
-            num_prototypes_per_class=args.num_prototypes,
-            dropout_rate=args.dropout_rate,
-            unknown_class_index=unknown_class_index
+        if args.resume:
+            # Use the checkpoint's saved configuration to guarantee compatibility
+            model = ProtoIDS(
+                input_dim=ckpt_args['input_dim'],
+                num_classes=ckpt_args['num_classes'],
+                embedding_dim=ckpt_args['embedding_dim'],
+                num_prototypes_per_class=ckpt_args['num_prototypes_per_class'],
+                dropout_rate=ckpt_args['dropout_rate'],
+                unknown_class_index=ckpt_args['unknown_class_index']
+            )
+        else:
+            model = ProtoIDS(
+                input_dim=input_dim,
+                num_classes=num_classes,
+                embedding_dim=args.embedding_dim,
+                num_prototypes_per_class=args.num_prototypes,
+                dropout_rate=args.dropout_rate,
+                unknown_class_index=unknown_class_index
+            )
+
+        model.to(device)
+
+        # Create optimizer and scheduler (fresh unless restoring from resume)
+        optimizer = optim.Adam(model.parameters(), lr=args.learning_rate)
+        scheduler = optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode='min', factor=0.5, patience=10
         )
+
+        # Restore training state from checkpoint when resuming.
+        # resume_ckpt was already loaded and config-checked above; reuse it.
+        if args.resume:
+            resume_state = load_checkpoint_for_resume(
+                resume_ckpt, model, optimizer, scheduler, device
+            )
+            start_epoch = resume_state['start_epoch']
+            resume_best_val_loss = resume_state['best_val_loss']
+            print(f"  -> Optimizer, scheduler, and RNG state restored. "
+                  f"Resuming at epoch {start_epoch}.")
+
         print(f"Model architecture:")
         print(f"  - Encoder: {input_dim} -> 128 -> BatchNorm -> ReLU -> Dropout({args.dropout_rate}) -> 64 -> ReLU -> {args.embedding_dim} -> L2 norm")
         print(f"  - Prototypes: {args.num_prototypes} per class ({num_classes} classes)")
@@ -520,7 +651,11 @@ def main():
             lambda_compact=args.lambda_compact,
             class_weights=class_weights,
             verbose=True,
-            checkpoint_dir=model_save_dir
+            checkpoint_dir=model_save_dir,
+            start_epoch=start_epoch,
+            best_val_loss=resume_best_val_loss,
+            optimizer=optimizer,
+            scheduler=scheduler,
         )
 
         training_time = time.time() - start_time

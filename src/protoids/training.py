@@ -9,11 +9,41 @@ import torch.nn.functional as F
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
 import numpy as np
+import random
 import time
 import json
 import os
 from typing import Dict, Tuple, Optional
 from .protoids_model import ProtoIDS
+
+
+def _validate_labels(labels, num_classes, fn_name):
+    """
+    Validate that all labels are valid known-class indices in [0, num_classes - 1].
+
+    Raises a descriptive ValueError if any label is out of range (for example,
+    if the unknown-class label reaches a known-class loss function). Labels are
+    never silently filtered or remapped.
+
+    Args:
+        labels: 1-D tensor of integer class labels
+        num_classes: Number of known classes (valid labels are 0 .. num_classes-1)
+        fn_name: Name of the calling function, used in the error message
+
+    Returns:
+        None when all labels are valid
+    """
+    if labels.numel() == 0:
+        return
+    min_label = int(labels.min().item())
+    max_label = int(labels.max().item())
+    if min_label < 0 or max_label >= num_classes:
+        raise ValueError(
+            f"{fn_name}: labels must be known-class indices in [0, {num_classes - 1}], "
+            f"got min={min_label}, max={max_label}. "
+            f"Unknown-class label ({num_classes}) must be excluded before calling this "
+            f"loss. Do not silently filter or remap labels."
+        )
 
 
 def compactness_loss(embeddings, labels, prototype_layer, num_classes):
@@ -31,6 +61,9 @@ def compactness_loss(embeddings, labels, prototype_layer, num_classes):
     """
     # Get minimum distances to prototypes of each class
     _, min_distances_per_class = prototype_layer(embeddings)  # (batch_size, num_classes)
+
+    # Reject invalid labels (e.g. unknown-class index) before indexing.
+    _validate_labels(labels, num_classes, 'compactness_loss')
 
     # For each sample, get the distance to its true class's nearest prototype
     batch_size = embeddings.size(0)
@@ -64,6 +97,9 @@ def classification_loss(distances_per_class, labels, weighting=None):
     # This is the critical fix: without scale, softmax is near-uniform and model never learns
     similarities = -16.0 * distances_per_class  # Shape: (batch_size, num_classes)
 
+    # Reject invalid labels (e.g. unknown-class index) before CrossEntropy.
+    _validate_labels(labels, distances_per_class.size(1), 'classification_loss')
+
     # Cross-entropy loss expects raw logits, which similarities can serve as
     loss_fn = nn.CrossEntropyLoss(weight=weighting)
     loss = loss_fn(similarities, labels)
@@ -73,7 +109,9 @@ def classification_loss(distances_per_class, labels, weighting=None):
 
 def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                    learning_rate=0.001, lambda_compact=0.1,
-                   class_weights=None, verbose=True, checkpoint_dir=None):
+                   class_weights=None, verbose=True, checkpoint_dir=None,
+                   start_epoch=0, best_val_loss=float('inf'),
+                   optimizer=None, scheduler=None):
     """
     Train the ProtoIDS model.
 
@@ -82,42 +120,69 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         train_loader: DataLoader for training data
         val_loader: DataLoader for validation data
         device: Device to train on ('cpu' or 'cuda')
-        num_epochs: Number of training epochs
+        num_epochs: Number of training epochs (total, including already-completed)
         learning_rate: Learning rate for optimizer
         lambda_compact: Weight for compactness loss (default: 0.1)
         class_weights: Optional tensor of class weights for weighted loss
         verbose: Whether to print training progress
         checkpoint_dir: Directory to save checkpoints (if None, no checkpoint saved)
+        start_epoch: Epoch to begin training from (default: 0). Used when resuming
+            from a checkpoint; training runs for epochs [start_epoch, num_epochs).
+        best_val_loss: Best validation loss seen before resume (default: inf).
+            Used when resuming so the best-metric checkpoint comparison is correct.
+        optimizer: Optional pre-created optimizer (used when resuming; if None,
+            a fresh Adam optimizer is created).
+        scheduler: Optional pre-created LR scheduler (used when resuming; if None,
+            a fresh ReduceLROnPlateau scheduler is created).
 
     Returns:
         training_history: Dictionary containing training and validation metrics
     """
     model = model.to(device)
 
-    # Optimizer
-    optimizer = optim.Adam(model.parameters(), lr=learning_rate)
+    # Optimizer (created unless a pre-configured one is supplied for resume)
+    if optimizer is None:
+        optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
-    # Learning rate scheduler
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, mode='min', factor=0.5, patience=10
-    )
+    # Learning rate scheduler (created unless a pre-configured one is supplied)
+    if scheduler is None:
+        scheduler = optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode='min', factor=0.5, patience=10
+        )
 
     # Tracking variables
-    training_history = {
-        'train_loss': [],
-        'train_class_loss': [],
-        'train_compact_loss': [],
-        'val_loss': [],
-        'val_accuracy': [],
-        'val_macro_f1': [],
-        'learning_rates': [],
-        'epoch_times': [],
-        'peak_memory_mb': [] if device.type == 'cuda' else None
-    }
+    if start_epoch > 0:
+        # Resuming: extend existing history rather than starting fresh
+        training_history = {
+            'train_loss': [],
+            'train_class_loss': [],
+            'train_compact_loss': [],
+            'val_loss': [],
+            'val_accuracy': [],
+            'val_macro_f1': [],
+            'val_unknown_count': [],
+            'learning_rates': [],
+            'epoch_times': [],
+            'peak_memory_mb': [] if device.type == 'cuda' else None,
+        }
+    else:
+        training_history = {
+            'train_loss': [],
+            'train_class_loss': [],
+            'train_compact_loss': [],
+            'val_loss': [],
+            'val_accuracy': [],
+            'val_macro_f1': [],
+            'val_unknown_count': [],
+            'learning_rates': [],
+            'epoch_times': [],
+            'peak_memory_mb': [] if device.type == 'cuda' else None,
+        }
 
-    best_val_loss = float('inf')
+    # best_val_loss is the passed-in parameter; when resuming it carries the
+    # best value from the checkpoint so checkpoint comparisons remain correct.
 
-    for epoch in range(num_epochs):
+    for epoch in range(start_epoch, num_epochs):
         epoch_start = time.time()
         # Training phase
         model.train()
@@ -173,8 +238,13 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                 # Forward pass
                 embedding, normalized_embedding, distances, min_distances_per_class = model(batch_X)
 
-                # Determine known samples in this batch
-                known_mask = batch_y != model.unknown_class_index
+                # Determine known samples in this batch. When unknown_class_index
+                # is None there is no unknown class, so every sample is known.
+                unknown_class_index = model.unknown_class_index
+                if unknown_class_index is not None:
+                    known_mask = batch_y != unknown_class_index
+                else:
+                    known_mask = torch.ones(batch_y.size(0), dtype=torch.bool, device=batch_y.device)
                 if known_mask.any():
                     # Compute losses only on known samples
                     class_loss = classification_loss(min_distances_per_class[known_mask], batch_y[known_mask], class_weights)
@@ -207,15 +277,35 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         avg_val_compact_loss = val_compact_loss / num_val_batches_with_loss if num_val_batches_with_loss > 0 else 0.0
 
         # Compute validation metrics
+        val_unknown_count = 0
         if len(all_val_preds) > 0:
             val_preds = torch.cat(all_val_preds)
             val_labels = torch.cat(all_val_labels)
-            val_accuracy = (val_preds == val_labels).float().mean().item()
 
-            # Compute macro F1
+            # Closed-set accuracy on known validation samples only. Unknown
+            # samples (label == unknown_class_index) are excluded because
+            # predict_class can never return unknown_class_index, so including
+            # them would deflate the reported accuracy. Unknown samples are
+            # counted and reported separately.
+            unknown_class_index = model.unknown_class_index
+            if unknown_class_index is not None:
+                known_mask = val_labels != unknown_class_index
+                known_preds = val_preds[known_mask]
+                known_labels = val_labels[known_mask]
+                val_unknown_count = int((~known_mask).sum().item())
+            else:
+                known_preds = val_preds
+                known_labels = val_labels
+
+            if known_labels.numel() > 0:
+                val_accuracy = (known_preds == known_labels).float().mean().item()
+            else:
+                val_accuracy = 0.0
+
+            # Compute macro F1 on known validation samples only
             from sklearn.metrics import f1_score
             val_macro_f1 = f1_score(
-                val_labels.numpy(), val_preds.numpy(),
+                known_labels.numpy(), known_preds.numpy(),
                 average='macro', zero_division=0
             )
         else:
@@ -243,6 +333,7 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         training_history['val_loss'].append(avg_val_loss)
         training_history['val_accuracy'].append(val_accuracy)
         training_history['val_macro_f1'].append(val_macro_f1)
+        training_history['val_unknown_count'].append(val_unknown_count)
         training_history['learning_rates'].append(current_lr)
         training_history['epoch_times'].append(epoch_duration)
         if device.type == 'cuda':
@@ -260,7 +351,7 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                   f'LR: {current_lr:.6f} | '
                   f'Epoch Time: {epoch_duration:.1f}s{mem_str}')
 
-        # Save best model checkpoint
+        # Save best model checkpoint with full resume state
         if checkpoint_dir is not None and avg_val_loss < best_val_loss:
             best_val_loss = avg_val_loss
             checkpoint_path = os.path.join(checkpoint_dir, 'best_model.pth')
@@ -268,7 +359,9 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                 'epoch': epoch,
                 'model_state_dict': model.state_dict(),
                 'optimizer_state_dict': optimizer.state_dict(),
+                'scheduler_state_dict': scheduler.state_dict(),
                 'val_loss': avg_val_loss,
+                'best_val_loss': best_val_loss,
                 'protoids_args': {
                     'input_dim': model.input_dim,
                     'num_classes': model.num_classes,
@@ -276,9 +369,85 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
                     'num_prototypes_per_class': model.num_prototypes_per_class,
                     'dropout_rate': model.dropout_rate,
                     'unknown_class_index': model.unknown_class_index
-                }
+                },
+                'rng_state': {
+                    'torch': torch.get_rng_state(),
+                    'numpy': np.random.get_state(),
+                    'python': random.getstate(),
+                },
+                'training_config': {
+                    'learning_rate': learning_rate,
+                    'lambda_compact': lambda_compact,
+                },
+                'training_history': training_history,
             }, checkpoint_path)
             if verbose:
                 print(f"  --> Saved best model checkpoint to {checkpoint_path}")
 
     return training_history
+
+
+def load_checkpoint_for_resume(checkpoint_or_path, model, optimizer, scheduler, device):
+    """
+    Load a training checkpoint and restore model, optimizer, scheduler, and RNG
+    state for safe resume of training.
+
+    Args:
+        checkpoint_or_path: Path to the checkpoint file, or an already-loaded
+            checkpoint dict (to avoid re-loading when config checking already
+            read it).
+        model: ProtoIDS model to load weights into
+        optimizer: Optimizer to load state into
+        scheduler: LR scheduler to load state into
+        device: Device to map tensors to
+
+    Returns:
+        resume_state: Dict with
+            - start_epoch: epoch to begin training from (saved epoch + 1)
+            - best_val_loss: best validation loss seen so far
+            - protoids_args: model construction config from the checkpoint
+            - training_history: history accumulated up to the saved epoch
+    """
+    if isinstance(checkpoint_or_path, dict):
+        checkpoint = checkpoint_or_path
+    else:
+        # weights_only=False is required because the checkpoint contains numpy
+        # RNG state and other pickled objects (not just tensors).
+        checkpoint = torch.load(checkpoint_or_path, map_location=device, weights_only=False)
+
+    required_keys = [
+        'model_state_dict', 'optimizer_state_dict', 'scheduler_state_dict',
+        'epoch', 'protoids_args', 'rng_state'
+    ]
+    missing = [k for k in required_keys if k not in checkpoint]
+    if missing:
+        source = checkpoint_or_path if isinstance(checkpoint_or_path, str) else '<in-memory dict>'
+        raise ValueError(
+            f"Checkpoint {source} is missing keys required for resume: {missing}"
+        )
+
+    # Restore model, optimizer, scheduler state
+    model.load_state_dict(checkpoint['model_state_dict'])
+    optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+    scheduler.load_state_dict(checkpoint['scheduler_state_dict'])
+
+    # Restore RNG states for reproducibility
+    rng = checkpoint['rng_state']
+    if 'torch' in rng:
+        torch.set_rng_state(rng['torch'].cpu() if torch.is_tensor(rng['torch']) else rng['torch'])
+    if 'numpy' in rng:
+        np.random.set_state(rng['numpy'])
+    if 'python' in rng:
+        random.setstate(rng['python'])
+
+    start_epoch = int(checkpoint['epoch']) + 1
+    best_val_loss = float(checkpoint.get('best_val_loss', checkpoint.get('val_loss', float('inf'))))
+    protoids_args = checkpoint['protoids_args']
+    training_history = checkpoint.get('training_history', None)
+
+    return {
+        'start_epoch': start_epoch,
+        'best_val_loss': best_val_loss,
+        'protoids_args': protoids_args,
+        'training_history': training_history,
+    }
