@@ -1,0 +1,98 @@
+{
+  "task": "6G-X23",
+  "title": "GitHub collaborator handoff publication manifest",
+  "repo": "https://github.com/IamNamanSingh/ProtoIDS.git",
+  "branch": "protoids-next",
+  "remote": "origin",
+  "generated": "2026-12-08",
+  "status": "pre-push documentation complete; commit + push not yet performed",
+  "stop_condition": "STOP after publication and handoff documentation; explicit user approval required before X23 experiment execution",
+
+  "include": {
+    "documentation_root": [
+      "README.md",
+      "COLLABORATOR_HANDOFF.md",
+      "EXPERIMENT_STATUS.md",
+      "NEXT_STEPS_FOR_COLLABORATOR.md",
+      "DATASET_PROVENANCE_AND_LICENSE_STATUS.md",
+      "REPRODUCIBILITY.md"
+    ],
+    "reports": [
+      "reports/github_collaborator_handoff_publication_audit.md",
+      "reports/github_publication_manifest.json"
+    ],
+    "source": [
+      "src/protoids/",
+      "src/baselines/",
+      "src/preprocessing/",
+      "src/protoids/dnn_edgeiiot/",
+      "tests/dnn_edgeiiot/"
+    ],
+    "existing_tracked_artifacts": [
+      "experiments/data/",
+      "results/",
+      "reports/  (pre-existing experiment reports and figures)",
+      ".gitignore",
+      "requirements.txt",
+      "HANDOVER.md"
+    ],
+    "x_series_deliverables": [
+      "experiments/protoids_task6g_x17_*/",
+      "experiments/protoids_task6g_x19_*/",
+      "experiments/protoids_task6g_x20_*/",
+      "experiments/protoids_task6g_x21_*/",
+      "experiments/protoids_task6g_x22_*/"
+    ]
+  },
+
+  "exclude": {
+    "environments": [
+      ".venv*/",
+      "*/site-packages/",
+      "__pycache__/",
+      "*.pyc"
+    ],
+    "datasets": [
+      "datasets/  (raw datasets incl. X-IIoTID archive and UNSW-NB15 Kaggle mirror — license/identity unresolved, do not redistribute)"
+    ],
+    "large_artifacts": [
+      "experiments/reproducibility_2026_12_05/  (~3.2 GB processed memmaps; disk floor prevents regeneration here)",
+      "experiments/processed/  (large processed training artifacts)"
+    ],
+    "archives_and_dumps": [
+      "*.zip",
+      "large *.csv dumps"
+    ],
+    "model_artifacts": [
+      "*.pth",
+      "*.pt",
+      "final_prototypes.npy",
+      "training_run.json"
+    ],
+    "secrets": [
+      "credentials, tokens, keys, SAML cookies (none present; pre-publication secret scan clean)"
+    ],
+    "scratch": [
+      "temp/scratch logs"
+    ]
+  },
+
+  "modified_tracked_files_preserved": [
+    "src/protoids/train_protoids.py  (Task 5D.2: --resume CLI, checkpoint resume state, protoids_v1 rejection, config compatibility, overwrite protection)",
+    "src/protoids/training.py  (Task 5D.2: label validation, known-only val metrics, checkpoint save/load + scheduler/RNG, load_checkpoint_for_resume)"
+  ],
+
+  "pre_push_checks": [
+    "git status --porcelain clean of unintended files",
+    "git diff --cached inspected: only documentation, reports, and the two Task 5D.2 source files",
+    "secret scan on staged content: clean",
+    "push: fast-forward only, never force-push",
+    "post-push: local protoids-next HEAD == remote origin/protoids-next HEAD"
+  ],
+
+  "notes": [
+    "X22 clearance verdicts carried unchanged: X-IIoTID BLOCKED (license unresolved); UNSW-NB15 CLEARED WITH DOCUMENTED LIMITATIONS (Kaggle-mirror byte-identity unconfirmed); CICIoT2023 READY/frozen reference",
+    "No experiment execution (training/inference/calibration/prototype init/test eval) accompanies this publication",
+    "Task 6G-X23 stops after publication; awaits explicit user approval before X23"
+  ]
+}
