@@ -20,8 +20,9 @@ from sklearn.metrics import (
 )
 from protoids.dataset import create_data_loaders, MemmapDataset
 from protoids.protoids_model import ProtoIDS
-from protoids.training import train_protoids
+from protoids.training import train_protoids, load_checkpoint_for_resume
 from torch.utils.data import DataLoader
+import torch.optim as optim
 
 
 def save_experiment_log(experiment_id: str, config: Dict, metrics: Dict,
@@ -60,6 +61,25 @@ def save_experiment_log(experiment_id: str, config: Dict, metrics: Dict,
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, 'w') as f:
         json.dump(log_data, f, indent=2)
+
+
+def validate_resume_checkpoint(checkpoint_path):
+    historical = os.path.abspath(os.path.join('experiments', 'models', 'protoids_v1', 'model.pth'))
+    if os.path.abspath(checkpoint_path) == historical:
+        raise ValueError(
+            "Resume must not load the historical protoids_v1 checkpoint. "
+            f"Refused: {checkpoint_path}. Use a checkpoint from a fresh training run instead."
+        )
+    checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+    required = ['model_state_dict', 'optimizer_state_dict', 'scheduler_state_dict',
+                'epoch', 'protoids_args', 'rng_state']
+    missing = [k for k in required if k not in checkpoint]
+    if missing:
+        raise ValueError(
+            f"Checkpoint {checkpoint_path} is missing keys required for resume: {missing}. "
+            "Only fresh-run checkpoints produced by this training script are supported."
+        )
+    return checkpoint
 
 
 def evaluate_closed_set(model, data_loader, device, threshold=None):
@@ -315,9 +335,9 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
         'auc_pr': float(auc_pr),
         'threshold': float(threshold),
         'known_samples_correctly_accepted': int(tn),
-        'known_samples_rejected_as_unknown': int(fn),
+        'known_samples_rejected_as_unknown': int(fp),
         'unknown_samples_correctly_rejected': int(tp),
-        'unknown_samples_incorrectly_accepted': int(fp)
+        'unknown_samples_incorrectly_accepted': int(fn)
     }
 
     return metrics
@@ -347,6 +367,9 @@ def main():
                        help='Device to use (cpu or cuda)')
     parser.add_argument('--seed', type=int, default=42,
                        help='Random seed')
+    parser.add_argument('--resume', type=str, default='',
+                       help='Path to a fresh-run best_model.pth checkpoint to resume from. '
+                            'Must not be the historical protoids_v1 checkpoint.')
     parser.add_argument('--eval_only', action='store_true',
                        help='Only run evaluation, skip training')
     parser.add_argument('--model_path', type=str, default='',
@@ -561,52 +584,107 @@ def main():
         print("Warning: class_weights computation for Edge-IIoT not fully implemented; using None.")
         class_weights = None
 
+    start_epoch = 0
+    resume_best_val_loss = float('inf')
+    resume_ckpt = None
+    ckpt_args = None
+    if args.resume:
+        print(f"\nResuming from checkpoint: {args.resume}")
+        resume_output_path = os.path.abspath(os.path.join(model_save_dir, 'best_model.pth'))
+        if os.path.abspath(args.resume) == resume_output_path:
+            raise ValueError(
+                f"Resume checkpoint path {args.resume} is the same as the output "
+                f"checkpoint {resume_output_path}. Refusing to overwrite the "
+                "checkpoint being resumed from. Copy the checkpoint to a different "
+                "path before resuming."
+            )
+        resume_ckpt = validate_resume_checkpoint(args.resume)
+        ckpt_args = resume_ckpt['protoids_args']
+        mismatch = []
+        if ckpt_args['input_dim'] != input_dim:
+            mismatch.append(f"input_dim: checkpoint={ckpt_args['input_dim']}, cli={input_dim}")
+        if ckpt_args['embedding_dim'] != args.embedding_dim:
+            mismatch.append(f"embedding_dim: checkpoint={ckpt_args['embedding_dim']}, cli={args.embedding_dim}")
+        if ckpt_args['num_prototypes_per_class'] != args.num_prototypes:
+            mismatch.append(f"num_prototypes_per_class: checkpoint={ckpt_args['num_prototypes_per_class']}, cli={args.num_prototypes}")
+        if ckpt_args['dropout_rate'] != args.dropout_rate:
+            mismatch.append(f"dropout_rate: checkpoint={ckpt_args['dropout_rate']}, cli={args.dropout_rate}")
+        if ckpt_args['unknown_class_index'] != unknown_class_index:
+            mismatch.append(f"unknown_class_index: checkpoint={ckpt_args['unknown_class_index']}, cli={unknown_class_index}")
+        if mismatch:
+            raise ValueError(
+                "Configuration mismatch between checkpoint and CLI arguments. "
+                f"Cannot resume safely: {'; '.join(mismatch)}"
+            )
+        start_epoch = int(resume_ckpt['epoch']) + 1
+        resume_best_val_loss = float(resume_ckpt.get('best_val_loss', float('inf')))
+        print(f"  -> Resume will start at epoch {start_epoch} "
+              f"(best val loss so far: {resume_best_val_loss:.6f})")
+
     # Create experiment ID
     experiment_id = f"{args.experiment_name}_{int(time.time())}"
 
     if not args.eval_only:
         # Initialize model
         print(f"\nInitializing ProtoIDS model...")
-        model = ProtoIDS(
-            input_dim=input_dim,
-            num_classes=num_classes,
-            embedding_dim=args.embedding_dim,
-            num_prototypes_per_class=args.num_prototypes,
-            dropout_rate=args.dropout_rate,
-            unknown_class_index=unknown_class_index
+        if args.resume:
+            model = ProtoIDS(
+                input_dim=ckpt_args['input_dim'],
+                num_classes=ckpt_args['num_classes'],
+                embedding_dim=ckpt_args['embedding_dim'],
+                num_prototypes_per_class=ckpt_args['num_prototypes_per_class'],
+                dropout_rate=ckpt_args['dropout_rate'],
+                unknown_class_index=ckpt_args['unknown_class_index']
+            )
+        else:
+            model = ProtoIDS(
+                input_dim=input_dim,
+                num_classes=num_classes,
+                embedding_dim=args.embedding_dim,
+                num_prototypes_per_class=args.num_prototypes,
+                dropout_rate=args.dropout_rate,
+                unknown_class_index=unknown_class_index
+            )
+        model.to(device)
+        optimizer = optim.Adam(model.parameters(), lr=args.learning_rate)
+        scheduler = optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode='min', factor=0.5, patience=10
         )
+        if args.resume:
+            resume_state = load_checkpoint_for_resume(
+                resume_ckpt, model, optimizer, scheduler, device
+            )
+            start_epoch = resume_state['start_epoch']
+            resume_best_val_loss = resume_state['best_val_loss']
+            print(f"  -> Optimizer, scheduler, and RNG state restored. "
+                  f"Resuming at epoch {start_epoch}.")
         print(f"Model architecture:")
         print(f"  - Encoder: {input_dim} -> 128 -> BatchNorm -> ReLU -> Dropout({args.dropout_rate}) -> 64 -> ReLU -> {args.embedding_dim} -> L2 norm")
         print(f"  - Prototypes: {args.num_prototypes} per class ({num_classes} classes)")
         print(f"  - Embedding dimension: {args.embedding_dim}")
         print(f"  - Compactness loss weight: {args.lambda_compact}")
-        if args.ae_init:
+        if args.ae_init and not args.resume:
             print(f"  - Encoder init: loading AE pretrain from {args.ae_init}")
             ae_ckpt = torch.load(args.ae_init, map_location='cpu')
             model.encoder.load_state_dict(ae_ckpt['encoder_state'])
             print(f"    AE encoder loaded (train MSE 0.020 val 0.0033 pretrain)")
 
-        # Initialize prototypes using K-means on training data
-        print(f"\nInitializing prototypes using K-means on training data...")
-        model.to(device)
-        model.eval()
-        with torch.no_grad():
-            # Collect training embeddings and labels
-            all_embeddings = []
-            all_labels = []
-
-            for batch_X, batch_y in train_loader:
-                batch_X = batch_X.to(device)
-                _, normalized_embedding = model.encoder(batch_X)
-                all_embeddings.append(normalized_embedding.cpu())
-                all_labels.append(batch_y)
-
-            all_embeddings = torch.cat(all_embeddings)
-            all_labels = torch.cat(all_labels)
-
-            # Initialize prototypes
-            model.prototype_layer.initialize_prototypes(all_embeddings, all_labels)
-            print("Prototype initialization complete.")
+        if not args.resume:
+            print(f"\nInitializing prototypes using K-means on training data...")
+            model.to(device)
+            model.eval()
+            with torch.no_grad():
+                all_embeddings = []
+                all_labels = []
+                for batch_X, batch_y in train_loader:
+                    batch_X = batch_X.to(device)
+                    _, normalized_embedding = model.encoder(batch_X)
+                    all_embeddings.append(normalized_embedding.cpu())
+                    all_labels.append(batch_y)
+                all_embeddings = torch.cat(all_embeddings)
+                all_labels = torch.cat(all_labels)
+                model.prototype_layer.initialize_prototypes(all_embeddings, all_labels)
+                print("Prototype initialization complete.")
 
         # Train the model
         print(f"\nStarting training for {args.num_epochs} epochs...")
@@ -622,7 +700,11 @@ def main():
             lambda_compact=args.lambda_compact,
             class_weights=class_weights,
             verbose=True,
-            checkpoint_dir=model_save_dir
+            checkpoint_dir=model_save_dir,
+            start_epoch=start_epoch,
+            best_val_loss=resume_best_val_loss,
+            optimizer=optimizer,
+            scheduler=scheduler,
         )
 
         training_time = time.time() - start_time
@@ -658,7 +740,7 @@ def main():
             raise ValueError(f"Model path not provided or does not exist: {args.model_path}")
 
         print(f"Loading pre-trained model from {args.model_path}")
-        checkpoint = torch.load(args.model_path, map_location=device)
+        checkpoint = torch.load(args.model_path, map_location=device, weights_only=False)
         model = ProtoIDS(
             input_dim=checkpoint['protoids_args']['input_dim'],
             num_classes=checkpoint['protoids_args']['num_classes'],
