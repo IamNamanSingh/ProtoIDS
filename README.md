@@ -2,55 +2,147 @@
 
 **Prototype-Based Open-Set IoT Intrusion Detection**
 
-## What is ProtoIDS?
-ProtoIDS is an experimental deep learning approach for IoT intrusion detection. Traditional classifiers simply draw boundaries between known attacks, which causes them to confidently misclassify unseen/zero-day attacks as "normal" or some known attack type. 
+## What ProtoIDS is
 
-ProtoIDS solves this by learning "prototypes" (representative embeddings) for network behaviors. When an attack comes in, the model measures its cosine distance to these prototypes. If the attack is too far from any known prototype, it is flagged as **UNKNOWN**, rather than being misclassified.
+ProtoIDS is an experimental deep-learning approach for IoT/IIoT intrusion detection. Traditional classifiers draw boundaries between known attack classes, which causes them to confidently misclassify unseen / zero-day attacks as "normal" or some known attack type.
 
-## Project Status
-**Current Phase: Baseline & Preprocessing Completed, ProtoIDS Architecture Implementation Pending**
+ProtoIDS solves this by learning **prototypes** — representative embeddings of known network behaviors. At inference, an input's embedding is compared (cosine distance) to the learned prototypes. If it is too far from every known-class prototype, it is flagged as **UNKNOWN** rather than being forced into a known class. This is **open-set recognition**: the model can reject attacks it was never trained on.
 
-What has been completed:
-- Thorough forensic analysis and preprocessing of two massive datasets: CICIoT2023 and Edge-IIoTset.
-- Created a manageable development subset (235,135 samples) of CICIoT2023 for rapid testing.
-- Built and evaluated closed-set baselines (Random Forest, Gradient Boosting, MLP).
+### Reference ProtoIDS method
+- Encoder: `input_dim -> 128 -> BatchNorm -> ReLU -> Dropout -> 64 -> ReLU -> embedding_dim -> L2-normalize` (embedding_dim = 32)
+- Prototypes: `num_prototypes` L2-normalized prototypes per known class
+- Class distance: cosine distance `d = 1 - z.p` to the nearest prototype of each class; final class distance = min over prototypes
+- Logits: `-16 x D_c`
+- Loss: CrossEntropy + `0.1 x compactness` (L2-compactness around assigned prototypes)
+- Unknown class: a reserved withheld index (e.g. 31) excluded from training/scaler/prototype/threshold fitting
+- Threshold: frozen from known-validation minimum distance (e.g. 90th percentile)
 
-Current Development Baselines (CICIoT2023, Closed-Set):
-- **Random Forest**: Accuracy ≈ 99.12%, Macro-F1 ≈ 82.40%
-- **Gradient Boosting**: Accuracy ≈ 99.00%, Macro-F1 ≈ 74.63%
-- **MLP**: Accuracy ≈ 91.09%, Macro-F1 ≈ 64.70%
+## Repository structure
 
-*(Note: These are initial development results on known classes, not final research metrics. An older ablation study had scaling issues and its numbers should be ignored.)*
+```
+Capstone Project/
+├── README.md                      # this file
+├── COLLABORATOR_HANDOFF.md        # detailed notes for the next developer
+├── EXPERIMENT_STATUS.md           # task-by-task completion status (5B–5P, 6A–6F, 6G, X1–X22)
+├── NEXT_STEPS_FOR_COLLABORATOR.md # prioritized plan for continuing development
+├── DATASET_PROVENANCE_AND_LICENSE_STATUS.md  # dataset clearance & license status
+├── REPRODUCIBILITY.md             # environment, dependencies, safe test commands
+├── requirements.txt               # pinned Python dependencies
+├── .gitignore
+├── HANDOVER.md                    # legacy developer handoff
+├── src/
+│   ├── baselines/                 # closed-set baselines (RF, GB, MLP) + ablation
+│   ├── preprocessing/             # CICIoT2023 / Edge-IIoTset preprocessing pipelines
+│   └── protoids/
+│       ├── encoder.py
+│       ├── protoids_model.py
+│       ├── prototype_layer.py
+│       ├── training.py            # train loop + checkpoint save/load for resume
+│       ├── train_protoids.py      # CLI incl. --resume; open-set evaluation metrics
+│       ├── dataset.py
+│       ├── autoencoder.py
+│       ├── pretrain_ae.py
+│       ├── cross_evaluate.py
+│       └── dnn_edgeiiot/          # DNN-EdgeIIoT dedicated implementation (Task 6F)
+├── experiments/
+│   ├── data/                      # small preprocessed development subsets (tracked)
+│   ├── dnn_edgeiiot_*/            # DNN-EdgeIIoT task artifacts (Tasks 6A–6G)
+│   ├── protoids_task6g_x17_*/     # X17 scientific readiness audit
+│   ├── protoids_task6g_x19_*/     # X19 additional dataset discovery & acquisition
+│   ├── protoids_task6g_x20_*/     # X20 dataset protocol design
+│   ├── protoids_task6g_x21_*/     # X21 readiness blocker resolution
+│   └── protoids_task6g_x22_*/     # X22 final dataset clearance & provenance audit
+├── reports/                       # experiment reports, figures, methodology
+│   ├── figures/                   # SVG figures from X-series inheritances
+│   ├── task5*.md                  # CICIoT2023 task reports (5B–5P)
+│   ├── task6*.md                  # DNN-EdgeIIoT task reports (6A–6G)
+│   └── task6g_x*_report.md        # X-series reports
+└── results/                       # baseline results and manifests (tracked)
+```
 
-## Setup Instructions
+**NOT tracked (intentionally):** raw datasets, Kaggle/UNSW archives, `.venv*`, large processed training memmaps/parquet (e.g. `experiments/reproducibility_2026_12_05/`), model checkpoints, temp/scratch logs. See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` and `COLLABORATOR_HANDOFF.md`.
 
-### 1. Install Requirements
+## Primary and secondary datasets
+
+| Dataset | Role | Classes | Status | Notes |
+|---|---|---|---|---|
+| CICIoT2023 | Primary experiment | 31 known + 3 withheld | Frozen / ready | Baseline open-set results recorded; test set locked |
+| DNN-EdgeIIoT (Edge-IIoTset) | Secondary diagnostic | 12 known + unknown Uploading | Exploratory | Class collapse observed; not a second benchmark |
+| X-IIoTID | Candidate additional dataset | 8 known + Weaponization withheld | **BLOCKED** | License unresolved — do not use for non-read-only work |
+| UNSW-NB15 | Candidate additional dataset | 8 known + DoS withheld | Cleared w/ limitations | Academic use permitted; Kaggle-mirror byte identity unverified |
+
+See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and conditions.
+
+## Completed experiments
+
+- **Tasks 5B–5P (CICIoT2023):** preprocessing reconstruction, open-set baseline, prototype-movement candidate analysis, frozen-validation evaluation, locked final test evaluation. Baseline locked-test KRR ≈ 10.05%, FAR ≈ 1.51%; prototype-movement candidate KRR ≈ 8.61%, FAR unchanged.
+- **Tasks 6A–6F (DNN-EdgeIIoT):** implementation, protocol design, grouping/duplicate resolution, model-readiness audit; 79/79 synthetic tests pass under `.venv_repro`.
+- **Task 6G:** baseline training (100 epochs), progress reporting, reliability improvements (checkpoint resume, loss-label validation, known-only validation accuracy).
+- **X17–X22:** scientific readiness audit, additional-dataset discovery/acquisition (X-IIoTID, UNSW-NB15), protocol design, readiness blocker resolution, final dataset clearance & provenance audit.
+
+## Current scientific findings
+
+- CICIoT2023 primary experiment is scientifically ready under its defined protocol; prototype movement reduced known-rejection rate modestly with FAR unchanged.
+- DNN-EdgeIIoT is a diagnostic secondary study — four of twelve known classes had zero F1 in one recorded validation diagnostic; no threshold calibration or test evaluation was performed. **Do not present it as a successful second benchmark.**
+- X-IIoTID: usage license unresolved → BLOCKED. UNSW-NB15: academic permission confirmed by the authoritative publisher, but local Kaggle-mirror copy byte-identity to the authoritative release is unverified.
+
+## Installation
+
+### Python version
+Python 3.12.x is used (`.venv_repro`: Python 3.12.4, torch 2.15.0+cpu, numpy 1.26.4, pandas 2.3.3, scikit-learn 1.9.1, joblib 1.6.0).
+
+### Dependencies
 ```bash
+python -m venv .venv_repro
+. .venv_repro/Scripts/activate      # Windows (Git Bash)
+# or: source .venv_repro/bin/activate  # Linux/macOS
 pip install -r requirements.txt
 ```
 
-### 2. Datasets
-The project uses two massive datasets which are **NOT** tracked in version control due to their size (multi-GB). You will need to download them and place them in the root directory:
-- `CICIOT23/` (CICIoT2023 dataset)
-- `DNN-EdgeIIoT-dataset.csv/` (Edge-IIoTset dataset)
+## How to run safe synthetic tests
 
-*(Note: We already have preprocessed subsets in `experiments/data/` for rapid prototyping.)*
+Run only the lightweight, synthetic test suites — do **not** run full training on real datasets:
 
-### 3. Running Existing Code
-To run the preprocessing pipelines:
 ```bash
-python src/preprocessing/ciciot_preprocessing.py
-python src/preprocessing/edgeiiot_preprocessing.py
+# ProtoIDS open-set metrics tests
+python -m pytest src/protoids/test_open_set_metrics.py -q
+
+# ProtoIDS training-reliability tests
+python -m pytest src/protoids/test_training_reliability.py -q
+
+# DNN-EdgeIIoT synthetic suite (79 tests)
+python -m pytest tests/dnn_edgeiiot/ -q
 ```
 
-To run the baseline models on the development subset:
-```bash
-python src/baselines/run_baselines.py
-```
+These are CPU-safe and quick. Full training on the real datasets is **not** a casual operation and must not be run without explicit approval (see `NEXT_STEPS_FOR_COLLABORATOR.md`).
 
-## Next Steps
-The next phase is to implement and test the ProtoIDS model (see `HANDOVER.md` for detailed developer instructions):
-1. Fix the ablation study.
-2. Implement the ProtoIDS encoder, prototype learning, and loss functions.
-3. Conduct open-set experiments (withholding specific attack classes).
-4. Evaluate cross-dataset generalization.
+## Where to find reports and evidence
+
+- `reports/` — all experiment reports (Tasks 5B–5P, 6A–6G, X17–X22)
+- `reports/figures/` — SVG figures
+- `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md` — state inventory
+- `reports/github_collaborator_handoff_publication_audit.md` — this publication's audit
+
+## Dataset acquisition restrictions
+
+- **CICIoT2023:** existing frozen primary experiment; do not modify.
+- **DNN-EdgeIIoT:** existing Edge-IIoTset-derived artifacts; do not re-download raw PCAP.
+- **X-IIoTID:** license unresolved → **BLOCKED**. Do not redistribute; do not run non-read-only experiments until permission is resolved.
+- **UNSW-NB15:** academic research use permitted by the authoritative publisher (UNSW Sydney, in perpetuity), but the local Kaggle-mirror copy's byte-identity to the authoritative release is unverified. Re-download from the authoritative UNSW source and confirm match before any non-read-only use.
+
+## Current project status
+
+ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22. No experiment execution (training/inference/calibration/evaluation) occurred in X22 or X23. The next developer should not start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval and dataset clearance conditions are met.
+
+## How to continue development
+
+1. Read `README.md`, `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md`.
+2. Set up the environment per `REPRODUCIBILITY.md`; run the safe synthetic tests above.
+3. Resolve dataset permissions (`NEXT_STEPS_FOR_COLLABORATOR.md` Phase 2) before any additional dataset work.
+4. Decide on additional experiments vs. finalizing the capstone report (Phases 3–5).
+
+## Git collaboration
+
+- Current development branch: `protoids-next` (remote `origin` = https://github.com/IamNamanSingh/ProtoIDS.git)
+- Do not force-push; do not overwrite remote history; do not delete historical artifacts.
+- Ask before running long CPU experiments or starting new tasks (X23 requires explicit approval).
