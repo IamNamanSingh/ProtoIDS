@@ -1,0 +1,11 @@
+{
+  "generated_utc": "2026-12-07T03:03:34Z",
+  "hashes": {
+    "diagnostic_metrics.json": "19c35aeda47be2cccab54770e26bc8bb0f6cdb30ec06340e46a2b6e1757cd7ea",
+    "confusion_matrix.csv": "7cda74439f46e1ed6e480eb0769648fc0c4be73495a75b73f9103f1cbabaeac7",
+    "per_class_metrics.csv": "07935cd110fe4cd5c5a8bf8a365562a6c9c823b06b6964bdb2fc4714d6dffc33",
+    "prototype_stats.csv": "30e8492b41cd0707ca0a25c0f1d1307178928e9b7f3568a94519065158c3c5f7",
+    "class_distance_statistics.json": "933d2a1b885b21379a96c92026b5902d1ab635712964159269c08dbaaa7e0e12",
+    "data_provenance.json": "2f3f5e17552f6e1440590772144c6cf42d9434cb9c1dfb69b79256fa756433bf"
+  }
+}

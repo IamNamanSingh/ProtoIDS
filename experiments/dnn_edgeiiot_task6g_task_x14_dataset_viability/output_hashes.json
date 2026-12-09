@@ -1,0 +1,70 @@
+{
+  "task": "6G-X14",
+  "description": "SHA-256 integrity hashes for all Task 6G-X14 deliverables (15 assessment files + 1 report). output_hashes.json is excluded from its own hash list (self-referential).",
+  "computed_at_utc": "2026-12-07T23:30:00+00:00",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "deliverables": [
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/candidate_dataset_inventory.csv",
+      "sha256": "6772d4ac072441a456ef40422b89c951a00df2f0fd935859f0ea6e299122c063"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/ransomware_dataset_assessment.csv",
+      "sha256": "ee00d665ba46acde7dd29c301e716a021f8bc90497f8aa4aa18a1e2dd5054e45"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/backdoor_dataset_assessment.csv",
+      "sha256": "27db33e33b6d0501cf72aa9f046eb8cf49c99742daeabeb74aae02da1fbb0da2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/general_intrusion_dataset_assessment.csv",
+      "sha256": "38c2c5433e3a7875bcb0140e18ba090fd10f116c07ebdf84780c3407dd438788"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/packet_format_assessment.csv",
+      "sha256": "f832373a8bff2f8e6a6accbfe46fe590d32c282fd5158e4f49a68ba30be3a8ac"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/label_reliability_assessment.csv",
+      "sha256": "c0445334a2eacbbe65d8ea0c385bd6b89057b872cae41a2b20bb414a20fcb25f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/session_independence_assessment.csv",
+      "sha256": "f0246635f6ab83e46ba939b2eb72dc087050d6cd77c5d456118276591888e010"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/collection_provenance_assessment.csv",
+      "sha256": "5c2d4357868083007d9fe304583070bc5a373c1e1fb5665c953d984c885b7f35"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/license_and_access_assessment.csv",
+      "sha256": "6a20f4c3caafa41f754503c6be425f79f05882af4125d1613ffd9785b561223c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/storage_feasibility_assessment.csv",
+      "sha256": "b7641fa29098bd39857dfac306b05a53e2420c5fe5ad2aa446f77166af34158d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/x9_feature_compatibility_assessment.csv",
+      "sha256": "4431bf52017fa4f8db49dbfcc719f47e03f5aa9a483abcdfc5bdedc32b77c92d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/candidate_weighted_scores.json",
+      "sha256": "82faca75f407142909c1f88d36ae01adc306f0e9beb4385be16da5de43764190"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/evidence_register.csv",
+      "sha256": "7172b8d25869c860b87d0b1f3ed5732674072e7bcbaec69b044e1cffc718c1d5"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/research_metadata.json",
+      "sha256": "691bf05393179eba1c2737ab969124583cc9c4a640c2d5a9b06dda5a3a65664a"
+    },
+    {
+      "path": "reports/task6g_x14_independent_dataset_viability_report.md",
+      "sha256": "5e2b18e110c3e8f0726a3db9092b26633f236e73692a4d9ed946c53830680ad6"
+    }
+  ],
+  "note": "All 16 deliverables hashed after final writes; no deliverable was modified after hashing. Hashes verify byte-level integrity of the read-only investigation outputs."
+}

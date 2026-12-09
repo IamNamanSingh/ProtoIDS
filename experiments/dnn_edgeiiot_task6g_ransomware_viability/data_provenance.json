@@ -1,0 +1,20 @@
+{
+  "generated_utc": "2026-12-07T10:08:06.509974+00:00",
+  "audit": "Task 6G-X5 Ransomware Separability and Four-Feature Protocol Viability Audit",
+  "read_only": true,
+  "no_training": true,
+  "no_inference": true,
+  "no_scaler_fitting": true,
+  "no_threshold_calibration": true,
+  "no_modifications": true,
+  "task6a_6g_artifacts_untouched": true,
+  "original_dataset_untouched": true,
+  "dataset": {
+    "path": "C:\\Users\\LENOVO\\Desktop\\workspace/Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "expected_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "sha256_match": true,
+    "rows": 2219201,
+    "columns": 63
+  }
+}

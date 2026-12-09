@@ -1,0 +1,437 @@
+{
+  "generated_at_utc": "2026-12-07T14:38:49.012433+00:00",
+  "input_file": "experiments/dnn_edgeiiot_task6g_pcap_stage2/stage2_feature_matrix.csv",
+  "classes": [
+    "Backdoor",
+    "Heart_Rate_Normal",
+    "Ransomware"
+  ],
+  "thresholds": {
+    "cohen_d_abs": 0.5,
+    "mi_bits": 0.01,
+    "exact_vector_overlap": 0.9,
+    "corr_redundancy": 0.9
+  },
+  "sets": {
+    "A": {
+      "name": "PCAP-only conservative",
+      "n_features": 31,
+      "n_passing_all_gates": 15,
+      "gate_pass_rate": 0.4838709677419355,
+      "cohen_d": {
+        "n_above_threshold": 15,
+        "max_abs": 4.530774388916964,
+        "mean_abs": 0.8150837225543976
+      },
+      "mutual_information": {
+        "n_above_threshold": 30,
+        "max_bits": 0.2421196943837064
+      },
+      "exact_vector_overlap": {
+        "ransomware_vs_normal": {
+          "max_overlap": 0.25575757575757574,
+          "min_overlap": 0.25575757575757574,
+          "mean_overlap": 0.25575757575757574
+        }
+      },
+      "passing_features": [
+        {
+          "feature": "syn_rate",
+          "cohens_d_ransom_vs_normal": 4.530774388916964,
+          "mi_bits_ransomware_vs_normal": 0.057338297640606564,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "rst_rate",
+          "cohens_d_ransom_vs_normal": -3.0690892379158914,
+          "mi_bits_ransomware_vs_normal": 0.13386989463030896,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "bwd_rst_count",
+          "cohens_d_ransom_vs_normal": -2.797293488455103,
+          "mi_bits_ransomware_vs_normal": 0.1351954498926489,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "tcp_rst_count",
+          "cohens_d_ransom_vs_normal": -2.797293488455103,
+          "mi_bits_ransomware_vs_normal": 0.1351954498926489,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "burst_rate",
+          "cohens_d_ransom_vs_normal": 1.8780779993985455,
+          "mi_bits_ransomware_vs_normal": 0.11221974833712449,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "bwd_pkt_len_mean",
+          "cohens_d_ransom_vs_normal": -1.4129495557674678,
+          "mi_bits_ransomware_vs_normal": 0.17673049020797105,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_median",
+          "cohens_d_ransom_vs_normal": 0.8676356255915609,
+          "mi_bits_ransomware_vs_normal": 0.17591233358010172,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "tcp_syn_count",
+          "cohens_d_ransom_vs_normal": -0.8401480436123662,
+          "mi_bits_ransomware_vs_normal": 0.018338236392165808,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_syn_count",
+          "cohens_d_ransom_vs_normal": -0.8401480436123662,
+          "mi_bits_ransomware_vs_normal": 0.018338236392165808,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "flow_iat_mean",
+          "cohens_d_ransom_vs_normal": 0.7571540928803956,
+          "mi_bits_ransomware_vs_normal": 0.13471054561082546,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_pkt_len_mean",
+          "cohens_d_ransom_vs_normal": 0.7479338278498756,
+          "mi_bits_ransomware_vs_normal": 0.16947708232037162,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_std",
+          "cohens_d_ransom_vs_normal": -0.7102983353864498,
+          "mi_bits_ransomware_vs_normal": 0.0793107848077128,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_iat_mean",
+          "cohens_d_ransom_vs_normal": 0.6653119193714154,
+          "mi_bits_ransomware_vs_normal": 0.18575745935287333,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_mean",
+          "cohens_d_ransom_vs_normal": 0.5845708383241247,
+          "mi_bits_ransomware_vs_normal": 0.16947708232037312,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_min",
+          "cohens_d_ransom_vs_normal": 0.508204786043483,
+          "mi_bits_ransomware_vs_normal": 0.17591233358010172,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        }
+      ],
+      "verdict_note": "At least one feature passes all three gates vs Normal (15 features)"
+    },
+    "B": {
+      "name": "PCAP expanded",
+      "n_features": 37,
+      "n_passing_all_gates": 19,
+      "gate_pass_rate": 0.5135135135135135,
+      "cohen_d": {
+        "n_above_threshold": 19,
+        "max_abs": 4.530774388916964,
+        "mean_abs": 0.8736085706505526
+      },
+      "mutual_information": {
+        "n_above_threshold": 34,
+        "max_bits": 0.2421196943837064
+      },
+      "exact_vector_overlap": {
+        "ransomware_vs_normal": {
+          "max_overlap": 0.25575757575757574,
+          "min_overlap": 0.25575757575757574,
+          "mean_overlap": 0.25575757575757574
+        }
+      },
+      "passing_features": [
+        {
+          "feature": "syn_rate",
+          "cohens_d_ransom_vs_normal": 4.530774388916964,
+          "mi_bits_ransomware_vs_normal": 0.057338297640606564,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "ack_rate",
+          "cohens_d_ransom_vs_normal": -3.9021187456660393,
+          "mi_bits_ransomware_vs_normal": 0.16552393361021137,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "rst_rate",
+          "cohens_d_ransom_vs_normal": -3.0690892379158914,
+          "mi_bits_ransomware_vs_normal": 0.13386989463030896,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "bwd_rst_count",
+          "cohens_d_ransom_vs_normal": -2.797293488455103,
+          "mi_bits_ransomware_vs_normal": 0.1351954498926489,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "tcp_rst_count",
+          "cohens_d_ransom_vs_normal": -2.797293488455103,
+          "mi_bits_ransomware_vs_normal": 0.1351954498926489,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "packets_per_second",
+          "cohens_d_ransom_vs_normal": 1.9111370623352926,
+          "mi_bits_ransomware_vs_normal": 0.04364226883620906,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "burst_rate",
+          "cohens_d_ransom_vs_normal": 1.8780779993985455,
+          "mi_bits_ransomware_vs_normal": 0.11221974833712449,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "bwd_pkt_len_mean",
+          "cohens_d_ransom_vs_normal": -1.4129495557674678,
+          "mi_bits_ransomware_vs_normal": 0.17673049020797105,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_median",
+          "cohens_d_ransom_vs_normal": 0.8676356255915609,
+          "mi_bits_ransomware_vs_normal": 0.17591233358010172,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_syn_count",
+          "cohens_d_ransom_vs_normal": -0.8401480436123662,
+          "mi_bits_ransomware_vs_normal": 0.018338236392165808,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "tcp_syn_count",
+          "cohens_d_ransom_vs_normal": -0.8401480436123662,
+          "mi_bits_ransomware_vs_normal": 0.018338236392165808,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "flow_iat_mean",
+          "cohens_d_ransom_vs_normal": 0.7571540928803956,
+          "mi_bits_ransomware_vs_normal": 0.13471054561082546,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_pkt_len_mean",
+          "cohens_d_ransom_vs_normal": 0.7479338278498756,
+          "mi_bits_ransomware_vs_normal": 0.16947708232037162,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_std",
+          "cohens_d_ransom_vs_normal": -0.7102983353864498,
+          "mi_bits_ransomware_vs_normal": 0.0793107848077128,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_iat_mean",
+          "cohens_d_ransom_vs_normal": 0.6653119193714154,
+          "mi_bits_ransomware_vs_normal": 0.18575745935287333,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "fwd_bwd_iat_ratio",
+          "cohens_d_ransom_vs_normal": 0.6580950707304669,
+          "mi_bits_ransomware_vs_normal": 0.1850692081211228,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_mean",
+          "cohens_d_ransom_vs_normal": 0.5845708383241247,
+          "mi_bits_ransomware_vs_normal": 0.16947708232037312,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "bytes_per_packet",
+          "cohens_d_ransom_vs_normal": 0.584570836152328,
+          "mi_bits_ransomware_vs_normal": 0.16947708232037312,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        },
+        {
+          "feature": "pkt_len_min",
+          "cohens_d_ransom_vs_normal": 0.508204786043483,
+          "mi_bits_ransomware_vs_normal": 0.17591233358010172,
+          "overlap_ransomware_vs_normal": 0.25575757575757574
+        }
+      ],
+      "verdict_note": "At least one feature passes all three gates vs Normal (19 features)"
+    }
+  },
+  "correlation": {
+    "n_redundant_pairs_set_A": 34,
+    "n_redundant_pairs_set_B": 41,
+    "top_pairs": [
+      {
+        "feature_set": "B",
+        "feature_1": "bytes_per_packet",
+        "feature_2": "pkt_len_mean",
+        "abs_pearson_r": 1.0000000000000007
+      },
+      {
+        "feature_set": "A",
+        "feature_1": "fwd_syn_count",
+        "feature_2": "tcp_syn_count",
+        "abs_pearson_r": 1.0
+      },
+      {
+        "feature_set": "B",
+        "feature_1": "bwd_rst_count",
+        "feature_2": "tcp_rst_count",
+        "abs_pearson_r": 1.0
+      },
+      {
+        "feature_set": "A",
+        "feature_1": "bwd_rst_count",
+        "feature_2": "tcp_rst_count",
+        "abs_pearson_r": 1.0
+      },
+      {
+        "feature_set": "B",
+        "feature_1": "fwd_syn_count",
+        "feature_2": "tcp_syn_count",
+        "abs_pearson_r": 1.0
+      },
+      {
+        "feature_set": "B",
+        "feature_1": "fwd_byte_count",
+        "feature_2": "total_bytes",
+        "abs_pearson_r": 0.9999710163688806
+      },
+      {
+        "feature_set": "A",
+        "feature_1": "fwd_byte_count",
+        "feature_2": "total_bytes",
+        "abs_pearson_r": 0.9999710163688806
+      },
+      {
+        "feature_set": "B",
+        "feature_1": "bwd_byte_count",
+        "feature_2": "bwd_packet_count",
+        "abs_pearson_r": 0.9999633669991828
+      },
+      {
+        "feature_set": "A",
+        "feature_1": "bwd_byte_count",
+        "feature_2": "bwd_packet_count",
+        "abs_pearson_r": 0.9999633669991828
+      },
+      {
+        "feature_set": "B",
+        "feature_1": "fwd_packet_count",
+        "feature_2": "total_packets",
+        "abs_pearson_r": 0.9998750639782333
+      }
+    ]
+  },
+  "segment_stability": {
+    "n_segments": 4,
+    "drift_mean_abs_features": 0.3686246888234307,
+    "drift_high_features": [
+      {
+        "class": "Ransomware",
+        "feature": "burst_rate",
+        "segment_drift": 1.9351443169530806,
+        "min_segment_mean": 0.0,
+        "max_segment_mean": 231.44705913483222,
+        "overall_std": 119.60196307180223
+      },
+      {
+        "class": "Ransomware",
+        "feature": "bwd_pkt_len_mean",
+        "segment_drift": 2.117139875714591,
+        "min_segment_mean": 0.0,
+        "max_segment_mean": 58.83495145631068,
+        "overall_std": 27.78982727178109
+      },
+      {
+        "class": "Backdoor",
+        "feature": "fwd_syn_count",
+        "segment_drift": 1.925039148094038,
+        "min_segment_mean": 0.21292775665399238,
+        "max_segment_mean": 1.0038167938931297,
+        "overall_std": 0.41084309273412106
+      },
+      {
+        "class": "Ransomware",
+        "feature": "fwd_syn_count",
+        "segment_drift": 2.021748125566191,
+        "min_segment_mean": 0.0,
+        "max_segment_mean": 1.058252427184466,
+        "overall_std": 0.5234343555461839
+      },
+      {
+        "class": "Ransomware",
+        "feature": "proto",
+        "segment_drift": 1.3472145623633325,
+        "min_segment_mean": 3.0531400966183573,
+        "max_segment_mean": 7.684466019417476,
+        "overall_std": 3.4377047666953158
+      },
+      {
+        "class": "Backdoor",
+        "feature": "syn_rate",
+        "segment_drift": 1.9234982888685792,
+        "min_segment_mean": 0.21292775665399238,
+        "max_segment_mean": 1.0,
+        "overall_std": 0.4091879092895101
+      },
+      {
+        "class": "Ransomware",
+        "feature": "syn_rate",
+        "segment_drift": 2.1206412804858705,
+        "min_segment_mean": 0.0,
+        "max_segment_mean": 0.9805825242718447,
+        "overall_std": 0.4623990550844403
+      },
+      {
+        "class": "Backdoor",
+        "feature": "tcp_syn_count",
+        "segment_drift": 1.925039148094038,
+        "min_segment_mean": 0.21292775665399238,
+        "max_segment_mean": 1.0038167938931297,
+        "overall_std": 0.41084309273412106
+      },
+      {
+        "class": "Ransomware",
+        "feature": "tcp_syn_count",
+        "segment_drift": 2.021748125566191,
+        "min_segment_mean": 0.0,
+        "max_segment_mean": 1.058252427184466,
+        "overall_std": 0.5234343555461839
+      },
+      {
+        "class": "Backdoor",
+        "feature": "packets_per_second",
+        "segment_drift": 1.7001455862076318,
+        "min_segment_mean": 434.7222190088053,
+        "max_segment_mean": 615969816.5258441,
+        "overall_std": 362303903.1484444
+      }
+    ]
+  },
+  "figures": [
+    "experiments/dnn_edgeiiot_task6g_pcap_stage2\\cohens_d_plot_setA.png",
+    "experiments/dnn_edgeiiot_task6g_pcap_stage2\\cohens_d_plot_setB.png",
+    "experiments/dnn_edgeiiot_task6g_pcap_stage2\\overlap_plot_setA.png",
+    "experiments/dnn_edgeiiot_task6g_pcap_stage2\\overlap_plot_setB.png"
+  ],
+  "outputs": {
+    "separability_results": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\separability_results.csv",
+    "separability_summary": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\separability_summary.json",
+    "correlation_results": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\correlation_results.csv",
+    "distribution_summaries": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\distribution_summaries.json",
+    "segment_stability": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\segment_stability_results.csv",
+    "segment_drift": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\segment_drift_summary.csv"
+  }
+}

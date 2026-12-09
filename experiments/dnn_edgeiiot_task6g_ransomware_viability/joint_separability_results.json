@@ -1,0 +1,165 @@
+{
+  "four_features": [
+    "tcp.len",
+    "tcp.flags",
+    "icmp.checksum",
+    "tcp.connection.syn"
+  ],
+  "class_unique_vector_counts": {
+    "Backdoor": 136,
+    "DDoS_HTTP": 223,
+    "DDoS_ICMP": 54576,
+    "DDoS_TCP": 3,
+    "DDoS_UDP": 1,
+    "Normal": 1453,
+    "Password": 15,
+    "Port_Scanning": 3,
+    "Ransomware": 30,
+    "SQL_injection": 175,
+    "Vulnerability_scanner": 365,
+    "XSS": 42,
+    "Uploading": 28,
+    "MITM": 46,
+    "Fingerprinting": 580
+  },
+  "cross_class_identical_groups": 51,
+  "top_cross_class_identical_groups": [
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "Normal",
+        "Password",
+        "Ransomware",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "count": 764356
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "Normal",
+        "Password",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "count": 166579
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "DDoS_ICMP",
+        "DDoS_TCP",
+        "DDoS_UDP",
+        "Fingerprinting",
+        "MITM",
+        "Normal",
+        "Password",
+        "Port_Scanning",
+        "Ransomware",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "count": 139525
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "Fingerprinting",
+        "Normal",
+        "Password",
+        "Port_Scanning",
+        "Ransomware",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "count": 127529
+    },
+    {
+      "classes": [
+        "DDoS_HTTP",
+        "Normal",
+        "Password",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "count": 100397
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "DDoS_TCP",
+        "Fingerprinting",
+        "Port_Scanning",
+        "Ransomware",
+        "Uploading"
+      ],
+      "count": 38093
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "Normal",
+        "Ransomware",
+        "Uploading"
+      ],
+      "count": 3876
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "Password",
+        "Ransomware",
+        "Uploading",
+        "Vulnerability_scanner"
+      ],
+      "count": 3569
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "Normal",
+        "Ransomware",
+        "Vulnerability_scanner"
+      ],
+      "count": 3150
+    },
+    {
+      "classes": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "Normal",
+        "Ransomware",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "count": 1660
+    }
+  ],
+  "ransomware": {
+    "unique_vectors": 30,
+    "total_rows": 10925,
+    "rows_shared_exact_vector": 10925,
+    "pct_rows_shared_exact_vector": 100.0
+  },
+  "interpretation": "Exact vector identity across classes means those rows are indistinguishable by the four features alone. A high proportion of Ransomware rows sharing exact vectors with other classes indicates fundamental feature-set limitation for Ransomware separation."
+}

@@ -1,0 +1,49 @@
+[2026-12-06T20:18:34.174288+00:00] ========================================================================
+[2026-12-06T20:18:34.176969+00:00] Task 6G — DNN-EdgeIIoT ProtoIDS baseline training run
+[2026-12-06T20:18:34.178026+00:00] Seed: 42 | Max epochs: 100 | Batch size: 256
+[2026-12-06T20:18:34.178026+00:00] LR: 0.001 | Compactness lambda: 0.1
+[2026-12-06T20:18:34.178975+00:00] Logit scale: 16.0
+[2026-12-06T20:18:34.180976+00:00] Data source (read-only): C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d2_scaler_remediation\processed
+[2026-12-06T20:18:34.180976+00:00] Checkpoints dir: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\checkpoints
+[2026-12-06T20:18:34.184784+00:00] ========================================================================
+[2026-12-06T20:18:34.196548+00:00] Seed set to 42 (Python, NumPy, PyTorch CPU).
+[2026-12-06T20:18:34.205397+00:00] Model built: input_dim=3, embed_dim=32, n_known=12, prototypes=36, unknown_index=12
+[2026-12-06T20:18:34.206793+00:00] Loading known-train arrays: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d2_scaler_remediation\processed\X_known_train.npy
+[2026-12-06T20:18:34.248550+00:00]   X_train shape=(1525545, 3) dtype=float32
+[2026-12-06T20:18:34.250553+00:00]   y_train shape=(1525545,) dtype=int64
+[2026-12-06T20:18:34.312854+00:00]   y min=0 max=11 unique=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[2026-12-06T20:18:34.314396+00:00] Encoding known-train embeddings with initialized encoder (batch 10000)...
+[2026-12-06T20:18:36.090392+00:00]   Embeddings shape=(1525545, 32) encoded in 1.8s
+[2026-12-06T20:18:36.189402+00:00]   Finite: True
+[2026-12-06T20:18:36.191397+00:00] Running KMeans k=3 per known class on known-train embeddings (seed 42)...
+[2026-12-06T20:18:59.143441+00:00]   Prototypes shape=(36, 32) in 23.0s
+[2026-12-06T20:18:59.144992+00:00]   Finite: True
+[2026-12-06T20:18:59.145968+00:00]   Class-major convention: prototypes[3c:3c+3] -> class c (c in 0..11)
+[2026-12-06T20:18:59.148683+00:00] KMeans cluster centers assigned to model.prototypes.data.
+[2026-12-06T20:18:59.156357+00:00] Initial prototypes saved to C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\prototype_init\initial_prototypes.npy
+[2026-12-06T20:18:59.158375+00:00] Building DataLoaders: known_train (shuffle=True), known_val (shuffle=False)...
+[2026-12-06T20:18:59.251975+00:00]   known_train: 1525545 samples, 5960 batches
+[2026-12-06T20:18:59.253485+00:00]   known_val:   326901 samples, 1277 batches
+[2026-12-06T20:19:07.303545+00:00] Optimizer: Adam(lr=0.001)
+[2026-12-06T20:19:07.305375+00:00] Scheduler: ReduceLROnPlateau(mode=min, factor=0.5, patience=10)
+[2026-12-06T20:19:07.306415+00:00] Loss: CE + 0.1 * compactness (known classes 0..11 only)
+[2026-12-06T20:19:07.307413+00:00] Progress reports will be written to: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\progress_reports
+[2026-12-06T20:19:07.308390+00:00] Starting train.fit(...) — known_train only, known_val validation, max 100 epochs.
+[2026-12-06T20:19:07.310412+00:00] Early stopping: DISABLED. Best checkpoint on known-val loss only.
+[2026-12-06T20:19:07.310412+00:00] Progress report after every 10 completed epochs.
+[2026-12-06T23:13:20.488081+00:00] Training completed in 10453.2s (174.2 min).
+[2026-12-06T23:13:20.489083+00:00] Epochs completed: 100 (last epoch index: 99)
+[2026-12-06T23:13:20.489083+00:00] Best val_loss: 0.884527 at epoch 68
+[2026-12-06T23:13:20.489083+00:00] Latest checkpoint saved by fit() during training: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\checkpoints\latest_checkpoint.pth
+[2026-12-06T23:13:20.489083+00:00] Best checkpoint saved by fit() during training: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\checkpoints\best_model.pth
+[2026-12-06T23:13:20.491805+00:00] Final (post-training) prototypes saved: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\checkpoints\final_prototypes.npy
+[2026-12-06T23:13:20.516798+00:00] Output hash manifest written: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42_rerun01\verification\output_hashes.json
+[2026-12-06T23:13:20.517797+00:00] ========================================================================
+[2026-12-06T23:13:20.517797+00:00] Task 6G baseline training run COMPLETE.
+[2026-12-06T23:13:20.518796+00:00] Best val_loss: 0.884527 (epoch 68)
+[2026-12-06T23:13:20.518796+00:00] Final val known accuracy: 0.7785
+[2026-12-06T23:13:20.518796+00:00] Total elapsed: 10486.3s (174.8 min)
+[2026-12-06T23:13:20.519957+00:00] NO test-set arrays were opened. NO unknown validation was used in loss.
+[2026-12-06T23:13:20.519957+00:00] STOPPED — awaiting explicit user approval before Task 6H/6I or any
+[2026-12-06T23:13:20.519957+00:00] unknown-validation / threshold / test-set work.
+[2026-12-06T23:13:20.519957+00:00] ========================================================================

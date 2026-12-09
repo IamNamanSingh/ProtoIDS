@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="848" height="460">
+<text x="10" y="30" font-family="sans-serif" font-size="18" font-weight="bold">F1-score by class (known validation)</text>
+<text x="10" y="52" font-family="sans-serif" font-size="12">F1 score</text>
+<line x1="60" y1="400" x2="60" y2="40" stroke="black" stroke-width="1"/>
+<line x1="55" y1="400" x2="60" y2="400" stroke="black" stroke-width="1"/>
+<text x="5" y="404" font-family="sans-serif" font-size="10" text-anchor="end">0.000</text>
+<line x1="55" y1="332" x2="60" y2="332" stroke="black" stroke-width="1"/>
+<text x="5" y="336" font-family="sans-serif" font-size="10" text-anchor="end">0.175</text>
+<line x1="55" y1="264" x2="60" y2="264" stroke="black" stroke-width="1"/>
+<text x="5" y="268" font-family="sans-serif" font-size="10" text-anchor="end">0.350</text>
+<line x1="55" y1="196" x2="60" y2="196" stroke="black" stroke-width="1"/>
+<text x="5" y="200" font-family="sans-serif" font-size="10" text-anchor="end">0.524</text>
+<line x1="55" y1="128" x2="60" y2="128" stroke="black" stroke-width="1"/>
+<text x="5" y="132" font-family="sans-serif" font-size="10" text-anchor="end">0.699</text>
+<line x1="55" y1="60" x2="60" y2="60" stroke="black" stroke-width="1"/>
+<text x="5" y="64" font-family="sans-serif" font-size="10" text-anchor="end">0.874</text>
+<rect x="70" y="263.6" width="50" height="136.4" fill="#4a90e2"/>
+<text x="95.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">Backdoor</text>
+<text x="95.0" y="257.6" font-family="sans-serif" font-size="10" text-anchor="middle">0.3507</text>
+<rect x="134" y="344.0" width="50" height="56.0" fill="#4a90e2"/>
+<text x="159.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">DDoS_HTTP</text>
+<text x="159.0" y="338.0" font-family="sans-serif" font-size="10" text-anchor="middle">0.1438</text>
+<rect x="198" y="400.0" width="50" height="0.0" fill="#4a90e2"/>
+<text x="223.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">DDoS_ICMP</text>
+<text x="223.0" y="394.0" font-family="sans-serif" font-size="10" text-anchor="middle">0.0000</text>
+<rect x="262" y="130.2" width="50" height="269.8" fill="#4a90e2"/>
+<text x="287.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">DDoS_TCP</text>
+<text x="287.0" y="124.2" font-family="sans-serif" font-size="10" text-anchor="middle">0.6934</text>
+<rect x="326" y="400.0" width="50" height="0.0" fill="#4a90e2"/>
+<text x="351.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">DDoS_UDP</text>
+<text x="351.0" y="394.0" font-family="sans-serif" font-size="10" text-anchor="middle">0.0000</text>
+<rect x="390" y="60.0" width="50" height="340.0" fill="#4a90e2"/>
+<text x="415.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">Normal</text>
+<text x="415.0" y="54.0" font-family="sans-serif" font-size="10" text-anchor="middle">0.8739</text>
+<rect x="454" y="363.8" width="50" height="36.2" fill="#4a90e2"/>
+<text x="479.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">Password</text>
+<text x="479.0" y="357.8" font-family="sans-serif" font-size="10" text-anchor="middle">0.0929</text>
+<rect x="518" y="400.0" width="50" height="0.0" fill="#4a90e2"/>
+<text x="543.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">Port_Scanning</text>
+<text x="543.0" y="394.0" font-family="sans-serif" font-size="10" text-anchor="middle">0.0000</text>
+<rect x="582" y="400.0" width="50" height="0.0" fill="#4a90e2"/>
+<text x="607.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">Ransomware</text>
+<text x="607.0" y="394.0" font-family="sans-serif" font-size="10" text-anchor="middle">0.0000</text>
+<rect x="646" y="335.8" width="50" height="64.2" fill="#4a90e2"/>
+<text x="671.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">SQL_injection</text>
+<text x="671.0" y="329.8" font-family="sans-serif" font-size="10" text-anchor="middle">0.1649</text>
+<rect x="710" y="60.8" width="50" height="339.2" fill="#4a90e2"/>
+<text x="735.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">Vulnerability_scanner</text>
+<text x="735.0" y="54.8" font-family="sans-serif" font-size="10" text-anchor="middle">0.8719</text>
+<rect x="774" y="350.7" width="50" height="49.3" fill="#4a90e2"/>
+<text x="799.0" y="420" font-family="sans-serif" font-size="11" text-anchor="middle">XSS</text>
+<text x="799.0" y="344.7" font-family="sans-serif" font-size="10" text-anchor="middle">0.1268</text>
+</svg>

@@ -1,0 +1,84 @@
+{
+  "scaler_class": "sklearn.preprocessing.StandardScaler",
+  "with_mean": true,
+  "with_std": true,
+  "n_features_in_": 3,
+  "n_features_expected": 3,
+  "feature_names_metadata": [
+    "tcp.len",
+    "http.content_length",
+    "mqtt.hdrflags"
+  ],
+  "feature_names_expected": [
+    "tcp.len",
+    "http.content_length",
+    "mqtt.hdrflags"
+  ],
+  "feature_names_match": true,
+  "n_samples_seen_": 1525545.0,
+  "n_samples_seen_expected": 1525545.0,
+  "n_samples_seen_guard": true,
+  "independent_fit_count": 1525545,
+  "fit_count_matches": true,
+  "independent_mean": [
+    120.15163105644213,
+    4.917344293350902,
+    12.194073593371549
+  ],
+  "saved_mean": [
+    45.7450530793913,
+    45.70482548859588,
+    45.81317037517739
+  ],
+  "mean_max_abs_diff": 74.40657797705083,
+  "independent_scale": [
+    365.9925896060548,
+    110.48423860436685,
+    43.57893031957714
+  ],
+  "saved_scale": [
+    221.55768822117267,
+    231.5629071221598,
+    231.6812017520981
+  ],
+  "scale_max_abs_diff": 188.10227143252098,
+  "fit_subset": "known_train rows only (partition code 0)",
+  "val_test_unknown_heldout_excluded_in_fit": 0,
+  "transform_max_abs_diff_per_partition": {
+    "known_train": {
+      "rows": 1525545,
+      "max_abs_diff_transform_vs_saved": 7.706700216658646e-06,
+      "saved_dtype": "float32",
+      "transform_computed_in_float64": true
+    },
+    "known_val": {
+      "rows": 326901,
+      "max_abs_diff_transform_vs_saved": 2.3795257320102792e-07,
+      "saved_dtype": "float32",
+      "transform_computed_in_float64": true
+    },
+    "known_test": {
+      "rows": 326906,
+      "max_abs_diff_transform_vs_saved": 2.3795257320102792e-07,
+      "saved_dtype": "float32",
+      "transform_computed_in_float64": true
+    },
+    "unknown_val": {
+      "rows": 5645,
+      "max_abs_diff_transform_vs_saved": 1.6366606114814886e-07,
+      "saved_dtype": "float32",
+      "transform_computed_in_float64": true
+    },
+    "unknown_test": {
+      "rows": 5645,
+      "max_abs_diff_transform_vs_saved": 1.6366606114814886e-07,
+      "saved_dtype": "float32",
+      "transform_computed_in_float64": true
+    }
+  },
+  "missing_values_in_fit_per_feature": {
+    "tcp.len": 0,
+    "http.content_length": 0,
+    "mqtt.hdrflags": 0
+  }
+}

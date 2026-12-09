@@ -1,0 +1,94 @@
+{
+  "task": "6G-X9",
+  "stage": "Stage 2 \u2014 feature engineering + independent separability audit",
+  "generated_at_utc": "2026-12-07T14:39:08.790318+00:00",
+  "generated_by": "Claude Code (assistant), user-authorized bounded execution",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "packages": {
+    "pandas": "2.3.3"
+  },
+  "inputs": {
+    "stage1_flows_csv": "experiments/dnn_edgeiiot_task6g_pcap_stage1/stage1_flows.csv",
+    "stage1_flows_sha256": "eb153134b57b8f4d9f17eae27a2f95463ead7886cc8e72ff2081185fb238e715",
+    "stage1_flows_rows": 12347,
+    "stage1_classes": {
+      "Backdoor": 1050,
+      "Heart_Rate_Normal": 10472,
+      "Ransomware": 825
+    },
+    "stage1_features": 39,
+    "x8_separability_summary": "experiments/dnn_edgeiiot_task6g_pcap_stage1/separability_summary.json",
+    "x8_sha256": "0dc318bff0b22377f92841fa89761f3d0a58b5544a145c1494b2f550b6c6469b",
+    "independent_reproduction": "experiments/dnn_edgeiiot_task6g_pcap_stage2\\independent_stage1_reproduction.json",
+    "reproduction_decision": "AGREE",
+    "download_manifest": "datasets/DNN-EdgeIIoT-original-pcap-stage1/download_manifest.json",
+    "manifest_sha256": "b63323f27d2cea1af4c30b546f54192203d27ba81c4e27f5859ec5d64ef44da5"
+  },
+  "decisions": {
+    "constant_features_excluded_from_set_a": [
+      "tcp_fin_count",
+      "tcp_psh_count",
+      "tcp_urg_count",
+      "fin_rate",
+      "fwd_fin_count",
+      "fwd_rst_count",
+      "bwd_syn_count",
+      "bwd_fin_count"
+    ],
+    "n_constant_features": 8,
+    "leakage_screening": "all 39 Stage-1 features leakage-safe (behavioural flow aggregates; no identifiers/seqs/ports/IPs/timestamps/capture IDs)",
+    "set_A": {
+      "n_features": 31,
+      "basis": "all non-constant behavioural Stage-1 features"
+    },
+    "set_B": {
+      "n_features_materialized": 37,
+      "derived_not_materialized": [
+        "flow_iat_iqr",
+        "flow_iat_p25",
+        "flow_iat_p75",
+        "pkt_len_iqr",
+        "pkt_len_p25",
+        "pkt_len_p75"
+      ],
+      "derived_not_materialized_reason": "pkt_len_* / flow_iat_* quantiles and IQR require raw packet lengths/inter-arrival times, which are not retained in the Stage-1 per-flow summary (only mean/std/min/max/median). Not fabricated; excluded from materialized Set B."
+    },
+    "set_C": {
+      "available": false,
+      "reason": "Cannot join flow-level PCAP features to packet-level consolidated-CSV rows defensibly: CSV rows are per-packet with no flow ID / flow key, PCAP flows are per-flow aggregates; no shared join key exists and any association would be inferred from file order or similar row counts (prohibited).  CSV high-risk fields (ips, ports, frame.time) are also excluded as features.  Set C recorded as unavailable; PCAP-only Sets A/B used instead."
+    },
+    "screening_thresholds": {
+      "cohen_d_abs": 0.5,
+      "mi_bits": 0.01,
+      "exact_vector_overlap": 0.9
+    }
+  },
+  "prohibited_operations_not_performed": [
+    "no model training",
+    "no model inference",
+    "no scaler fitting",
+    "no threshold calibration",
+    "no test-set access",
+    "no unknown-class data used",
+    "no consolidation / no consolidated-CSV modification",
+    "no source changes (Stage 1 scripts and files untouched)",
+    "no commits to Git"
+  ],
+  "outputs": {
+    "feature_dictionary.csv": "82099fbaa056bea579a2622a55a4d7aad96b725e406cec4affb0d2f5b8add633",
+    "feature_leakage_audit.csv": "109b297b1642869a0d23db67b3288fd2db39fccdaae951faf17d4b3f2da303cb",
+    "feature_set_definitions.json": "2f9b02f8a1e87555a91172e7ac2f28693e4a8cea2cd1e0f3a92304b08067ed2b",
+    "stage2_feature_matrix.csv": "d483edd297ceef12cb87313cbcb15ca1d484b7a44415c2b30e9a36f625cce097",
+    "separability_results.csv": "425794e1fab992760757e4f2fca40b213e8693d1cfa82656324e23b50b8f8b41",
+    "separability_summary.json": "332e94aac0570db68cc6f7426f99f7a466bb3e99feb4c3f425126bf177477988",
+    "correlation_results.csv": "3fc3d7e7ec96ee01812d064b084b418f2f9807d6e7e49797be5598394a9ea87f",
+    "distribution_summaries.json": "e61213fcbc9bdd3178589c02069b5a739adf3d21f61fcda76ad4227aadb1c69b",
+    "segment_stability_results.csv": "7e090e434cac770ae68db624b6b0491a4fa0ccee9c2b73dda1fec7d67dd4fcca",
+    "segment_drift_summary.csv": "57a0e95b1e1498e7c7c521564b2e2387bbd43ab6dfd5f5f45098df4270c2f23e",
+    "cohens_d_plot_setA.png": "9a0295f715307a365d87581329fae2a2df56c3881b571a5197f88e1b7d306355",
+    "cohens_d_plot_setB.png": "9f5bde78af87fc50e402c728037b4ea9fd3bac4d7ae68ce9e9bac352766fbbb0",
+    "overlap_plot_setA.png": "d986517c90d153e20fe8a97216dcf9b715870fce599d7ddd60fd56f841b4bc86",
+    "overlap_plot_setB.png": "9b0b5bd2d618480149a58eb34e5039c5c8b30a58ad93a446daed2e1e48912a93"
+  }
+}

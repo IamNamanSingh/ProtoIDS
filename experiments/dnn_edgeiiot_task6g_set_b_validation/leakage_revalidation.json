@@ -1,0 +1,89 @@
+{
+  "generated_utc": "2026-12-07T00:00:00Z",
+  "phase": "phase4_leakage_and_provenance_revalidation",
+  "read_only": true,
+  "features": [
+    "tcp.len",
+    "tcp.flags",
+    "tcp.flags.ack",
+    "icmp.checksum",
+    "tcp.connection.syn"
+  ],
+  "leakage_checks": {
+    "tcp.len": {
+      "feature": "tcp.len",
+      "is_identifier": false,
+      "is_timestamp": false,
+      "is_flow_id": false,
+      "is_collection_order_proxy": false,
+      "is_label_proxy": false,
+      "is_protocol_artifact": false,
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics",
+        "TCP payload length \u2014 magnitude measurement, already in current protocol"
+      ]
+    },
+    "tcp.flags": {
+      "feature": "tcp.flags",
+      "is_identifier": false,
+      "is_timestamp": false,
+      "is_flow_id": false,
+      "is_collection_order_proxy": false,
+      "is_label_proxy": false,
+      "is_protocol_artifact": false,
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics",
+        "TCP control flags bitfield \u2014 protocol state, not per-flow identity"
+      ]
+    },
+    "tcp.flags.ack": {
+      "feature": "tcp.flags.ack",
+      "is_identifier": false,
+      "is_timestamp": false,
+      "is_flow_id": false,
+      "is_collection_order_proxy": false,
+      "is_label_proxy": false,
+      "is_protocol_artifact": false,
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics",
+        "TCP ACK flag bit \u2014 subset of tcp.flags; protocol state field"
+      ]
+    },
+    "icmp.checksum": {
+      "feature": "icmp.checksum",
+      "is_identifier": false,
+      "is_timestamp": false,
+      "is_flow_id": false,
+      "is_collection_order_proxy": false,
+      "is_label_proxy": false,
+      "is_protocol_artifact": false,
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics",
+        "ICMP header checksum \u2014 protocol field; isolates ICMP-class traffic"
+      ]
+    },
+    "tcp.connection.syn": {
+      "feature": "tcp.connection.syn",
+      "is_identifier": false,
+      "is_timestamp": false,
+      "is_flow_id": false,
+      "is_collection_order_proxy": false,
+      "is_label_proxy": false,
+      "is_protocol_artifact": false,
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics",
+        "TCP SYN flag \u2014 connection establishment; protocol state field"
+      ]
+    }
+  },
+  "collection_artifact_note": "All five Set B features are standard TCP/ICMP protocol header fields present in every packet capture. None encodes a collection-specific artifact (unlike frame.time, ip.src_host, tcp.seq, etc.). No feature is a direct proxy for Attack_label or Attack_type.",
+  "summary": {
+    "all_cleared": true,
+    "unresolved": []
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "task": "6G-X10",
+  "title": "Independent capture feasibility and validation protocol design",
+  "purpose": "Defensible future validation protocol for Ransomware-vs-Normal separability discovered in Tasks 6G-X8/6G-X9, addressing capture-level confounding from using only one Normal Heart_Rate capture.",
+  "design_status": "DESIGN ONLY - not executed. No downloads, no feature extraction, no training, no inference, no calibration, no test access.",
+  "starting_point": "Task 6G-X9 Set A conservative candidate pool (31 features), with the 15 gate-passing features as the candidate pool subject to capture-level validation.",
+
+  "A_capture_independence": {
+    "rule_1": "Training/reference captures and validation captures must be distinct capture sessions. Never randomly split individual flows from the same capture and call that independent validation.",
+    "rule_2": "Capture identifiers are kept exclusively for grouping and audit; they are never model features.",
+    "rule_3": "Independence requires distinct capture sessions AND preferably distinct devices/sensors. Different filenames from the same capture do not constitute independent captures.",
+    "rule_4": "A capture used for design/tuning is excluded from validation. Validation captures must be fully withheld until the protocol is frozen.",
+    "implication": "Any model or threshold designed using Heart_Rate.pcap (the X8/X9 Normal capture) is invalidated for validation on Heart_Rate.pcap itself. Validation must use Normal captures from other sensors."
+  },
+
+  "B_class_coverage": {
+    "minimum_useful_coverage": {
+      "Normal": "At least 2 distinct Normal captures (one reference/training, one independent validation). Heart_Rate plus one other Normal sensor is the absolute minimum; more Normal sensors preferred.",
+      "Ransomware": "At least 2 distinct Ransomware captures (distinct sessions/devices). Currently only 1 is documented -> independent Ransomware validation is NOT possible today.",
+      "Backdoor": "At least 2 distinct Backdoor captures (distinct sessions/devices). Currently only 1 is documented -> independent Backdoor validation is NOT possible today."
+    },
+    "single_class_coverage_implication": "If only one class has multiple captures (e.g., Normal has 10 but Ransomware has 1), capture-level stability can be assessed for Normal only. No cross-capture generalization can be claimed for the single-capture class. Ransomware-vs-Normal conclusions remain capture-conditioned until an independent Ransomware capture is obtained.",
+    "current_documented_counts": {
+      "Normal": {"documented": 10, "independent_of_currently_used": 9, "locally_verified": 1 (Heart_Rate)},
+      "Ransomware": {"documented": 1, "independent_validation_available": 0},
+      "Backdoor": {"documented": 1, "independent_validation_available": 0}
+    }
+  },
+
+  "C_feature_consistency": {
+    "starting_point": "Task 6G-X9 Set A (31 PCAP-only conservative behavioral features).",
+    "candidate_pool": "The 15 features passing all three gates vs Normal in X9 are a candidate pool, subject to capture-level validation. Not automatically frozen.",
+    "feature_freeze_rule": "Do not freeze all 31 Set A features automatically. Re-screen per captured feature under Task 6G-X6 leakage rules on each independent capture before inclusion.",
+    "set_b_restriction": "Do not use Set B rate-derived features (packets_per_second, bytes_per_packet, burst_rate, etc.) as primary candidates unless their segment instability observed in X9 (mean segment drift up to 2.27 for packets_per_second) is resolved across independent captures.",
+    "window_sensitive_caution": "Treat window-sensitive timing features (flow_duration, flow_iat_*, fwd/bwd_iat_mean, bursts, burst_rate, periodicity) as conditional pending capture-confounding analysis, per X9."
+  },
+
+  "D_extraction_consistency": {
+    "requirement": "Identical, versioned extraction rules across all captures.",
+    "elements": [
+      "Same bidirectional flow construction (canonical 5-tuple key: min_ip, max_ip, min_port, max_port, proto; direction from first-seen packet).",
+      "Same flow idle-timeout (30 s) for splitting long idle gaps.",
+      "Same burst gap definition (0.5 s) for burst detection.",
+      "Same packet filtering (IP-only; non-IP excluded; TCP/UDP handled, other IP protocols recorded via proto field).",
+      "Same feature definitions (39 Stage-1 features as in flow_extraction.py _finalize).",
+      "Same treatment of retransmissions and malformed packets.",
+      "Same missing-value policy (flows with missing/inf values handled identically).",
+      "Same identifier leakage screening (no tcp.seq, tcp.ack, ports, IPs, MACs, timestamps, capture IDs, filenames as features)."
+    ],
+    "versioning": "Extraction script and parameters must be version-controlled and recorded with each capture's results so any result is attributable to a specific extraction version."
+  },
+
+  "E_confounding_and_robustness": {
+    "factors_to_record_and_control": [
+      "Capture duration (per capture; sessions of different lengths are not directly comparable).",
+      "Device/sensor type (each Normal sensor is a distinct device; device differences can mimic class differences).",
+      "Protocol composition (TCP/UDP/other IP mix per capture).",
+      "Traffic volume (packets/bytes per capture; sparse vs dense captures behave differently).",
+      "Collection environment / network position (where each sensor was tapped).",
+      "Time discontinuities (clock jumps, capture start/stop alignment).",
+      "Background traffic (coexisting non-target traffic on the same segment).",
+      "Class-specific acquisition conditions (how each attack capture was triggered/generated)."
+    ],
+    "stratification": "Any capture-level comparison must stratify by capture/session and by device/sensor type, not pool flows across captures as independent replicates."
+  },
+
+  "F_statistical_analysis": {
+    "within_capture": "Per-feature distribution summaries within each capture (n, mean, std, min, p25, median, p75, max), mirroring X9 distribution_summaries.json.",
+    "between_capture": "Between-capture variation for each feature: compare the same feature across Normal sensor captures to quantify capture-level vs class-level signal.",
+    "capture_level_effect_sizes": "Compute Cohen's d and MI at capture-pair granularity (e.g., Ransomware vs each Normal sensor), not on pooled flows. Report capture-level, not flow-level, effect sizes.",
+    "leave_one_capture_out": "Feasible only for Normal (10 captures): train/reference on k-1 Normal captures, validate on the held-out Normal capture. Not feasible for Ransomware or Backdoor (1 capture each) until independent captures are obtained.",
+    "feature_stability": "Assess feature stability across sessions: a feature that separates in one Normal-vs-Ransomware pairing but not another is capture-conditioned, not robust.",
+    "confidence_intervals": "Use capture-level resampling (bootstrap over captures, not over flows) for CIs where sufficient captures exist (Normal: 10). Do NOT claim statistical independence from flow counts alone.",
+    "overlap_metric": "Exact-vector overlap and vector-distribution tests computed per capture-pair, again at capture granularity."
+  },
+
+  "stop_if": [
+    "Independent capture identity cannot be established for a candidate validation capture.",
+    "License or provenance of a candidate validation capture is ambiguous.",
+    "Any download or authentication would be necessary to execute (this design is read-only).",
+    "Dataset modification, feature extraction, training, inference, calibration, or test access would be required."
+  ]
+}

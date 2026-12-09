@@ -1,0 +1,43 @@
+{
+  "task": "6D",
+  "protocol": "A",
+  "known_classes": {
+    "Backdoor": 0,
+    "DDoS_HTTP": 1,
+    "DDoS_ICMP": 2,
+    "DDoS_TCP": 3,
+    "DDoS_UDP": 4,
+    "Normal": 5,
+    "Password": 6,
+    "Port_Scanning": 7,
+    "Ransomware": 8,
+    "SQL_injection": 9,
+    "Vulnerability_scanner": 10,
+    "XSS": 11
+  },
+  "unknown_class": {
+    "Uploading": 12
+  },
+  "excluded_classes": {
+    "Fingerprinting": -1,
+    "MITM": -1
+  },
+  "index_to_class": {
+    "0": "Backdoor",
+    "1": "DDoS_HTTP",
+    "2": "DDoS_ICMP",
+    "3": "DDoS_TCP",
+    "4": "DDoS_UDP",
+    "5": "Normal",
+    "6": "Password",
+    "7": "Port_Scanning",
+    "8": "Ransomware",
+    "9": "SQL_injection",
+    "10": "Vulnerability_scanner",
+    "11": "XSS",
+    "12": "Uploading"
+  },
+  "n_known": 12,
+  "unknown_index": 12,
+  "total_model_classes": 13
+}

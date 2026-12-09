@@ -1,0 +1,79 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "phase2_existing_csv_information_audit",
+  "read_only": true,
+  "provenance": "Reuses verified Task 6G-X6 outputs (candidate_feature_statistics.json, leakage_reassessment.json, feature_redundancy_results.json) plus a read-only header scan of the local CSV. No full-dataset re-analysis performed.",
+  "local_dataset": {
+    "path": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "data_rows": 2219201,
+    "total_columns": 63,
+    "feature_columns": 61,
+    "label_columns": ["Attack_label", "Attack_type"]
+  },
+  "present_packet_and_flow_fields": {
+    "count": 61,
+    "by_protocol_group": {
+      "frame": ["frame.time"],
+      "ip": ["ip.src_host", "ip.dst_host"],
+      "arp": ["arp.dst.proto_ipv4", "arp.opcode", "arp.hw.size", "arp.src.proto_ipv4"],
+      "icmp": ["icmp.checksum", "icmp.seq_le", "icmp.transmit_timestamp", "icmp.unused"],
+      "http": ["http.file_data", "http.content_length", "http.request.uri.query", "http.request.method", "http.referer", "http.request.full_uri", "http.request.version", "http.response", "http.tls_port"],
+      "tcp": ["tcp.ack", "tcp.ack_raw", "tcp.checksum", "tcp.connection.fin", "tcp.connection.rst", "tcp.connection.syn", "tcp.connection.synack", "tcp.dstport", "tcp.flags", "tcp.flags.ack", "tcp.len", "tcp.options", "tcp.payload", "tcp.seq", "tcp.srcport"],
+      "udp": ["udp.port", "udp.stream", "udp.time_delta"],
+      "dns": ["dns.qry.name", "dns.qry.name.len", "dns.qry.qu", "dns.qry.type", "dns.retransmission", "dns.retransmit_request", "dns.retransmit_request_in"],
+      "mqtt": ["mqtt.conack.flags", "mqtt.conflag.cleansess", "mqtt.conflags", "mqtt.hdrflags", "mqtt.len", "mqtt.msg_decoded_as", "mqtt.msg", "mqtt.msgtype", "mqtt.proto_len", "mqtt.protoname", "mqtt.topic", "mqtt.topic_len", "mqtt.ver"],
+      "mbtcp": ["mbtcp.len", "mbtcp.trans_id", "mbtcp.unit_id"]
+    }
+  },
+  "absent_packet_and_flow_fields": {
+    "count": 12,
+    "fields": [
+      "flow_duration",
+      "fwd_packet_count",
+      "bwd_packet_count",
+      "fwd_byte_count",
+      "bwd_byte_count",
+      "packet_length_statistics",
+      "inter_arrival_time_statistics",
+      "tcp_flag_distribution_by_direction",
+      "connection_initiation_behavior",
+      "connection_termination_behavior",
+      "retransmission_statistics",
+      "burst_and_periodicity_statistics"
+    ],
+    "notes": "None of these flow-level behavioral aggregates appear as columns in the 61-feature CSV."
+  },
+  "availability_assessment": {
+    "packet_direction_forward_backward_available": false,
+    "timing_inter_arrival_available": false,
+    "payload_statistics_available": "partially (tcp.payload present but constant near-zero and classified high-leakage risk)",
+    "connection_duration_available": false,
+    "packet_counts_available": false,
+    "byte_counts_available": false,
+    "inter_arrival_times_available": false,
+    "flow_level_aggregates_available": false
+  },
+  "leakage_classification_reuse": {
+    "source": "Task 6G-X6 leakage_reassessment.json (verified read-only)",
+    "high_risk_count": 26,
+    "moderate_risk_count": 6,
+    "low_risk_count": 32,
+    "high_risk_examples": ["tcp.seq", "tcp.ack", "tcp.ack_raw", "tcp.srcport", "tcp.dstport", "ip.src_host", "ip.dst_host", "frame.time", "mqtt.msgtype", "mqtt.topic_len"],
+    "implication": "Many packet/flow fields present in the CSV are unusable for a leakage-safe model because they are identifiers, sequence/acknowledgement fields, ports, or content proxies."
+  },
+  "reconstructability_of_absent_fields": {
+    "flow_duration_from_csv": "No - requires packet timestamps in both directions not aggregate-able from per-row header fields.",
+    "packet_byte_counts_from_csv": "No - tcp.len is per-row payload length but no per-flow aggregation or byte totals are stored.",
+    "inter_arrival_times_from_csv": "No - frame.time exists but no per-flow timing delta or IAT distribution is stored.",
+    "tcp_flags_by_direction_from_csv": "No - tcp.flags is a single aggregate flag field; no directional (fwd/bwd) flag distribution is stored.",
+    "conclusion": "The absent flow-level behavioral fields cannot be reconstructed from the existing 61 CSV columns. They would require original PCAP/packet capture processing."
+  },
+  "conclusions": [
+    "The CSV exposes per-packet/header fields (ARP, ICMP, HTTP, TCP, UDP, DNS, MQTT, MBTCP) but no flow-level aggregates (duration, packet/byte counts, IAT, directional flag distributions).",
+    "All absent fields could potentially be recovered from original PCAPs.",
+    "None of the absent fields are reconstructable from the existing CSV columns.",
+    "Many present fields carry leakage risk (26 high-risk) and are excluded from leakage-safe candidacy per Task 6G-X6.",
+    "Original traffic captures are therefore the only credible source for the missing flow-level behavioral features."
+  ]
+}

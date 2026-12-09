@@ -1,0 +1,41 @@
+{
+  "task": "6G-X13",
+  "source": "Universidad Pública de Navarra — IEEE DataPort (DOI 10.21227/qnyn-q136)",
+  "assessment_date_utc": "2026-12-07",
+  "x9_set_a_required_packet_level_info": [
+    "packet lengths",
+    "packet timestamps / inter-arrival timing",
+    "source/destination direction",
+    "TCP flags",
+    "bidirectional flow construction (canonical 5-tuple key, 30 s idle timeout, 0.5 s burst gap)"
+  ],
+  x9_set_a_feature_summary: "31 PCAP-only conservative behavioral features; 15 pass all three gates vs heart_rate_normal (|Cohen's d| > 0.5, MI > 0.01 bits, exact-vector overlap < 90%); max |d| = 4.5308 (syn_rate); overlap 0.2558",
+  packet_level_information_exists: "UNCONFIRMED",
+  packet_level_evidence: "DataPort format field lists '.TXT .pcap' but enumerated files are .txt parsed summaries (dnsInfo.txt, TCPconnInfo.txt, IOops.txt) and .zip directory archives; no standalone .pcap/.pcapng/.cap filename published; zip internal contents not documented",
+  packet_lengths_available: "UNKNOWN — not documented in text summaries or zip contents",
+  packet_timestamps_iat_available: "UNKNOWN — not documented in text summaries or zip contents",
+  tcp_flags_available: "UNKNOWN — not documented in text summaries or zip contents",
+  source_destination_direction_available: "UNKNOWN — not documented in text summaries or zip contents",
+  bidirectional_flow_grouping_possible: "UNKNOWN — requires raw packet 5-tuples; not documented",
+  flow_duration_available: "UNKNOWN — not documented",
+  packet_byte_counts_available: "UNKNOWN — not documented",
+  inter_arrival_burst_behaviour_available: "UNKNOWN — not documented",
+  labels_mappable_to_captures: "Partially — sample/directory level only (author-claimed ransomware strain); NOT per-packet or per-flow",
+  flow_level_labels_derivable_without_guessing: "No — no per-flow labels documented; mapping not confirmed deterministic",
+  thirty_second_idle_timeout_reproducible: "UNKNOWN — requires raw packet timestamps; not documented",
+  x9_set_a_features_calculable_consistently: "No — packet-level inputs unconfirmed; cannot compute from documented text summaries",
+  single_machine_collection_confounding_for_validation: "High — all samples on one machine, same probe, fixed DNS 8.8.8.8; environment may dominate label signal",
+  meaningful_independent_external_validation_possible: "No — single common environment (E3), no per-flow labels, no packet-level data confirmed",
+  compatibility_verdict: "LOW",
+  compatibility_rationale: "No raw .pcap/.pcapng file confirmed; enumerated files are parsed .txt summaries and .zip directory archives whose contents are undocumented. X9 Set A requires packet lengths, timestamps/IAT, direction, TCP flags, and bidirectional 5-tuple flow construction — none documented as available. Single-machine common environment (E3) precludes generalisable independent validation. Compatibility could rise only if raw PCAP files inside zips and per-flow label association are confirmed (requires IEEE login, outside this task).",
+  technical_compatibility_with_flow_extraction: "LOW/UNKNOWN — text summaries may contain connection-level fields but packet-level granularity unconfirmed",
+  scientific_suitability_for_external_generalisation: "NOT SUITABLE — single common environment, no independent sessions, no per-flow labels",
+  conditions_to_improve_compatibility: [
+    "Confirm raw .pcap/.pcapng files exist inside the .zip archives",
+    "Confirm packet-level fields (lengths, timestamps, TCP flags, direction) are present",
+    "Confirm per-flow or per-packet ransomware labels are derivable",
+    "Document multiple independent capture environments (not one machine)",
+    "Publish per-file checksums",
+    "Verify IEEE DataPort individual file download works without full-archive requirement"
+  ]
+}

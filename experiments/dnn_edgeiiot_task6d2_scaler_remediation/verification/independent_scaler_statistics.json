@@ -1,0 +1,49 @@
+{
+  "n_samples_seen_": 1525545.0,
+  "expected_n": 1525545,
+  "n_matches_expected": true,
+  "independent_mean": [
+    120.15163105644213,
+    4.917344293350902,
+    12.194073593371549
+  ],
+  "independent_var": [
+    133950.5756465461,
+    12206.766979986665,
+    1899.12316779856
+  ],
+  "independent_scale": [
+    365.9925896060548,
+    110.48423860436685,
+    43.57893031957714
+  ],
+  "saved_mean": [
+    120.15163105644213,
+    4.917344293350901,
+    12.194073593371549
+  ],
+  "saved_var": [
+    133950.57565352312,
+    12206.766980020737,
+    1899.1231677658004
+  ],
+  "saved_scale": [
+    365.9925896155865,
+    110.48423860452104,
+    43.57893031920128
+  ],
+  "rel_max_diff_mean": 7.39214617305442e-18,
+  "rel_max_diff_var": 5.208661580976794e-11,
+  "rel_max_diff_scale": 2.6043355180628896e-11,
+  "feature_names": [
+    "tcp.len",
+    "http.content_length",
+    "mqtt.hdrflags"
+  ],
+  "feature_order_exact": [
+    "tcp.len",
+    "http.content_length",
+    "mqtt.hdrflags"
+  ],
+  "scaler_ok": true
+}

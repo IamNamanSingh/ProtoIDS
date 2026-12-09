@@ -1,0 +1,79 @@
+{
+  "task": "6D",
+  "phase": "partitioning_preprocessing",
+  "status": "partitioning_preprocessing_complete",
+  "seed": 42,
+  "dataset_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+  "dataset_verified_unchanged": true,
+  "n_rows": 2219201,
+  "n_unique_groups": 2218386,
+  "n_duplicate_groups": 8,
+  "n_duplicate_rows": 823,
+  "group_stats_match_task6c2": true,
+  "input_dim": 3,
+  "features": [
+    "tcp.len",
+    "http.content_length",
+    "mqtt.hdrflags"
+  ],
+  "known_classes": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "class_to_idx": {
+    "Backdoor": 0,
+    "DDoS_HTTP": 1,
+    "DDoS_ICMP": 2,
+    "DDoS_TCP": 3,
+    "DDoS_UDP": 4,
+    "Normal": 5,
+    "Password": 6,
+    "Port_Scanning": 7,
+    "Ransomware": 8,
+    "SQL_injection": 9,
+    "Vulnerability_scanner": 10,
+    "XSS": 11,
+    "Uploading": 12
+  },
+  "excluded_classes": [
+    "Fingerprinting",
+    "MITM"
+  ],
+  "unknown_index": 12,
+  "total_model_classes": 13,
+  "prototypes_per_class": 3,
+  "total_prototypes": 36,
+  "split": "group-aware stratified 70/15/15",
+  "unknown_allocation": "train 0 / val ~15 / test ~15 / held_out ~70",
+  "hash_spec": {
+    "columns": "all 61 non-label columns (CSV header order)",
+    "delimiter": "\u001f",
+    "encoding": "utf-8",
+    "hash": "sha256",
+    "missing": "fillna('')"
+  },
+  "integrity_all_pass": true,
+  "preprocessing": {
+    "scaler_n_samples_seen_": 1525545,
+    "scaler_fit_subset": "known_train",
+    "partitions_processed": [
+      "known_train",
+      "known_val",
+      "known_test",
+      "unknown_val",
+      "unknown_test"
+    ],
+    "heldout_unknown_rows": 26344,
+    "label_encoding": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d\\manifests\\class_encoding.json"
+  }
+}

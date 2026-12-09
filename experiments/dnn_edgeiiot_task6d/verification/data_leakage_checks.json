@@ -1,0 +1,36 @@
+{
+  "scaler_fit_rows": 1525545,
+  "scaler_n_samples_seen_": 1525545,
+  "n_samples_seen_guard": true,
+  "fit_subset_exact": "known_train rows only",
+  "val_test_unknown_in_fit": 0,
+  "excluded_in_fit": 0,
+  "uploading_in_training_labels": 0,
+  "excluded_labels_minus1_rows": 2215,
+  "missing_values_fit_per_feature": {
+    "tcp.len": 0,
+    "http.content_length": 0,
+    "mqtt.hdrflags": 0
+  },
+  "missing_values_full_dataset_per_feature": {
+    "tcp.len": 0,
+    "http.content_length": 0,
+    "mqtt.hdrflags": 0
+  },
+  "processed_finite": {
+    "known_train": true,
+    "known_val": true,
+    "known_test": true,
+    "unknown_val": true,
+    "unknown_test": true
+  },
+  "row_counts_match_manifest": {
+    "known_train": true,
+    "known_val": true,
+    "known_test": true,
+    "unknown_val": true,
+    "unknown_test": true
+  },
+  "heldout_rows_not_in_active": true,
+  "all_12_known_in_training": true
+}

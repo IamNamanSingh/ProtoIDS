@@ -1,0 +1,109 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "phase1_repository_structure_and_provenance_research",
+  "read_only": true,
+  "no_download": true,
+  "source": {
+    "repository": "nickjeffrey/ensemble_learning",
+    "repository_url": "https://github.com/nickjeffrey/ensemble_learning",
+    "license": "MIT",
+    "commits": 38,
+    "description": "Jupyter notebooks for ensemble learning; supplementary material for a paper published in MDPI Electronics journal",
+    "preprocessing_doc_url": "https://github.com/nickjeffrey/ensemble_learning/blob/main/Edge-IIoTset2023_dataset_preprocessing.md",
+    "files_in_repository": [
+      "Edge-IIoTset2023.ipynb",
+      "Edge-IIoTset2023_dataset_preprocessing.md",
+      "CIC_IOT_Dataset2023.ipynb",
+      "CIC_IOT_Dataset2023_dataset_preprocessing.md",
+      "README.md",
+      "LICENSE"
+    ],
+    "csv_or_pcap_files_in_repository": false,
+    "repository_contains_raw_data_files": false
+  },
+  "dataset_source": {
+    "dataset_name": "Edge-IIoTset2023",
+    "download_location": "https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications",
+    "platform": "IEEE DataPort",
+    "total_files": 51,
+    "compressed_size_gb": 1.5,
+    "uncompressed_size_gb": 12.0,
+    "notes": "Aggregate figures only; no per-file sizes provided"
+  },
+  "selected_consolidated_csv": {
+    "file_name": "DNN-EdgeIIoT-dataset.csv",
+    "data_rows": 2219201,
+    "lines_including_header": 2219202,
+    "total_features": 63,
+    "relationship_to_individual_files": "Consolidated/encoded ML-ready CSV; separate source from the individual attack/normal CSVs and PCAPs. Located under 'Selected dataset for ML and DL'. The individual CSVs and PCAPs are the raw capture sources; DNN-EdgeIIoT-dataset.csv is a derived consolidated representation.",
+    "sibling_csv": "ML-EdgeIIoT-dataset.csv (mentioned alongside)"
+  },
+  "exact_file_names": {
+    "ransomware_csv": "Ransomware_attack.csv",
+    "ransomware_pcap": "Ransomware attack.pcap",
+    "backdoor_csv": "Backdoor_attack.csv",
+    "backdoor_pcap": "Backdoor_attack.pcap",
+    "normal_csvs": [
+      "Distance.csv",
+      "Flame_Sensor.csv",
+      "Heart_Rate.csv",
+      "IR_Receiver.csv",
+      "Modbus.csv",
+      "phValue.csv",
+      "Soil_Moisture.csv",
+      "Sound_Sensor.csv",
+      "Temperature_and_Humidity.csv",
+      "Water_Level.csv"
+    ],
+    "normal_csv_location_pattern": "Normal traffic/<sensor_name>/<file.csv> (each sensor under its own folder)",
+    "normal_pcaps": "Matching .pcap files under Normal traffic folders (exact names not listed in doc)",
+    "attack_pcaps_examples": [
+      "DDoS HTTP Flood Attacks.pcap",
+      "DDoS ICMP Flood Attacks.pcap",
+      "DDoS TCP SYN Flood Attacks.pcap",
+      "DDoS UDP Flood Attacks.pcap",
+      "MITM (ARP spoofing + DNS) Attack.pcap",
+      "OS Fingerprinting attack.pcap",
+      "Password attacks.pcap",
+      "Port Scanning attack.pcap",
+      "SQL injection attack.pcap",
+      "Uploading attack.pcap",
+      "Vulnerability scanner attack.pcap",
+      "XSS attacks.pcap"
+    ]
+  },
+  "individual_attack_csvs": [
+    "Backdoor_attack.csv",
+    "DDoS_HTTP_Flood_attack.csv",
+    "DDoS_ICMP_Flood_attack.csv",
+    "DDoS_TCP_SYN_Flood_attack.csv",
+    "DDoS_UDP_Flood_attack.csv",
+    "MITM_attack.csv",
+    "OS_Fingerprinting_attack.csv",
+    "Password_attack.csv",
+    "Port_Scanning_attack.csv",
+    "Ransomware_attack.csv",
+    "SQL_injection_attack.csv",
+    "Uploading_attack.csv",
+    "Vulnerability_scanner_attack.csv",
+    "XSS_attack.csv"
+  ],
+  "metadata_availability": {
+    "checksums": false,
+    "formal_schema": false,
+    "preprocessing_scripts": false,
+    "per_file_sizes": false,
+    "per_file_checksums": false,
+    "access_method_documented": "Shell commands only (wc, grep, cat, cp, unzip)",
+    "licensing_or_attribution_requirements_stated": false
+  },
+  "conclusions": [
+    "The GitHub repository contains only notebooks and preprocessing documentation; it does not host any CSV or PCAP data files.",
+    "The original Edge-IIoTset2023 data is hosted on IEEE DataPort as a 51-file collection (1.5 GB compressed, ~12 GB uncompressed).",
+    "DNN-EdgeIIoT-dataset.csv is a consolidated, encoded ML-ready derivation separate from the individual attack/normal CSVs and PCAPs.",
+    "Exact file names for Ransomware (Ransomware_attack.csv / 'Ransomware attack.pcap') and Backdoor (Backdoor_attack.csv / Backdoor_attack.pcap) are identifiable from the preprocessing doc.",
+    "Normal traffic is split across 10 sensor CSV files plus matching PCAPs, each under its own Normal traffic/<sensor>/ folder.",
+    "No checksums, formal schema, per-file sizes, or preprocessing scripts are documented; labels are captured at file/capture granularity, not packet or flow level.",
+    "Files listed in the repository/documentation cannot be assumed independently downloadable or verified to differ in content from the selected CSV without accessing IEEE DataPort."
+  ]
+}

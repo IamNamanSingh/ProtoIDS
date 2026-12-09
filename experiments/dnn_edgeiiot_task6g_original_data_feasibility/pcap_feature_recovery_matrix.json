@@ -1,0 +1,163 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "phase3_pcap_feature_recovery_feasibility_matrix",
+  "read_only": true,
+  "evidence_basis": "Research-based documentation; no PCAP files downloaded or inspected. Claims about extractability reflect standard PCAP/flow-extraction capability (e.g., via scapy, tshark, Zeek), not direct inspection of these captures.",
+  "no_claim_of_ransomware_solution": true,
+  "matrix": [
+    {
+      "feature": "flow_duration",
+      "what_it_measures": "Time elapsed from first to last packet of a flow.",
+      "extractable_from_pcap": "Yes - derived from first/last packet timestamps per 5-tuple flow.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain - Ransomware encryption/beaconing flows may have distinct duration profiles versus Normal, but no evidence in this dataset.",
+      "leakage_risk": "Low to moderate - a flow aggregate, not an identifier; inspect for capture-boundary leakage (e.g., duration encoding collection window).",
+      "computational_cost": "Low - single pass over packets per flow.",
+      "implementation_complexity": "Low - requires flow keying (5-tuple) and timestamp tracking.",
+      "notes": "Ransomware C2/encryption flows may be short bursty or long-lived; direction-agnostic duration may still overlap heavily with Normal sensor traffic."
+    },
+    {
+      "feature": "fwd_packet_count",
+      "what_it_measures": "Number of packets in forward direction of a flow.",
+      "extractable_from_pcap": "Yes - count packets per flow direction.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain - behavioral asymmetry (e.g., few large outbound vs many small inbound) could differ from Normal.",
+      "leakage_risk": "Low - packet count aggregate.",
+      "computational_cost": "Low.",
+      "implementation_complexity": "Low.",
+      "notes": "Requires defining flow direction (client/server) which must be inferred, not taken from a label field."
+    },
+    {
+      "feature": "bwd_packet_count",
+      "what_it_measures": "Number of packets in backward direction of a flow.",
+      "extractable_from_pcap": "Yes.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Low.",
+      "implementation_complexity": "Low.",
+      "notes": "See fwd_packet_count; forward/backward split itself is a behavioral signal absent from CSV."
+    },
+    {
+      "feature": "fwd_byte_count",
+      "what_it_measures": "Total bytes in forward direction.",
+      "extractable_from_pcap": "Yes - sum of IP payload lengths per direction.",
+      "available_in_csv": "No (absent; tcp.len is per-row not per-flow aggregated).",
+      "likely_useful_for_ransomware": "Uncertain - encryption exfiltration may produce high outbound byte volume.",
+      "leakage_risk": "Low - byte-count aggregate; avoid if byte totals correlate with collection window.",
+      "computational_cost": "Low to moderate.",
+      "implementation_complexity": "Low.",
+      "notes": "tcp.payload exists in CSV but is near-constant zero/high-leakage; per-flow byte totals from PCAP are different information."
+    },
+    {
+      "feature": "bwd_byte_count",
+      "what_it_measures": "Total bytes in backward direction.",
+      "extractable_from_pcap": "Yes.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Low to moderate.",
+      "implementation_complexity": "Low.",
+      "notes": "See fwd_byte_count."
+    },
+    {
+      "feature": "packet_length_statistics",
+      "what_it_measures": "Mean/std/min/max of packet lengths within a flow.",
+      "extractable_from_pcap": "Yes.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain - could capture encryption vs telemetry packet-size signatures.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Moderate - requires per-packet length tracking per flow.",
+      "implementation_complexity": "Moderate.",
+      "notes": "Complements tcp.len (per-row, not aggregated) by giving within-flow distribution."
+    },
+    {
+      "feature": "inter_arrival_time_statistics",
+      "what_it_measures": "Mean/std of time gaps between consecutive packets in a flow.",
+      "extractable_from_pcap": "Yes - delta between consecutive packet timestamps.",
+      "available_in_csv": "No (absent; frame.time exists but no IAT).",
+      "likely_useful_for_ransomware": "Uncertain - beaconing/encryption timing may deviate from Normal sensor periodicity.",
+      "leakage_risk": "Low to moderate - timing can reveal collection/sampling artifacts.",
+      "computational_cost": "Moderate.",
+      "implementation_complexity": "Moderate.",
+      "notes": "frame.time in CSV is per-row and not sufficient to derive flow-level IAT."
+    },
+    {
+      "feature": "tcp_flag_distribution",
+      "what_it_measures": "Histogram of TCP flags (SYN, ACK, FIN, RST, PSH, URG) observed in a flow.",
+      "extractable_from_pcap": "Yes - parse TCP flags per packet per flow.",
+      "available_in_csv": "No (absent; tcp.flags is a single aggregate).",
+      "likely_useful_for_ransomware": "Uncertain - connection behavior may differ from Normal.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Low.",
+      "implementation_complexity": "Low.",
+      "notes": "CSV tcp.flags is already near-degenerate for Ransomware; directional flag distribution from PCAP adds information not in CSV."
+    },
+    {
+      "feature": "connection_initiation_behavior",
+      "what_it_measures": "SYN rate, SYN-ACK response rate, handshake completion per flow/host.",
+      "extractable_from_pcap": "Yes - detect SYN/SYN-ACK pairs.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Low to moderate.",
+      "implementation_complexity": "Moderate.",
+      "notes": "tcp.connection.syn exists in CSV but is per-row aggregate; initiation *rate/behavior* from PCAP differs."
+    },
+    {
+      "feature": "connection_termination_behavior",
+      "what_it_measures": "FIN/RST rates, graceful vs abrupt termination per flow.",
+      "extractable_from_pcap": "Yes - detect FIN/RST per flow.",
+      "available_in_csv": "No (absent; tcp.connection.fin/rst exist as per-row aggregates).",
+      "likely_useful_for_ransomware": "Uncertain.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Low.",
+      "implementation_complexity": "Low.",
+      "notes": "Encryption ransomware may terminate flows abruptly (RST) vs Normal graceful FIN."
+    },
+    {
+      "feature": "protocol_distribution",
+      "what_it_measures": "Share of TCP/UDP/ICMP/other packets per flow or host.",
+      "extractable_from_pcap": "Yes - inspect IP protocol field.",
+      "available_in_csv": "No (absent; per-row protocol fields are not flow-aggregated).",
+      "likely_useful_for_ransomware": "Uncertain.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Low.",
+      "implementation_complexity": "Low.",
+      "notes": "CSV has separate tcp/udp/icmp columns but no flow-level protocol mix."
+    },
+    {
+      "feature": "retransmission_statistics",
+      "what_it_measures": "Count/rate of retransmitted packets per flow.",
+      "extractable_from_pcap": "Yes - detect duplicate sequence numbers.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain - network-layer artifact, weak class signal expected.",
+      "leakage_risk": "Low.",
+      "computational_cost": "Moderate - requires sequence-number tracking per flow.",
+      "implementation_complexity": "Moderate.",
+      "notes": "Likely low discriminative value for Ransomware specifically."
+    },
+    {
+      "feature": "burst_and_periodicity_statistics",
+      "what_it_measures": "Burst detection, inter-burst gaps, periodicity of packet emission.",
+      "extractable_from_pcap": "Yes - timestamp-based burst detection per flow.",
+      "available_in_csv": "No (absent).",
+      "likely_useful_for_ransomware": "Uncertain - C2 beaconing may show periodicity distinct from Normal telemetry.",
+      "leakage_risk": "Low to moderate - periodicity can encode sampling/capture schedule.",
+      "computational_cost": "Moderate.",
+      "implementation_complexity": "Moderate.",
+      "notes": "Potentially the most behaviorally distinctive for Ransomware C2, but entirely speculative without capture inspection."
+    }
+  ],
+  "summary": {
+    "total_candidate_features": 12,
+    "extractable_from_pcap": 12,
+    "available_in_csv": 0,
+    "not_reconstructable_from_csv": 12,
+    "low_leakage_risk": 9,
+    "moderate_leakage_risk": 3,
+    "high_leakage_risk": 0,
+    "implementation_notes": "All 12 candidates require flow extraction (5-tuple keying + timestamp/packet-length tracking) from PCAPs. None can be derived from the existing CSV. Flow extraction from 12 GB of captures requires streaming/chunked processing on a 16 GB RAM Windows laptop.",
+    "caveat": "Extractability does not imply discriminative value. No feature above is claimed to resolve Ransomware-vs-Normal indistinguishability without empirical validation on the actual captures."
+  }
+}

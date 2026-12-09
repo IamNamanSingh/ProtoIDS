@@ -1,0 +1,58 @@
+{
+  "task": "6G-X13",
+  "description": "SHA-256 integrity hashes for all Task 6G-X13 deliverables",
+  "computed_at_utc": "2026-12-07T22:45:00+00:00",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "deliverables": [
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/dataset_metadata_audit.json",
+      "sha256": "399b4d087e09ab29a69c5d2226d979fce6e94e4c4a4e9f3002903aa0cc8b1095"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/pcap_file_inventory.csv",
+      "sha256": "72214ee2c07e33e29742db011fb5640b2b25dcde0a6f0f388a7da35a02f4ec95"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/sample_capture_mapping_assessment.csv",
+      "sha256": "fc49ba4ec95b2450afa28a6dd991adc4b8ee93116b09f28ca76496759f9b8ae3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/session_independence_assessment.csv",
+      "sha256": "f63a29ad8eef2d16db91a3e705f55259339160220c1ca43d8acc596f1d873126"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/collection_environment_assessment.csv",
+      "sha256": "15df14b5b58099b6c2d6685ed5d16fb5d081c7399d3a4c05f40b3c5d4870034d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/license_scope_assessment.json",
+      "sha256": "29796c4e9cf5610866768923c6e0abb0b04f8c520cd4f59046ad1421b3633df3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/file_access_and_size_assessment.csv",
+      "sha256": "5b0c79233f70ae1979e2da161bbcc01fc52b897445b3415a8d6666d0fb18f8cc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/protoids_compatibility_assessment.json",
+      "sha256": "dde486c325aab846a3b7c2ebc07fab4aa4f1b83bb588d8e01c179f24ffca2b1f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/bounded_acquisition_proposal.json",
+      "sha256": "54aa952bc42131d5cd23aa520d5b76ad6ffb6e4170a274e80b6da860687ef492"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/evidence_register.csv",
+      "sha256": "bdec688d19d87bb60af2f4feca1d8b99e6bb9a57c4e5ab0b50f6fe0ea6ea7cca"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/analysis_metadata.json",
+      "sha256": "1284ba44cd49087c007f093717e942c9aeb05d92444721f6f6b778eec9b1f0e8"
+    },
+    {
+      "path": "reports/task6g_navarra_acquisition_feasibility_report.md",
+      "sha256": "597ba15887eb4f6e8c9bf04189ce0ec760e47b0dc86c3282acd660a68ddc972c"
+    }
+  ],
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). All 12 deliverables hashed after final writes; no deliverable was modified after hashing."
+}

@@ -1,0 +1,10 @@
+{
+  "task": "Task 6G \u2014 baseline training run outputs",
+  "generated_utc": "2026-12-06T23:13:20.516798+00:00",
+  "hashes": {
+    "checkpoints\\best_model.pth": "6b718bb516f84964b4a38ed5cb088651a070a743492732bbed128667e878579b",
+    "checkpoints\\latest_checkpoint.pth": "fcecbb638c263d37e421d4628c1b88faba167bc1a96a642100fd2a674d6918a0",
+    "prototype_init\\initial_prototypes.npy": "65789de374b827804c6e3b9be331aefb5188b8556016257b81abcb946508a3fc",
+    "checkpoints\\final_prototypes.npy": "aee48ab4ef7c83769a0138270644d7c48246b3e2a67ed9f45b47d4c42722ad4e"
+  }
+}

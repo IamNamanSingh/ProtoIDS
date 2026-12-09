@@ -1,0 +1,65 @@
+{
+  "task": "Task 6F",
+  "generated": "2026-12-05",
+  "scope_note": "Only the 14 Task 6F files below were created/edited in this task. No file under Task 5*/Task 6A-6E/CICIoT23 was modified.",
+  "source_files": {
+    "src\\protoids\\dnn_edgeiiot\\config.py": {
+      "sha256": "0b0d0d2e2353819e1941fe6d8881c322909773e243bd18c9348080966a3d2afb",
+      "lines": 101
+    },
+    "src\\protoids\\dnn_edgeiiot\\model.py": {
+      "sha256": "2d0b499eb7a9af7d8ae1ad1a21d9e8803c1c0a93a731ce34b185f438b0476db2",
+      "lines": 420
+    },
+    "src\\protoids\\dnn_edgeiiot\\loss.py": {
+      "sha256": "841a986ca83202fffbfa6148e12fe9be48e99932b55965e6178164b719e2310d",
+      "lines": 187
+    },
+    "src\\protoids\\dnn_edgeiiot\\prototype_init.py": {
+      "sha256": "b5e58a3d80e7e4d843d266a6035d662651aaa470751e1faf5e3380bd94a90dc0",
+      "lines": 277
+    },
+    "src\\protoids\\dnn_edgeiiot\\dataset.py": {
+      "sha256": "fcb1f32a0d1cabff2445edc5f31ae6843c6dd0fb6bdb8f7916a23d4d14890fcd",
+      "lines": 327
+    },
+    "src\\protoids\\dnn_edgeiiot\\checkpoint.py": {
+      "sha256": "0facdf1c0daa44458af17ac371d824d465c53bb728ba87e7904f588856e07b53",
+      "lines": 436
+    },
+    "src\\protoids\\dnn_edgeiiot\\train.py": {
+      "sha256": "0f29caf5297ef3fb01e97b5c452a848f8066220efb80dcf44db16b4b5eb5bc59",
+      "lines": 325
+    },
+    "src\\protoids\\dnn_edgeiiot\\__init__.py": {
+      "sha256": "62b83b0ed3ed966acdadea3dea72fe2a197d1ca991b1ab1d986ad386cfbe411a",
+      "lines": 71
+    }
+  },
+  "test_files": {
+    "tests\\dnn_edgeiiot\\test_model.py": {
+      "sha256": "205ba7d59537a75d95ff8391e97cfc7515f24e591ad09889d80325a9abb381b1",
+      "lines": 154
+    },
+    "tests\\dnn_edgeiiot\\test_loss.py": {
+      "sha256": "d701ad555c09be3af8d2f12ee265dcf22ac6120bc6a3681a1a77cbf05e451a42",
+      "lines": 159
+    },
+    "tests\\dnn_edgeiiot\\test_prototype_init.py": {
+      "sha256": "3638fef152423444606e10424b25eb2fb912d644540adb67c59c9901588f6c86",
+      "lines": 176
+    },
+    "tests\\dnn_edgeiiot\\test_dataset.py": {
+      "sha256": "5baafb964cef636c07e06a0acf2a90be95262d185f09a97ba8f9c3d8ebfa8bb5",
+      "lines": 182
+    },
+    "tests\\dnn_edgeiiot\\test_training.py": {
+      "sha256": "e0e3bf8915a096a3dde76f10bba8d8360030e5827377eb1ed617b8f7b8c2169e",
+      "lines": 110
+    },
+    "tests\\dnn_edgeiiot\\test_checkpoint.py": {
+      "sha256": "577620f10a0eb2ef3865e9ecc53ff96d9179bccd5d3d0097a2177badd1e4c880",
+      "lines": 213
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "unknown_in_training_rows": 0,
+  "unknown_in_training_ok": true,
+  "excluded_classes": [
+    "Fingerprinting",
+    "MITM"
+  ],
+  "excluded_in_active_rows": 0,
+  "excluded_in_active_ok": true,
+  "held_out_rows_in_active": 0,
+  "held_out_rows_in_active_ok": true,
+  "val_test_rows_used_in_fit": 0,
+  "val_test_rows_used_in_fit_ok": true,
+  "all_12_known_in_training": true
+}

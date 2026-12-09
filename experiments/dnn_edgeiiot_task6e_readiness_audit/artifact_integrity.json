@@ -1,0 +1,411 @@
+{
+  "checks": {
+    "scaler_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\scaler\\standard_scaler.joblib"
+    },
+    "scaler_loads": {
+      "pass": true,
+      "detail": "joblib.load succeeded"
+    },
+    "scaler_n_samples_seen_": {
+      "pass": true,
+      "detail": "n_samples_seen_=1525545 expected 1,525,545"
+    },
+    "feature_order": {
+      "pass": true,
+      "detail": "feature_names_in_=[]"
+    },
+    "n_features": {
+      "pass": true,
+      "detail": "n_features_in_=3 expected 3"
+    },
+    "scaler_metadata_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "experiment_metadata_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "artifact_hashes_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "scaler_mean_matches_metadata": {
+      "pass": true,
+      "detail": "meta=[np.float64(120.15163105644213), np.float64(4.917344293350901), np.float64(12.194073593371549)]"
+    },
+    "scaler_scale_matches_metadata": {
+      "pass": true,
+      "detail": "meta=[np.float64(365.9925896155865), np.float64(110.48423860452104), np.float64(43.57893031920128)]"
+    },
+    "scaler_stats_match_report": {
+      "pass": true,
+      "detail": "mean=[120.15163106   4.91734429  12.19407359] scale=[365.99258962 110.4842386   43.57893032]"
+    },
+    "X_known_train_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\X_known_train.npy"
+    },
+    "y_known_train_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\y_known_train.npy"
+    },
+    "X_known_train_float32": {
+      "pass": true,
+      "detail": "dtype=float32"
+    },
+    "y_known_train_int64": {
+      "pass": true,
+      "detail": "dtype=int64"
+    },
+    "X_known_train_finite": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_known_train_shape_match_manifest": {
+      "pass": true,
+      "detail": "1525545 vs 1525545"
+    },
+    "row_manifest_known_train_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_known_val_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\X_known_val.npy"
+    },
+    "y_known_val_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\y_known_val.npy"
+    },
+    "X_known_val_float32": {
+      "pass": true,
+      "detail": "dtype=float32"
+    },
+    "y_known_val_int64": {
+      "pass": true,
+      "detail": "dtype=int64"
+    },
+    "X_known_val_finite": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_known_val_shape_match_manifest": {
+      "pass": true,
+      "detail": "326901 vs 326901"
+    },
+    "row_manifest_known_val_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_known_test_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\X_known_test.npy"
+    },
+    "y_known_test_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\y_known_test.npy"
+    },
+    "X_known_test_float32": {
+      "pass": true,
+      "detail": "dtype=float32"
+    },
+    "y_known_test_int64": {
+      "pass": true,
+      "detail": "dtype=int64"
+    },
+    "X_known_test_finite": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_known_test_shape_match_manifest": {
+      "pass": true,
+      "detail": "326906 vs 326906"
+    },
+    "row_manifest_known_test_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_unknown_val_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\X_unknown_val.npy"
+    },
+    "y_unknown_val_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\y_unknown_val.npy"
+    },
+    "X_unknown_val_float32": {
+      "pass": true,
+      "detail": "dtype=float32"
+    },
+    "y_unknown_val_int64": {
+      "pass": true,
+      "detail": "dtype=int64"
+    },
+    "X_unknown_val_finite": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_unknown_val_shape_match_manifest": {
+      "pass": true,
+      "detail": "5645 vs 5645"
+    },
+    "row_manifest_unknown_val_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_unknown_test_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\X_unknown_test.npy"
+    },
+    "y_unknown_test_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed\\y_unknown_test.npy"
+    },
+    "X_unknown_test_float32": {
+      "pass": true,
+      "detail": "dtype=float32"
+    },
+    "y_unknown_test_int64": {
+      "pass": true,
+      "detail": "dtype=int64"
+    },
+    "X_unknown_test_finite": {
+      "pass": true,
+      "detail": ""
+    },
+    "X_unknown_test_shape_match_manifest": {
+      "pass": true,
+      "detail": "5645 vs 5645"
+    },
+    "row_manifest_unknown_test_exists": {
+      "pass": true,
+      "detail": ""
+    },
+    "arrays": {
+      "all_ok": true,
+      "per_partition": {
+        "known_train": {
+          "X_exists": true,
+          "y_exists": true,
+          "X_shape": [
+            1525545,
+            3
+          ],
+          "y_shape": [
+            1525545
+          ],
+          "X_dtype": "float32",
+          "y_dtype": "int64",
+          "X_all_finite": true,
+          "y_all_finite": true,
+          "row_manifest_exists": true,
+          "row_manifest_rows": 1525545,
+          "rows_match_manifest": true,
+          "label_min": 0,
+          "label_max": 11,
+          "unique_labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "known_val": {
+          "X_exists": true,
+          "y_exists": true,
+          "X_shape": [
+            326901,
+            3
+          ],
+          "y_shape": [
+            326901
+          ],
+          "X_dtype": "float32",
+          "y_dtype": "int64",
+          "X_all_finite": true,
+          "y_all_finite": true,
+          "row_manifest_exists": true,
+          "row_manifest_rows": 326901,
+          "rows_match_manifest": true,
+          "label_min": 0,
+          "label_max": 11,
+          "unique_labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "known_test": {
+          "X_exists": true,
+          "y_exists": true,
+          "X_shape": [
+            326906,
+            3
+          ],
+          "y_shape": [
+            326906
+          ],
+          "X_dtype": "float32",
+          "y_dtype": "int64",
+          "X_all_finite": true,
+          "y_all_finite": true,
+          "row_manifest_exists": true,
+          "row_manifest_rows": 326906,
+          "rows_match_manifest": true,
+          "label_min": 0,
+          "label_max": 11,
+          "unique_labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "unknown_val": {
+          "X_exists": true,
+          "y_exists": true,
+          "X_shape": [
+            5645,
+            3
+          ],
+          "y_shape": [
+            5645
+          ],
+          "X_dtype": "float32",
+          "y_dtype": "int64",
+          "X_all_finite": true,
+          "y_all_finite": true,
+          "row_manifest_exists": true,
+          "row_manifest_rows": 5645,
+          "rows_match_manifest": true,
+          "label_min": 12,
+          "label_max": 12,
+          "unique_labels": [
+            12
+          ]
+        },
+        "unknown_test": {
+          "X_exists": true,
+          "y_exists": true,
+          "X_shape": [
+            5645,
+            3
+          ],
+          "y_shape": [
+            5645
+          ],
+          "X_dtype": "float32",
+          "y_dtype": "int64",
+          "X_all_finite": true,
+          "y_all_finite": true,
+          "row_manifest_exists": true,
+          "row_manifest_rows": 5645,
+          "rows_match_manifest": true,
+          "label_min": 12,
+          "label_max": 12,
+          "unique_labels": [
+            12
+          ]
+        }
+      }
+    },
+    "train_labels_only_0_to_11": {
+      "pass": true,
+      "detail": "unique=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "known_val_labels_0_to_11": {
+      "pass": true,
+      "detail": "unique=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "known_test_labels_0_to_11": {
+      "pass": true,
+      "detail": "unique=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "unknown_val_labels_all_12": {
+      "pass": true,
+      "detail": "unique=[12]"
+    },
+    "unknown_test_labels_all_12": {
+      "pass": true,
+      "detail": "unique=[12]"
+    },
+    "class_encoding_manifest_exists": {
+      "pass": true,
+      "detail": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d\\manifests\\class_encoding.json"
+    },
+    "encoding_n_known_12": {
+      "pass": true,
+      "detail": "n_known=12"
+    },
+    "encoding_unknown_index_12": {
+      "pass": true,
+      "detail": "unknown_index=12"
+    },
+    "encoding_total_classes_13": {
+      "pass": true,
+      "detail": "total_model_classes=13"
+    },
+    "original_vs_corrected_scaler_distinct": {
+      "pass": true,
+      "detail": "orig_mean=[45.7450530793913, 45.70482548859588, 45.81317037517739] new_mean=[120.15163105644213, 4.917344293350901, 12.194073593371549]"
+    },
+    "original_vs_corrected_distinguishable": {
+      "original_scaler_exists": true,
+      "original_stats": {
+        "mean": [
+          45.7450530793913,
+          45.70482548859588,
+          45.81317037517739
+        ],
+        "scale": [
+          221.55768822117267,
+          231.5629071221598,
+          231.6812017520981
+        ],
+        "n_samples_seen_": 1525545.0
+      },
+      "corrected_stats": {
+        "mean": [
+          120.15163105644213,
+          4.917344293350901,
+          12.194073593371549
+        ],
+        "scale": [
+          365.9925896155865,
+          110.48423860452104,
+          43.57893031920128
+        ],
+        "n_samples_seen_": 1525545.0
+      }
+    }
+  },
+  "verdict": "PASS"
+}

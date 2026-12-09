@@ -1,0 +1,669 @@
+{
+  "generated_utc": "2026-12-07T10:46:25.772713+00:00",
+  "phase": "phase4_feature_redundancy",
+  "read_only": true,
+  "pairwise_pearson_stored_candidates": {
+    "arp.opcode__arp.hw.size": {
+      "feature_a": "arp.opcode",
+      "feature_b": "arp.hw.size",
+      "pearson": 0.944289,
+      "abs_pearson": 0.944289
+    },
+    "arp.opcode__tcp.connection.fin": {
+      "feature_a": "arp.opcode",
+      "feature_b": "tcp.connection.fin",
+      "pearson": -0.014974,
+      "abs_pearson": 0.014974
+    },
+    "arp.opcode__mqtt.hdrflags": {
+      "feature_a": "arp.opcode",
+      "feature_b": "mqtt.hdrflags",
+      "pearson": -0.013588,
+      "abs_pearson": 0.013588
+    },
+    "arp.opcode__mqtt.len": {
+      "feature_a": "arp.opcode",
+      "feature_b": "mqtt.len",
+      "pearson": -0.012714,
+      "abs_pearson": 0.012714
+    },
+    "arp.opcode__tcp.connection.synack": {
+      "feature_a": "arp.opcode",
+      "feature_b": "tcp.connection.synack",
+      "pearson": -0.010544,
+      "abs_pearson": 0.010544
+    },
+    "arp.opcode__mqtt.conflag.cleansess": {
+      "feature_a": "arp.opcode",
+      "feature_b": "mqtt.conflag.cleansess",
+      "pearson": -0.009664,
+      "abs_pearson": 0.009664
+    },
+    "arp.opcode__mqtt.conflags": {
+      "feature_a": "arp.opcode",
+      "feature_b": "mqtt.conflags",
+      "pearson": -0.009664,
+      "abs_pearson": 0.009664
+    },
+    "arp.opcode__mqtt.proto_len": {
+      "feature_a": "arp.opcode",
+      "feature_b": "mqtt.proto_len",
+      "pearson": -0.009664,
+      "abs_pearson": 0.009664
+    },
+    "arp.opcode__mqtt.ver": {
+      "feature_a": "arp.opcode",
+      "feature_b": "mqtt.ver",
+      "pearson": -0.009664,
+      "abs_pearson": 0.009664
+    },
+    "arp.opcode__tcp.connection.rst": {
+      "feature_a": "arp.opcode",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.015366,
+      "abs_pearson": 0.015366
+    },
+    "arp.opcode__tcp.len": {
+      "feature_a": "arp.opcode",
+      "feature_b": "tcp.len",
+      "pearson": -0.015942,
+      "abs_pearson": 0.015942
+    },
+    "arp.opcode__tcp.flags": {
+      "feature_a": "arp.opcode",
+      "feature_b": "tcp.flags",
+      "pearson": -0.084735,
+      "abs_pearson": 0.084735
+    },
+    "arp.opcode__icmp.checksum": {
+      "feature_a": "arp.opcode",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.009928,
+      "abs_pearson": 0.009928
+    },
+    "arp.opcode__tcp.connection.syn": {
+      "feature_a": "arp.opcode",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.013162,
+      "abs_pearson": 0.013162
+    },
+    "arp.hw.size__tcp.connection.fin": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "tcp.connection.fin",
+      "pearson": -0.015858,
+      "abs_pearson": 0.015858
+    },
+    "arp.hw.size__mqtt.hdrflags": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "mqtt.hdrflags",
+      "pearson": -0.01439,
+      "abs_pearson": 0.01439
+    },
+    "arp.hw.size__mqtt.len": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "mqtt.len",
+      "pearson": -0.013464,
+      "abs_pearson": 0.013464
+    },
+    "arp.hw.size__tcp.connection.synack": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "tcp.connection.synack",
+      "pearson": -0.011166,
+      "abs_pearson": 0.011166
+    },
+    "arp.hw.size__mqtt.conflag.cleansess": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "mqtt.conflag.cleansess",
+      "pearson": -0.010234,
+      "abs_pearson": 0.010234
+    },
+    "arp.hw.size__mqtt.conflags": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "mqtt.conflags",
+      "pearson": -0.010234,
+      "abs_pearson": 0.010234
+    },
+    "arp.hw.size__mqtt.proto_len": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "mqtt.proto_len",
+      "pearson": -0.010234,
+      "abs_pearson": 0.010234
+    },
+    "arp.hw.size__mqtt.ver": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "mqtt.ver",
+      "pearson": -0.010234,
+      "abs_pearson": 0.010234
+    },
+    "arp.hw.size__tcp.connection.rst": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.016273,
+      "abs_pearson": 0.016273
+    },
+    "arp.hw.size__tcp.len": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "tcp.len",
+      "pearson": -0.016883,
+      "abs_pearson": 0.016883
+    },
+    "arp.hw.size__tcp.flags": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "tcp.flags",
+      "pearson": -0.089734,
+      "abs_pearson": 0.089734
+    },
+    "arp.hw.size__icmp.checksum": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.010513,
+      "abs_pearson": 0.010513
+    },
+    "arp.hw.size__tcp.connection.syn": {
+      "feature_a": "arp.hw.size",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.013938,
+      "abs_pearson": 0.013938
+    },
+    "tcp.connection.fin__mqtt.hdrflags": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "mqtt.hdrflags",
+      "pearson": 0.608982,
+      "abs_pearson": 0.608982
+    },
+    "tcp.connection.fin__mqtt.len": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "mqtt.len",
+      "pearson": -0.080731,
+      "abs_pearson": 0.080731
+    },
+    "tcp.connection.fin__tcp.connection.synack": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "tcp.connection.synack",
+      "pearson": -0.066954,
+      "abs_pearson": 0.066954
+    },
+    "tcp.connection.fin__mqtt.conflag.cleansess": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "mqtt.conflag.cleansess",
+      "pearson": -0.061363,
+      "abs_pearson": 0.061363
+    },
+    "tcp.connection.fin__mqtt.conflags": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "mqtt.conflags",
+      "pearson": -0.061363,
+      "abs_pearson": 0.061363
+    },
+    "tcp.connection.fin__mqtt.proto_len": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "mqtt.proto_len",
+      "pearson": -0.061363,
+      "abs_pearson": 0.061363
+    },
+    "tcp.connection.fin__mqtt.ver": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "mqtt.ver",
+      "pearson": -0.061363,
+      "abs_pearson": 0.061363
+    },
+    "tcp.connection.fin__tcp.connection.rst": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.097574,
+      "abs_pearson": 0.097574
+    },
+    "tcp.connection.fin__tcp.len": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "tcp.len",
+      "pearson": -0.100374,
+      "abs_pearson": 0.100374
+    },
+    "tcp.connection.fin__tcp.flags": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "tcp.flags",
+      "pearson": 0.229352,
+      "abs_pearson": 0.229352
+    },
+    "tcp.connection.fin__icmp.checksum": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.06304,
+      "abs_pearson": 0.06304
+    },
+    "tcp.connection.fin__tcp.connection.syn": {
+      "feature_a": "tcp.connection.fin",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.083574,
+      "abs_pearson": 0.083574
+    },
+    "mqtt.hdrflags__mqtt.len": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "mqtt.len",
+      "pearson": 0.167967,
+      "abs_pearson": 0.167967
+    },
+    "mqtt.hdrflags__tcp.connection.synack": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "tcp.connection.synack",
+      "pearson": -0.060756,
+      "abs_pearson": 0.060756
+    },
+    "mqtt.hdrflags__mqtt.conflag.cleansess": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "mqtt.conflag.cleansess",
+      "pearson": 0.017379,
+      "abs_pearson": 0.017379
+    },
+    "mqtt.hdrflags__mqtt.conflags": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "mqtt.conflags",
+      "pearson": 0.017379,
+      "abs_pearson": 0.017379
+    },
+    "mqtt.hdrflags__mqtt.proto_len": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "mqtt.proto_len",
+      "pearson": 0.017379,
+      "abs_pearson": 0.017379
+    },
+    "mqtt.hdrflags__mqtt.ver": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "mqtt.ver",
+      "pearson": 0.017379,
+      "abs_pearson": 0.017379
+    },
+    "mqtt.hdrflags__tcp.connection.rst": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.088542,
+      "abs_pearson": 0.088542
+    },
+    "mqtt.hdrflags__tcp.len": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "tcp.len",
+      "pearson": -0.085246,
+      "abs_pearson": 0.085246
+    },
+    "mqtt.hdrflags__tcp.flags": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "tcp.flags",
+      "pearson": 0.350235,
+      "abs_pearson": 0.350235
+    },
+    "mqtt.hdrflags__icmp.checksum": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.057204,
+      "abs_pearson": 0.057204
+    },
+    "mqtt.hdrflags__tcp.connection.syn": {
+      "feature_a": "mqtt.hdrflags",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.075838,
+      "abs_pearson": 0.075838
+    },
+    "mqtt.len__tcp.connection.synack": {
+      "feature_a": "mqtt.len",
+      "feature_b": "tcp.connection.synack",
+      "pearson": -0.056846,
+      "abs_pearson": 0.056846
+    },
+    "mqtt.len__mqtt.conflag.cleansess": {
+      "feature_a": "mqtt.len",
+      "feature_b": "mqtt.conflag.cleansess",
+      "pearson": 0.257411,
+      "abs_pearson": 0.257411
+    },
+    "mqtt.len__mqtt.conflags": {
+      "feature_a": "mqtt.len",
+      "feature_b": "mqtt.conflags",
+      "pearson": 0.257411,
+      "abs_pearson": 0.257411
+    },
+    "mqtt.len__mqtt.proto_len": {
+      "feature_a": "mqtt.len",
+      "feature_b": "mqtt.proto_len",
+      "pearson": 0.257411,
+      "abs_pearson": 0.257411
+    },
+    "mqtt.len__mqtt.ver": {
+      "feature_a": "mqtt.len",
+      "feature_b": "mqtt.ver",
+      "pearson": 0.257411,
+      "abs_pearson": 0.257411
+    },
+    "mqtt.len__tcp.connection.rst": {
+      "feature_a": "mqtt.len",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.082844,
+      "abs_pearson": 0.082844
+    },
+    "mqtt.len__tcp.len": {
+      "feature_a": "mqtt.len",
+      "feature_b": "tcp.len",
+      "pearson": -0.061993,
+      "abs_pearson": 0.061993
+    },
+    "mqtt.len__tcp.flags": {
+      "feature_a": "mqtt.len",
+      "feature_b": "tcp.flags",
+      "pearson": 0.305472,
+      "abs_pearson": 0.305472
+    },
+    "mqtt.len__icmp.checksum": {
+      "feature_a": "mqtt.len",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.053523,
+      "abs_pearson": 0.053523
+    },
+    "mqtt.len__tcp.connection.syn": {
+      "feature_a": "mqtt.len",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.070957,
+      "abs_pearson": 0.070957
+    },
+    "tcp.connection.synack__mqtt.conflag.cleansess": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "mqtt.conflag.cleansess",
+      "pearson": -0.043208,
+      "abs_pearson": 0.043208
+    },
+    "tcp.connection.synack__mqtt.conflags": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "mqtt.conflags",
+      "pearson": -0.043208,
+      "abs_pearson": 0.043208
+    },
+    "tcp.connection.synack__mqtt.proto_len": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "mqtt.proto_len",
+      "pearson": -0.043208,
+      "abs_pearson": 0.043208
+    },
+    "tcp.connection.synack__mqtt.ver": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "mqtt.ver",
+      "pearson": -0.043208,
+      "abs_pearson": 0.043208
+    },
+    "tcp.connection.synack__tcp.connection.rst": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.068706,
+      "abs_pearson": 0.068706
+    },
+    "tcp.connection.synack__tcp.len": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "tcp.len",
+      "pearson": -0.071281,
+      "abs_pearson": 0.071281
+    },
+    "tcp.connection.synack__tcp.flags": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "tcp.flags",
+      "pearson": 0.09529,
+      "abs_pearson": 0.09529
+    },
+    "tcp.connection.synack__icmp.checksum": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.044389,
+      "abs_pearson": 0.044389
+    },
+    "tcp.connection.synack__tcp.connection.syn": {
+      "feature_a": "tcp.connection.synack",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.058848,
+      "abs_pearson": 0.058848
+    },
+    "mqtt.conflag.cleansess__mqtt.conflags": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "mqtt.conflags",
+      "pearson": 1.0,
+      "abs_pearson": 1.0
+    },
+    "mqtt.conflag.cleansess__mqtt.proto_len": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "mqtt.proto_len",
+      "pearson": 1.0,
+      "abs_pearson": 1.0
+    },
+    "mqtt.conflag.cleansess__mqtt.ver": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "mqtt.ver",
+      "pearson": 1.0,
+      "abs_pearson": 1.0
+    },
+    "mqtt.conflag.cleansess__tcp.connection.rst": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.062969,
+      "abs_pearson": 0.062969
+    },
+    "mqtt.conflag.cleansess__tcp.len": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "tcp.len",
+      "pearson": -0.057717,
+      "abs_pearson": 0.057717
+    },
+    "mqtt.conflag.cleansess__tcp.flags": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "tcp.flags",
+      "pearson": 0.232186,
+      "abs_pearson": 0.232186
+    },
+    "mqtt.conflag.cleansess__icmp.checksum": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.040682,
+      "abs_pearson": 0.040682
+    },
+    "mqtt.conflag.cleansess__tcp.connection.syn": {
+      "feature_a": "mqtt.conflag.cleansess",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.053934,
+      "abs_pearson": 0.053934
+    },
+    "mqtt.conflags__mqtt.proto_len": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "mqtt.proto_len",
+      "pearson": 1.0,
+      "abs_pearson": 1.0
+    },
+    "mqtt.conflags__mqtt.ver": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "mqtt.ver",
+      "pearson": 1.0,
+      "abs_pearson": 1.0
+    },
+    "mqtt.conflags__tcp.connection.rst": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.062969,
+      "abs_pearson": 0.062969
+    },
+    "mqtt.conflags__tcp.len": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "tcp.len",
+      "pearson": -0.057717,
+      "abs_pearson": 0.057717
+    },
+    "mqtt.conflags__tcp.flags": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "tcp.flags",
+      "pearson": 0.232186,
+      "abs_pearson": 0.232186
+    },
+    "mqtt.conflags__icmp.checksum": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.040682,
+      "abs_pearson": 0.040682
+    },
+    "mqtt.conflags__tcp.connection.syn": {
+      "feature_a": "mqtt.conflags",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.053934,
+      "abs_pearson": 0.053934
+    },
+    "mqtt.proto_len__mqtt.ver": {
+      "feature_a": "mqtt.proto_len",
+      "feature_b": "mqtt.ver",
+      "pearson": 1.0,
+      "abs_pearson": 1.0
+    },
+    "mqtt.proto_len__tcp.connection.rst": {
+      "feature_a": "mqtt.proto_len",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.062969,
+      "abs_pearson": 0.062969
+    },
+    "mqtt.proto_len__tcp.len": {
+      "feature_a": "mqtt.proto_len",
+      "feature_b": "tcp.len",
+      "pearson": -0.057717,
+      "abs_pearson": 0.057717
+    },
+    "mqtt.proto_len__tcp.flags": {
+      "feature_a": "mqtt.proto_len",
+      "feature_b": "tcp.flags",
+      "pearson": 0.232186,
+      "abs_pearson": 0.232186
+    },
+    "mqtt.proto_len__icmp.checksum": {
+      "feature_a": "mqtt.proto_len",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.040682,
+      "abs_pearson": 0.040682
+    },
+    "mqtt.proto_len__tcp.connection.syn": {
+      "feature_a": "mqtt.proto_len",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.053934,
+      "abs_pearson": 0.053934
+    },
+    "mqtt.ver__tcp.connection.rst": {
+      "feature_a": "mqtt.ver",
+      "feature_b": "tcp.connection.rst",
+      "pearson": -0.062969,
+      "abs_pearson": 0.062969
+    },
+    "mqtt.ver__tcp.len": {
+      "feature_a": "mqtt.ver",
+      "feature_b": "tcp.len",
+      "pearson": -0.057717,
+      "abs_pearson": 0.057717
+    },
+    "mqtt.ver__tcp.flags": {
+      "feature_a": "mqtt.ver",
+      "feature_b": "tcp.flags",
+      "pearson": 0.232186,
+      "abs_pearson": 0.232186
+    },
+    "mqtt.ver__icmp.checksum": {
+      "feature_a": "mqtt.ver",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.040682,
+      "abs_pearson": 0.040682
+    },
+    "mqtt.ver__tcp.connection.syn": {
+      "feature_a": "mqtt.ver",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.053934,
+      "abs_pearson": 0.053934
+    },
+    "tcp.connection.rst__tcp.len": {
+      "feature_a": "tcp.connection.rst",
+      "feature_b": "tcp.len",
+      "pearson": -0.103881,
+      "abs_pearson": 0.103881
+    },
+    "tcp.connection.rst__tcp.flags": {
+      "feature_a": "tcp.connection.rst",
+      "feature_b": "tcp.flags",
+      "pearson": -0.298509,
+      "abs_pearson": 0.298509
+    },
+    "tcp.connection.rst__icmp.checksum": {
+      "feature_a": "tcp.connection.rst",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.06469,
+      "abs_pearson": 0.06469
+    },
+    "tcp.connection.rst__tcp.connection.syn": {
+      "feature_a": "tcp.connection.rst",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.085761,
+      "abs_pearson": 0.085761
+    },
+    "tcp.len__tcp.flags": {
+      "feature_a": "tcp.len",
+      "feature_b": "tcp.flags",
+      "pearson": 0.183988,
+      "abs_pearson": 0.183988
+    },
+    "tcp.len__icmp.checksum": {
+      "feature_a": "tcp.len",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.067114,
+      "abs_pearson": 0.067114
+    },
+    "tcp.len__tcp.connection.syn": {
+      "feature_a": "tcp.len",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.071626,
+      "abs_pearson": 0.071626
+    },
+    "tcp.flags__icmp.checksum": {
+      "feature_a": "tcp.flags",
+      "feature_b": "icmp.checksum",
+      "pearson": -0.356716,
+      "abs_pearson": 0.356716
+    },
+    "tcp.flags__tcp.connection.syn": {
+      "feature_a": "tcp.flags",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.40715,
+      "abs_pearson": 0.40715
+    },
+    "icmp.checksum__tcp.connection.syn": {
+      "feature_a": "icmp.checksum",
+      "feature_b": "tcp.connection.syn",
+      "pearson": -0.055408,
+      "abs_pearson": 0.055408
+    }
+  },
+  "highly_redundant_pairs": [
+    {
+      "pair": "mqtt.conflag.cleansess__mqtt.conflags",
+      "pearson": 1.0
+    },
+    {
+      "pair": "mqtt.conflag.cleansess__mqtt.proto_len",
+      "pearson": 1.0
+    },
+    {
+      "pair": "mqtt.conflag.cleansess__mqtt.ver",
+      "pearson": 1.0
+    },
+    {
+      "pair": "mqtt.conflags__mqtt.proto_len",
+      "pearson": 1.0
+    },
+    {
+      "pair": "mqtt.conflags__mqtt.ver",
+      "pearson": 1.0
+    },
+    {
+      "pair": "mqtt.proto_len__mqtt.ver",
+      "pearson": 1.0
+    },
+    {
+      "pair": "arp.opcode__arp.hw.size",
+      "pearson": 0.944289
+    }
+  ],
+  "tcp_flags_ack_note": "tcp.flags.ack perfectly redundant with tcp.flags (established in Task 6G-X5); dropped from candidate pool.",
+  "method": "Pearson correlation computed on known-train rows only, pairwise complete."
+}

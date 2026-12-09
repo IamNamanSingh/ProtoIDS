@@ -1,0 +1,85 @@
+{
+  "task": "6G-X13",
+  "stage": "Navarra Dataset Acquisition Feasibility and Data-Structure Verification (investigation only)",
+  "purpose": "Determine whether the Universidad Pública de Navarra IEEE DataPort ransomware dataset (DOI 10.21227/qnyn-q136) is practically and scientifically suitable for a future bounded acquisition and external validation of ProtoIDS X9 Set A feature candidates.",
+  "generated_at_utc": "2026-12-07T22:30:00+00:00",
+  "generated_by": "Claude Code (Claude Opus 4.8), user-authorized bounded read-only public research",
+  "inputs": {
+    "task6g_x12_report": "reports/task6g_external_source_verification_report.md",
+    "task6g_x12_unavarra_audit": "experiments/dnn_edgeiiot_task6g_external_source_verification/unavarra_source_audit.json",
+    "task6g_x12_source_independence": "experiments/dnn_edgeiiot_task6g_external_source_verification/source_independence_assessment.csv",
+    "task6g_x12_pcap_compatibility": "experiments/dnn_edgeiiot_task6g_external_source_verification/pcap_compatibility_assessment.csv",
+    "task6g_x12_license_access": "experiments/dnn_edgeiiot_task6g_external_source_verification/license_and_access_verification.csv",
+    "task6g_x12_evidence_register": "experiments/dnn_edgeiiot_task6g_external_source_verification/source_evidence_register.csv",
+    "task6g_x9_report": "reports/task6g_pcap_stage2_feature_engineering_report.md",
+    "task6g_x8_report": "reports/task6g_pcap_stage1_report.md",
+    "ieee_dataport_page": "https://ieee-dataport.org/open-access/open-repository-evaluation-ransomware-detection-tools",
+    "doi_resolution": "https://doi.org/10.21227/qnyn-q136 (302 to IEEE DataPort page)"
+  },
+  "x9_feature_context": {
+    "set_a": "31 PCAP-only conservative behavioral features; 15 pass all three gates vs heart_rate_normal (|Cohen's d| > 0.5, MI > 0.01 bits, exact-vector overlap < 90%); max |d| = 4.5308 (syn_rate); overlap 0.2558",
+    "required_packet_level_info": "packet lengths, packet timestamps/inter-arrival timing, source/destination direction, TCP flags, bidirectional flow construction (canonical 5-tuple key, 30 s idle timeout, 0.5 s burst gap)"
+  },
+  "environment": {
+    "os": "Windows 11",
+    "ram_gb": 16,
+    "cpu": "Intel i5-1135G7",
+    "total_storage_gb": 477,
+    "cpu_only_processing": true
+  },
+  "decisions": {
+    "overall_acquisition_feasibility_verdict": "CONDITIONAL ACQUISITION",
+    "raw_pcaps_confirmed": "No — no standalone .pcap/.pcapng/.cap filename published; enumerated files are .txt parsed summaries and .zip directory archives with undocumented contents",
+    "documented_ransomware_samples": "More than 70 (author claim, sample/directory level labels)",
+    "documented_independent_execution_sessions": "Zero — all samples executed on one machine (E3 environment independence)",
+    "sample_to_capture_mapping_reliable": "No — cannot be established from public evidence; filenames alone not sufficient",
+    "individual_file_acquisition_possible": "Yes for small files (documented individually downloadable); No verification possible without IEEE login"
+  },
+  "largest_documented_individual_file": "412.79 GB (networkSpeed_zip)",
+  "total_documented_archive_size": ">650 GB as single combined zip (split into separate zips)",
+  "x9_set_a_compatibility_verdict": "LOW",
+  "x9_set_a_compatibility_rationale": "No raw packet-level data confirmed (lengths, timestamps, TCP flags, direction, bidirectional 5-tuples). Enumerated files are parsed .txt summaries and .zip archives. Single-machine common environment (E3) precludes generalisable independent validation.",
+  "main_scientific_limitation": "Single common collection environment (one machine, fixed DNS, same probe) with no per-flow labels and no confirmed packet-level data — cannot support independent external generalisation of X9 Set A",
+  "independence_scale_session": "S1 distinct sessions / S2 likely distinct / S3 unknown / S4 same session",
+  "independence_scale_environment": "E1 independent environments / E2 different configs same lab / E3 one common environment / E4 unknown",
+  "compatibility_scale": "HIGH / MEDIUM / LOW / INCOMPATIBLE / UNKNOWN",
+  "prohibited_operations_not_performed": [
+    "no login or registration to IEEE DataPort or any service",
+    "no download of any dataset, file, archive, PCAP, CSV, sample, or supplementary binary",
+    "no bypass of login or access restrictions",
+    "no use of Kaggle credentials (~/.kaggle/kaggle.json pre-existing, never read)",
+    "no access to X-IIoTID",
+    "no execution or emulation of malware",
+    "no modification of any existing project artifact",
+    "no feature extraction or flow reconstruction",
+    "no model training, prototype initialization, inference, threshold calibration, or test-data evaluation",
+    "no git commits",
+    "no assumption that public download implies unrestricted reuse"
+  ],
+  "verified_input_integrity": {
+    "consolidated_csv_sha256_match": true,
+    "consolidated_csv_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "x8_source_files_verified": true,
+    "pids_457_316_present_unmodified": true,
+    "git_no_new_commit": true,
+    "no_existing_artifacts_modified": true
+  },
+  "deliverables": [
+    "dataset_metadata_audit.json",
+    "pcap_file_inventory.csv",
+    "sample_capture_mapping_assessment.csv",
+    "session_independence_assessment.csv",
+    "collection_environment_assessment.csv",
+    "license_scope_assessment.json",
+    "file_access_and_size_assessment.csv",
+    "protoids_compatibility_assessment.json",
+    "bounded_acquisition_proposal.json",
+    "evidence_register.csv",
+    "analysis_metadata.json",
+    "output_hashes.json"
+  ],
+  "report": "reports/task6g_navarra_acquisition_feasibility_report.md",
+  "location": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/",
+  "stop_after_task": true,
+  "awaits_explicit_approval_before_any_acquisition": true
+}

@@ -1,0 +1,157 @@
+{
+  "known_train": {
+    "rows": 1525545,
+    "expected_rows": 1525545,
+    "rows_match_manifest": true,
+    "X_shape": [
+      1525545,
+      3
+    ],
+    "expected_shape": [
+      1525545,
+      3
+    ],
+    "X_dtype": "float32",
+    "expected_dtype": "float32",
+    "dtype_ok": true,
+    "y_shape": [
+      1525545
+    ],
+    "y_dtype": "int64",
+    "y_dtype_ok": true,
+    "all_finite": true,
+    "label_domain_min": 0,
+    "label_domain_max": 11,
+    "label_order_mismatch_count": 0,
+    "labels_in_order_match_csv": true,
+    "missing_feature_values_in_csv": {
+      "tcp.len": 0,
+      "http.content_length": 0,
+      "mqtt.hdrflags": 0
+    }
+  },
+  "known_val": {
+    "rows": 326901,
+    "expected_rows": 326901,
+    "rows_match_manifest": true,
+    "X_shape": [
+      326901,
+      3
+    ],
+    "expected_shape": [
+      326901,
+      3
+    ],
+    "X_dtype": "float32",
+    "expected_dtype": "float32",
+    "dtype_ok": true,
+    "y_shape": [
+      326901
+    ],
+    "y_dtype": "int64",
+    "y_dtype_ok": true,
+    "all_finite": true,
+    "label_domain_min": 0,
+    "label_domain_max": 11,
+    "label_order_mismatch_count": 0,
+    "labels_in_order_match_csv": true,
+    "missing_feature_values_in_csv": {
+      "tcp.len": 0,
+      "http.content_length": 0,
+      "mqtt.hdrflags": 0
+    }
+  },
+  "known_test": {
+    "rows": 326906,
+    "expected_rows": 326906,
+    "rows_match_manifest": true,
+    "X_shape": [
+      326906,
+      3
+    ],
+    "expected_shape": [
+      326906,
+      3
+    ],
+    "X_dtype": "float32",
+    "expected_dtype": "float32",
+    "dtype_ok": true,
+    "y_shape": [
+      326906
+    ],
+    "y_dtype": "int64",
+    "y_dtype_ok": true,
+    "all_finite": true,
+    "label_domain_min": 0,
+    "label_domain_max": 11,
+    "label_order_mismatch_count": 0,
+    "labels_in_order_match_csv": true,
+    "missing_feature_values_in_csv": {
+      "tcp.len": 0,
+      "http.content_length": 0,
+      "mqtt.hdrflags": 0
+    }
+  },
+  "unknown_val": {
+    "rows": 5645,
+    "expected_rows": 5645,
+    "rows_match_manifest": true,
+    "X_shape": [
+      5645,
+      3
+    ],
+    "expected_shape": [
+      5645,
+      3
+    ],
+    "X_dtype": "float32",
+    "expected_dtype": "float32",
+    "dtype_ok": true,
+    "y_shape": [
+      5645
+    ],
+    "y_dtype": "int64",
+    "y_dtype_ok": true,
+    "all_finite": true,
+    "label_domain_min": 12,
+    "label_domain_max": 12,
+    "label_order_mismatch_count": 0,
+    "labels_in_order_match_csv": true,
+    "missing_feature_values_in_csv": {
+      "tcp.len": 0,
+      "http.content_length": 0,
+      "mqtt.hdrflags": 0
+    }
+  },
+  "unknown_test": {
+    "rows": 5645,
+    "expected_rows": 5645,
+    "rows_match_manifest": true,
+    "X_shape": [
+      5645,
+      3
+    ],
+    "expected_shape": [
+      5645,
+      3
+    ],
+    "X_dtype": "float32",
+    "expected_dtype": "float32",
+    "dtype_ok": true,
+    "y_shape": [
+      5645
+    ],
+    "y_dtype": "int64",
+    "y_dtype_ok": true,
+    "all_finite": true,
+    "label_domain_min": 12,
+    "label_domain_max": 12,
+    "label_order_mismatch_count": 0,
+    "labels_in_order_match_csv": true,
+    "missing_feature_values_in_csv": {
+      "tcp.len": 0,
+      "http.content_length": 0,
+      "mqtt.hdrflags": 0
+    }
+  }
+}

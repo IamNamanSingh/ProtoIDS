@@ -1,0 +1,742 @@
+{
+  "audit_id": "task6d1_independent_audit",
+  "audit_date": "2026-12-06",
+  "task_audited": "6D",
+  "dataset": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+  "library_versions": {
+    "python": "3.12.4",
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "joblib": "1.4.2"
+  },
+  "phases": {
+    "source_integrity": {
+      "dataset_path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+      "dataset_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+      "expected_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+      "hash_matches_frozen": true
+    },
+    "artifact_presence": {
+      "all_expected_present": true,
+      "artifacts": {
+        "experiment_metadata.json": {
+          "exists": true,
+          "sha256": "a4ee7d1a187ae010df6b2666b6ca6fd3c825af30c04d35ae1bacddbe11265457",
+          "bytes": 2030
+        },
+        "scaler/scaler.joblib": {
+          "exists": true,
+          "sha256": "45154678463520beb1154701d71002e5c4ffa780cc49b4a7df5dcbcefd8413e6",
+          "bytes": 639
+        },
+        "scaler/scaler_metadata.json": {
+          "exists": true,
+          "sha256": "ab1c70d8bc075a9e5993a81fba52d8001314e428042eb06e83b7004177cd050c",
+          "bytes": 992
+        },
+        "manifests/class_encoding.json": {
+          "exists": true,
+          "sha256": "0d2a243aa9e1e2ac2f7b9f6149f0e526f3fbcb93309089f1d9eb038ce0e425c4",
+          "bytes": 862
+        },
+        "manifests/label_encoding.csv": {
+          "exists": true,
+          "sha256": "67f83e8033aa056eacc7c2c46ed5f7eeb6aab81e850869fe74f4cb3411092831",
+          "bytes": 341
+        },
+        "processed/X_known_train.npy": {
+          "exists": true,
+          "sha256": "82a4fb4a2ff53101982bdc2f2ee23a052fa2c5fe03b72640ef2fb9479494e56f",
+          "bytes": 18306668
+        },
+        "processed/y_known_train.npy": {
+          "exists": true,
+          "sha256": "8144e938d1130709c9201897d16c5e4970c49e5204d8809fbdc099b62a390a39",
+          "bytes": 12204488
+        },
+        "processed/X_known_val.npy": {
+          "exists": true,
+          "sha256": "084d0f6cd484b56a8555fb00372e4c5fb2a0ef98f63cd1fe919516f97127f313",
+          "bytes": 3922940
+        },
+        "processed/y_known_val.npy": {
+          "exists": true,
+          "sha256": "4e05740e1b5ac6495f49e3b2cd61640e9646bdaf72e1bc1e733018eff2b5115c",
+          "bytes": 2615336
+        },
+        "processed/X_known_test.npy": {
+          "exists": true,
+          "sha256": "8a0f732b1e70bd6bad123ef2eb77344cf3a9dc475834552513ec1e2dd514d6ec",
+          "bytes": 3923000
+        },
+        "processed/y_known_test.npy": {
+          "exists": true,
+          "sha256": "e02dc1c0d1039092fbe1a9c9cc9e5883d89297ace44249325bb9b256c724697d",
+          "bytes": 2615376
+        },
+        "processed/X_unknown_val.npy": {
+          "exists": true,
+          "sha256": "15b68ff180ee8757b163fc934bf14bb2125cfe5f6197e362cfc651045f3bf3cb",
+          "bytes": 67868
+        },
+        "processed/y_unknown_val.npy": {
+          "exists": true,
+          "sha256": "775b01c7147d28ce223e1e9076cca2f6609d3cd3c5927e227d46428974b851ec",
+          "bytes": 45288
+        },
+        "processed/X_unknown_test.npy": {
+          "exists": true,
+          "sha256": "8a1fd4164910bdb14c6e9a3e8b4eaa13441f8e5257c653c96bac62c1f2143ee0",
+          "bytes": 67868
+        },
+        "processed/y_unknown_test.npy": {
+          "exists": true,
+          "sha256": "775b01c7147d28ce223e1e9076cca2f6609d3cd3c5927e227d46428974b851ec",
+          "bytes": 45288
+        },
+        "processed/heldout_unknown_manifest.csv": {
+          "exists": true,
+          "sha256": "e3a573327e63a03c2416e95c06f8640348640fb8a316c6a5cc66e8fbbba1b2ba",
+          "bytes": 2291975
+        },
+        "splits/group_partition_manifest.csv": {
+          "exists": true,
+          "sha256": "82afcd4fd55ae99f9ef3e0ad835294e5e44e9e9c1d14bc20bca657d6b70684ec",
+          "bytes": 203419083
+        },
+        "splits/class_partition_counts.csv": {
+          "exists": true,
+          "sha256": "f6b7f7f5be1694456d7f49b4a8bba3bb5d515b556ab177bde33839bb6b611c9d",
+          "bytes": 1534
+        },
+        "splits/row_partition_manifest.csv": {
+          "exists": true,
+          "sha256": "cbd63b6f5d9afa41858e229e06db40e389158efa2be571fea792082cf1ed12a0",
+          "bytes": 224651488
+        },
+        "splits/row_partition.npy": {
+          "exists": true,
+          "sha256": "9887d259dfc5f6419c54a7e16fd84e2550d0338350874d1af7dc21fa92c45c21",
+          "bytes": 2219329
+        },
+        "splits/group_hashes.npy": {
+          "exists": true,
+          "sha256": "5d866604e89bc03faff7f2dba0e2652936edff8231da170e27d9c3e7230cc8f1",
+          "bytes": 164164562
+        },
+        "splits/group_labels.npy": {
+          "exists": true,
+          "sha256": "aecfe6e4b19a4c6f65633ea9f638cc670732c3997ba36e54edd45ff5c8e08332",
+          "bytes": 4441803
+        },
+        "splits/group_codes.npy": {
+          "exists": true,
+          "sha256": "80335a705ba8366fe479cab4e55d4b57ce6231dd2e2a7840eae23b30dab202ec",
+          "bytes": 2218514
+        },
+        "splits/group_members.npy": {
+          "exists": true,
+          "sha256": "5eb3e2709541d6a18f5004eb8bf2b805c02bdd8a0b8a84bdc5ec977027496ce1",
+          "bytes": 137550525
+        },
+        "splits/unknown_allocation_summary.json": {
+          "exists": true,
+          "sha256": "5f1c76fab17e17ce98d9ee9d97355cc930c687680ab0d5f58944cec12ed86488",
+          "bytes": 100
+        },
+        "run_task6d_partitioning.py": {
+          "exists": true,
+          "sha256": "412fd1d93bee49ab54761fa4d7f3fa3dab3123918c2ed041e72cf152329e472d",
+          "bytes": 23755
+        },
+        "run_task6d_preprocessing.py": {
+          "exists": true,
+          "sha256": "6e795e35512cfe115281e646661bf63dec704a123e657aa0f5a44c34b1ad6e1a",
+          "bytes": 16199
+        },
+        "task6d_lib.py": {
+          "exists": true,
+          "sha256": "8e6085a7ea76cabd6c542d47f183cb4fadc13f7895dddcd5611ddd10ba2a8189",
+          "bytes": 6043
+        },
+        "verification/integrity_report.json": {
+          "exists": true,
+          "sha256": "3bbfc1abc5f981f09274d7a886b7f779fce6e2f7968cd7ef42b7521d4f525e31",
+          "bytes": 949
+        },
+        "verification/partition_pass2.json": {
+          "exists": true,
+          "sha256": "ec847fcafeb8a388b23e952fc112dfd4f23ff531fafd1847fa7b67d0f25e3174",
+          "bytes": 6082
+        },
+        "verification/data_leakage_checks.json": {
+          "exists": true,
+          "sha256": "cf9774a256d80b7dc71eac8a6155d516a4fedac251e68764ab6c42f7edc126a6",
+          "bytes": 937
+        },
+        "verification/reproducibility_report.json": {
+          "exists": true,
+          "sha256": "9c7a6bb2ac19122425aa100d741a06b2b773944cfb6dafd704108afcda18a2a2",
+          "bytes": 6296
+        }
+      }
+    },
+    "prior_task_snapshot": {
+      "reports/task6c_dnn_edgeiiot_frozen_protocol.md": {
+        "sha256": "89428bce72eb81a9c93799efb945fa9a3003da7611fe46579db35280c6c1bcee",
+        "bytes": 22156
+      },
+      "reports/task6c1_dnn_edgeiiot_protocol_verification.md": {
+        "sha256": "dddc73c02b57ef47efa933f4ba02532e12137f7503a2cb96ada2164b603ff2f6",
+        "bytes": 23404
+      },
+      "reports/task6c2_dnn_edgeiiot_grouping_resolution.md": {
+        "sha256": "9042e8b7cd59046391aa0ed775311148d81d6fa80aa671f188ab82247475f5f8",
+        "bytes": 15021
+      },
+      "reports/task6c3_dnn_edgeiiot_hash_provenance_verification.md": {
+        "sha256": "5653c36b0e424dd44878c72f983c097594e82222f7fbe9992d3ea3164b86670e",
+        "bytes": 9736
+      }
+    },
+    "partition_accounting": {
+      "manifest_rows": 2219201,
+      "manifest_dense_0_to_N_minus_1": true,
+      "actual_counts": {
+        "known_train": 1525545,
+        "known_val": 326901,
+        "known_test": 326906,
+        "unknown_val": 5645,
+        "unknown_test": 5645,
+        "held_out_unknown": 26344,
+        "excluded_mitm": 1214,
+        "excluded_fingerprinting": 1001
+      },
+      "expected_counts": {
+        "known_train": 1525545,
+        "known_val": 326901,
+        "known_test": 326906,
+        "unknown_val": 5645,
+        "unknown_test": 5645,
+        "held_out_unknown": 26344,
+        "excluded_mitm": 1214,
+        "excluded_fingerprinting": 1001
+      },
+      "all_counts_match": true,
+      "partition_violations_sample": [],
+      "per_row_agreement_checked": false,
+      "known_in_train": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "DDoS_ICMP",
+        "DDoS_TCP",
+        "DDoS_UDP",
+        "Normal",
+        "Password",
+        "Port_Scanning",
+        "Ransomware",
+        "SQL_injection",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "all_12_known_in_training": true,
+      "uploading_in_known_train_rows": 0,
+      "mitm_outside_excluded_rows": 0,
+      "fingerprinting_outside_excluded_rows": 0
+    },
+    "label_encoding": {
+      "manifest_enc_vs_csv_mismatch": 0,
+      "attack_csv_vs_manifest_mismatch": 0,
+      "known_classes_in_training": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "DDoS_ICMP",
+        "DDoS_TCP",
+        "DDoS_UDP",
+        "Normal",
+        "Password",
+        "Port_Scanning",
+        "Ransomware",
+        "SQL_injection",
+        "Vulnerability_scanner",
+        "XSS"
+      ],
+      "all_12_known_in_training": true,
+      "uploading_in_known_train_rows": 0,
+      "mitm_outside_excluded_rows": 0,
+      "fingerprinting_outside_excluded_rows": 0,
+      "label_index_12_in_known_training_rows": 0,
+      "excluded_minus1_in_active_rows": 0,
+      "known_train": {
+        "rows": 1525545,
+        "label_min": 0,
+        "label_max": 11,
+        "unique_labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "label_order_mismatch_count": 0
+      },
+      "known_val": {
+        "rows": 326901,
+        "label_min": 0,
+        "label_max": 11,
+        "unique_labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "label_order_mismatch_count": 0
+      },
+      "known_test": {
+        "rows": 326906,
+        "label_min": 0,
+        "label_max": 11,
+        "unique_labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "label_order_mismatch_count": 0
+      },
+      "unknown_val": {
+        "rows": 5645,
+        "label_min": 12,
+        "label_max": 12,
+        "unique_labels": [
+          12
+        ],
+        "label_order_mismatch_count": 0
+      },
+      "unknown_test": {
+        "rows": 5645,
+        "label_min": 12,
+        "label_max": 12,
+        "unique_labels": [
+          12
+        ],
+        "label_order_mismatch_count": 0
+      },
+      "heldout_unknown_manifest": {
+        "rows": 26344,
+        "expected_rows": 26344,
+        "all_uploading": true,
+        "all_encoded_12": true,
+        "rows_match_heldout_partition": true
+      }
+    },
+    "feature_arrays": {
+      "known_train": {
+        "rows": 1525545,
+        "expected_rows": 1525545,
+        "rows_match_manifest": true,
+        "X_shape": [
+          1525545,
+          3
+        ],
+        "expected_shape": [
+          1525545,
+          3
+        ],
+        "X_dtype": "float32",
+        "expected_dtype": "float32",
+        "dtype_ok": true,
+        "y_shape": [
+          1525545
+        ],
+        "y_dtype": "int64",
+        "y_dtype_ok": true,
+        "all_finite": true,
+        "label_domain_min": 0,
+        "label_domain_max": 11,
+        "label_order_mismatch_count": 0,
+        "labels_in_order_match_csv": true,
+        "missing_feature_values_in_csv": {
+          "tcp.len": 0,
+          "http.content_length": 0,
+          "mqtt.hdrflags": 0
+        }
+      },
+      "known_val": {
+        "rows": 326901,
+        "expected_rows": 326901,
+        "rows_match_manifest": true,
+        "X_shape": [
+          326901,
+          3
+        ],
+        "expected_shape": [
+          326901,
+          3
+        ],
+        "X_dtype": "float32",
+        "expected_dtype": "float32",
+        "dtype_ok": true,
+        "y_shape": [
+          326901
+        ],
+        "y_dtype": "int64",
+        "y_dtype_ok": true,
+        "all_finite": true,
+        "label_domain_min": 0,
+        "label_domain_max": 11,
+        "label_order_mismatch_count": 0,
+        "labels_in_order_match_csv": true,
+        "missing_feature_values_in_csv": {
+          "tcp.len": 0,
+          "http.content_length": 0,
+          "mqtt.hdrflags": 0
+        }
+      },
+      "known_test": {
+        "rows": 326906,
+        "expected_rows": 326906,
+        "rows_match_manifest": true,
+        "X_shape": [
+          326906,
+          3
+        ],
+        "expected_shape": [
+          326906,
+          3
+        ],
+        "X_dtype": "float32",
+        "expected_dtype": "float32",
+        "dtype_ok": true,
+        "y_shape": [
+          326906
+        ],
+        "y_dtype": "int64",
+        "y_dtype_ok": true,
+        "all_finite": true,
+        "label_domain_min": 0,
+        "label_domain_max": 11,
+        "label_order_mismatch_count": 0,
+        "labels_in_order_match_csv": true,
+        "missing_feature_values_in_csv": {
+          "tcp.len": 0,
+          "http.content_length": 0,
+          "mqtt.hdrflags": 0
+        }
+      },
+      "unknown_val": {
+        "rows": 5645,
+        "expected_rows": 5645,
+        "rows_match_manifest": true,
+        "X_shape": [
+          5645,
+          3
+        ],
+        "expected_shape": [
+          5645,
+          3
+        ],
+        "X_dtype": "float32",
+        "expected_dtype": "float32",
+        "dtype_ok": true,
+        "y_shape": [
+          5645
+        ],
+        "y_dtype": "int64",
+        "y_dtype_ok": true,
+        "all_finite": true,
+        "label_domain_min": 12,
+        "label_domain_max": 12,
+        "label_order_mismatch_count": 0,
+        "labels_in_order_match_csv": true,
+        "missing_feature_values_in_csv": {
+          "tcp.len": 0,
+          "http.content_length": 0,
+          "mqtt.hdrflags": 0
+        }
+      },
+      "unknown_test": {
+        "rows": 5645,
+        "expected_rows": 5645,
+        "rows_match_manifest": true,
+        "X_shape": [
+          5645,
+          3
+        ],
+        "expected_shape": [
+          5645,
+          3
+        ],
+        "X_dtype": "float32",
+        "expected_dtype": "float32",
+        "dtype_ok": true,
+        "y_shape": [
+          5645
+        ],
+        "y_dtype": "int64",
+        "y_dtype_ok": true,
+        "all_finite": true,
+        "label_domain_min": 12,
+        "label_domain_max": 12,
+        "label_order_mismatch_count": 0,
+        "labels_in_order_match_csv": true,
+        "missing_feature_values_in_csv": {
+          "tcp.len": 0,
+          "http.content_length": 0,
+          "mqtt.hdrflags": 0
+        }
+      }
+    },
+    "duplicate_group_integrity": {
+      "hash_algorithm": "SHA-256 over all 61 non-label columns, \\x1f utf-8, fillna('')",
+      "n_unique_row_hashes": 2218386,
+      "expected_unique": 2218386,
+      "unique_match": true,
+      "n_duplicate_groups": 8,
+      "expected_duplicate_groups": 8,
+      "dup_group_count_match": true,
+      "n_rows_in_duplicate_groups": 823,
+      "expected_dup_rows": 823,
+      "dup_rows_match": true,
+      "computed_hash_matches_manifest_group_hash": true,
+      "hash_mismatch_count": 0,
+      "n_groups_total": 2218386,
+      "n_groups_expected": 2218386,
+      "group_manifest_row_coverage": 2219201,
+      "group_manifest_coverage_matches_N": true,
+      "groups_spanning_partitions": 0,
+      "no_group_spans_partitions": true,
+      "dup_groups_are_single_label": true,
+      "dup_groups_are_single_partition": true,
+      "mixed_label_groups": 0,
+      "conflicting_label_groups": 0,
+      "duplicate_groups": [
+        {
+          "group_hash": "3b844363f956e293727768d6c81b89c213de54450e23b0444c827909f4286a11",
+          "size": 480,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "a254de133820b1617561be822795eb71539ab444e8372fbea1dfbeb52a882164",
+          "size": 155,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "24048b60ad964c57d71c0185c5ae0282c9ee9d71077a486242bcfbf1dcced53b",
+          "size": 120,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "411d418a10495e52e73dd948bc99e3d88461b9655d6b3016f3a860dd40e3f761",
+          "size": 58,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "27c6d988e011a3a30533e227b7b69d520ede410fcad86da17219432f08e8fea7",
+          "size": 4,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "1f6ba1fe2b50668eb369236af327232caa1d92d7513d320303a042cc9558f715",
+          "size": 2,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "245cb62b86bb8835415326b346389f9c05f94765e0470f203d25eacd5d973c35",
+          "size": 2,
+          "labels": [
+            "MITM"
+          ],
+          "single_label": true,
+          "partitions": [
+            6
+          ],
+          "single_partition": true
+        },
+        {
+          "group_hash": "a6141f52efca0a76f11932313e91a4682127ce2e930e538c8f2749c20047ac5e",
+          "size": 2,
+          "labels": [
+            "DDoS_UDP"
+          ],
+          "single_label": true,
+          "partitions": [
+            0
+          ],
+          "single_partition": true
+        }
+      ]
+    },
+    "scaler": {
+      "scaler_class": "sklearn.preprocessing.StandardScaler",
+      "with_mean": true,
+      "with_std": true,
+      "n_features_in_": 3,
+      "n_features_expected": 3,
+      "feature_names_metadata": [
+        "tcp.len",
+        "http.content_length",
+        "mqtt.hdrflags"
+      ],
+      "feature_names_expected": [
+        "tcp.len",
+        "http.content_length",
+        "mqtt.hdrflags"
+      ],
+      "feature_names_match": true,
+      "n_samples_seen_": 1525545.0,
+      "n_samples_seen_expected": 1525545.0,
+      "n_samples_seen_guard": true,
+      "independent_fit_count": 1525545,
+      "fit_count_matches": true,
+      "independent_mean": [
+        120.15163105644213,
+        4.917344293350902,
+        12.194073593371549
+      ],
+      "saved_mean": [
+        45.7450530793913,
+        45.70482548859588,
+        45.81317037517739
+      ],
+      "mean_max_abs_diff": 74.40657797705083,
+      "independent_scale": [
+        365.9925896060548,
+        110.48423860436685,
+        43.57893031957714
+      ],
+      "saved_scale": [
+        221.55768822117267,
+        231.5629071221598,
+        231.6812017520981
+      ],
+      "scale_max_abs_diff": 188.10227143252098,
+      "fit_subset": "known_train rows only (partition code 0)",
+      "val_test_unknown_heldout_excluded_in_fit": 0,
+      "transform_max_abs_diff_per_partition": {
+        "known_train": {
+          "rows": 1525545,
+          "max_abs_diff_transform_vs_saved": 7.706700216658646e-06,
+          "saved_dtype": "float32",
+          "transform_computed_in_float64": true
+        },
+        "known_val": {
+          "rows": 326901,
+          "max_abs_diff_transform_vs_saved": 2.3795257320102792e-07,
+          "saved_dtype": "float32",
+          "transform_computed_in_float64": true
+        },
+        "known_test": {
+          "rows": 326906,
+          "max_abs_diff_transform_vs_saved": 2.3795257320102792e-07,
+          "saved_dtype": "float32",
+          "transform_computed_in_float64": true
+        },
+        "unknown_val": {
+          "rows": 5645,
+          "max_abs_diff_transform_vs_saved": 1.6366606114814886e-07,
+          "saved_dtype": "float32",
+          "transform_computed_in_float64": true
+        },
+        "unknown_test": {
+          "rows": 5645,
+          "max_abs_diff_transform_vs_saved": 1.6366606114814886e-07,
+          "saved_dtype": "float32",
+          "transform_computed_in_float64": true
+        }
+      },
+      "missing_values_in_fit_per_feature": {
+        "tcp.len": 0,
+        "http.content_length": 0,
+        "mqtt.hdrflags": 0
+      },
+      "mean_ok_tol_1e-6_relative": false,
+      "scale_ok_tol_1e-6_relative": false
+    },
+    "verdicts": {
+      "source_integrity": "PASS",
+      "partition_accounting": "PASS",
+      "class_allocation": "PASS",
+      "duplicate_group_integrity": "PASS",
+      "feature_arrays": "PASS",
+      "label_encoding": "PASS",
+      "train_only_scaler": "BLOCKED",
+      "reproducibility": "PASS WITH LIMITATION (determinism verified from saved manifests + script inspection; full pipeline re-run not performed per read-only rule)",
+      "artifact_provenance": "PASS",
+      "implementation_safety": "PASS"
+    },
+    "verdict_summary": {
+      "all_pass": false,
+      "blocking_findings": [
+        "train_only_scaler"
+      ],
+      "reproducibility_note": "determinism verified from saved manifests + script inspection; full pipeline re-run not performed per read-only rule",
+      "task_6e_can_begin": "No \u2014 blocking finding(s): train_only_scaler. Resolve before Task 6E."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "generated_at_utc": "2026-12-07T15:26:31.818537+00:00",
+  "total_files": 6,
+  "audit_dir": "experiments/dnn_edgeiiot_task6g_independent_capture_audit",
+  "files": {
+    "capture_inventory.csv": "be199dd71093bf34aa25b29335d2a49248e70c68d255e38b3f0d8f684284e35c",
+    "source_provenance_matrix.csv": "2b168b85f09b9931b98878d55d4151733d80abb47396b748d415c612edf026e5",
+    "capture_independence_assessment.csv": "e030159c52710b53127017eddf1f060debd67907d7646b38b8df8ba463831c14",
+    "validation_protocol_design.json": "7f6471b9b1c4897a6b5c6095cb0ad34fb13f86040039acc1293c418adb75e741",
+    "source_access_assessment.json": "141be0db8766f555216010f6cc5e3a510ad53e9106da1780e23304eed3913f7c",
+    "analysis_metadata.json": "7b1f9d4d7925791e3cba8c8e423475d5f393c22c9f788e1d15dbf9df25f6f89d"
+  }
+}

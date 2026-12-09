@@ -1,0 +1,79 @@
+{
+  "phase": "training_input_verification",
+  "dataset": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+  "manifest": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d\\splits\\row_partition_manifest.csv",
+  "target_rows": 1525545,
+  "checks": {
+    "n_rows": 1525545,
+    "expected_rows": 1525545,
+    "count_matches_expected": true,
+    "indices_valid_min": 0,
+    "indices_valid_max": 2219200,
+    "indices_in_range": true,
+    "no_duplicate_rows": true,
+    "row_order_ascending_matches_manifest": true,
+    "all_rows_known_class": true,
+    "uploading_rows_in_train": 0,
+    "mitm_rows_in_train": 0,
+    "fingerprinting_rows_in_train": 0,
+    "excluded_rows_in_train": 0,
+    "non_known_rows": 0,
+    "known_class_counts": {
+      "Backdoor": 17403,
+      "DDoS_HTTP": 34938,
+      "DDoS_ICMP": 81505,
+      "DDoS_TCP": 35043,
+      "DDoS_UDP": 85098,
+      "Normal": 1130950,
+      "Password": 35107,
+      "Port_Scanning": 15795,
+      "Ransomware": 7647,
+      "SQL_injection": 35842,
+      "Vulnerability_scanner": 35077,
+      "XSS": 11140
+    },
+    "manifest_encoded_label_matches_class_index": true,
+    "manifest_encoded_label_mismatch_count": 0,
+    "train_label_domain_min": 0,
+    "train_label_domain_max": 11,
+    "train_unique_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "feature_rows_streamed": 1525545,
+    "feature_rows_match_count": true,
+    "feature_columns_verified_order": [
+      "tcp.len",
+      "http.content_length",
+      "mqtt.hdrflags"
+    ],
+    "missing_values_per_feature": {
+      "tcp.len": 0,
+      "http.content_length": 0,
+      "mqtt.hdrflags": 0
+    },
+    "feature_value_min": {
+      "tcp.len": 0.0,
+      "http.content_length": 0.0,
+      "mqtt.hdrflags": 0.0
+    },
+    "feature_value_max": {
+      "tcp.len": 1460.0,
+      "http.content_length": 83655.0,
+      "mqtt.hdrflags": 224.0
+    },
+    "all_finite_numeric": true
+  },
+  "all_pass": true,
+  "verdict": "PASS"
+}

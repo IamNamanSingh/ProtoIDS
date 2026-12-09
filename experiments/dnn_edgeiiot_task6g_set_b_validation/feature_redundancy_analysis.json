@@ -1,0 +1,143 @@
+{
+  "generated_utc": "2026-12-07T00:00:00Z",
+  "phase": "phase3_redundancy_and_stability",
+  "read_only": true,
+  "correlation_rows_used": 2219201,
+  "pairwise_redundancy": {
+    "tcp.len__tcp.flags": {
+      "feature_1": "tcp.len",
+      "feature_2": "tcp.flags",
+      "pearson": 0.124726,
+      "spearman": 0.592579,
+      "high_redundancy": false
+    },
+    "tcp.len__tcp.flags.ack": {
+      "feature_1": "tcp.len",
+      "feature_2": "tcp.flags.ack",
+      "pearson": 0.125233,
+      "spearman": 0.311366,
+      "high_redundancy": false
+    },
+    "tcp.len__icmp.checksum": {
+      "feature_1": "tcp.len",
+      "feature_2": "icmp.checksum",
+      "pearson": -0.04932,
+      "spearman": -0.152014,
+      "high_redundancy": false
+    },
+    "tcp.len__tcp.connection.syn": {
+      "feature_1": "tcp.len",
+      "feature_2": "tcp.connection.syn",
+      "pearson": -0.054672,
+      "spearman": -0.06299,
+      "high_redundancy": false
+    },
+    "tcp.flags__tcp.flags.ack": {
+      "feature_1": "tcp.flags",
+      "feature_2": "tcp.flags.ack",
+      "pearson": 0.917005,
+      "spearman": 0.788214,
+      "high_redundancy": true
+    },
+    "tcp.flags__icmp.checksum": {
+      "feature_1": "tcp.flags",
+      "feature_2": "icmp.checksum",
+      "pearson": -0.354393,
+      "spearman": -0.379147,
+      "high_redundancy": false
+    },
+    "tcp.flags__tcp.connection.syn": {
+      "feature_1": "tcp.flags",
+      "feature_2": "tcp.connection.syn",
+      "pearson": -0.414376,
+      "spearman": -0.344479,
+      "high_redundancy": false
+    },
+    "tcp.flags.ack__icmp.checksum": {
+      "feature_1": "tcp.flags.ack",
+      "feature_2": "icmp.checksum",
+      "pearson": -0.341076,
+      "spearman": -0.402601,
+      "high_redundancy": false
+    },
+    "tcp.flags.ack__tcp.connection.syn": {
+      "feature_1": "tcp.flags.ack",
+      "feature_2": "tcp.connection.syn",
+      "pearson": -0.463251,
+      "spearman": -0.463365,
+      "high_redundancy": false
+    },
+    "icmp.checksum__tcp.connection.syn": {
+      "feature_1": "icmp.checksum",
+      "feature_2": "tcp.connection.syn",
+      "pearson": -0.055931,
+      "spearman": -0.065579,
+      "high_redundancy": false
+    },
+    "tcp_flags_ack_subset_check": {
+      "tcp_flags_ack_is_ackbit_of_tcp_flags": true,
+      "total_rows_compared": 2219201,
+      "ack_bit_matches_ack_column": 2219201,
+      "pct_match": 100.0
+    },
+    "ablation_note": "tcp.flags is a bitfield containing the ACK bit; tcp.flags.ack extracts that single bit. Their discrimination is highly correlated by construction. Removing tcp.flags.ack loses no information beyond what tcp.flags already carries (the ACK bit is present in tcp.flags). The feature adds no independent signal beyond tcp.flags."
+  },
+  "extreme_sensitivity": {
+    "tcp.len": {
+      "n_total": 2219201,
+      "n_outliers_1_5x_iqr": 489465,
+      "pct_outliers": 22.0559,
+      "q1": 0.0,
+      "q3": 4.0,
+      "iqr": 4.0,
+      "min": 0.0,
+      "max": 65228.0
+    },
+    "tcp.flags": {
+      "n_total": 2219201,
+      "n_outliers_1_5x_iqr": 0,
+      "pct_outliers": 0.0,
+      "q1": 4.0,
+      "q3": 20.0,
+      "iqr": 16.0,
+      "min": 0.0,
+      "max": 25.0
+    },
+    "tcp.flags.ack": {
+      "n_total": 2219201,
+      "n_outliers_1_5x_iqr": 0,
+      "pct_outliers": 0.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr": 1.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "icmp.checksum": {
+      "n_total": 2219201,
+      "n_outliers_1_5x_iqr": 117008,
+      "pct_outliers": 5.2725,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 65533.0
+    },
+    "tcp.connection.syn": {
+      "n_total": 2219201,
+      "n_outliers_1_5x_iqr": 156680,
+      "pct_outliers": 7.0602,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "summary": {
+    "high_redundancy_pairs": [
+      "tcp.flags__tcp.flags.ack"
+    ],
+    "tcp_flags_ack_is_subset_of_tcp_flags": true
+  }
+}

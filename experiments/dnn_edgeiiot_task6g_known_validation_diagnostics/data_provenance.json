@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-12-07T03:03:34Z",
+  "audit": "Task 6G-X known-validation diagnostic",
+  "checkpoint": {
+    "path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6g_baseline_seed42_rerun01\\checkpoints\\best_model.pth",
+    "sha256": "6b718bb516f84964b4a38ed5cb088651a070a743492732bbed128667e878579b",
+    "epoch_saved": 68,
+    "best_val_loss": 0.8845272579623463
+  },
+  "validation_data": {
+    "dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed",
+    "files": [
+      "X_known_val.npy",
+      "y_known_val.npy"
+    ],
+    "n_samples": 326901,
+    "labels": "0..11"
+  },
+  "unknown_validation": "NOT loaded",
+  "test_data": "NOT loaded",
+  "threshold_calibration": "NOT performed",
+  "model_weights": "NOT modified (loaded read-only into fresh model instance)",
+  "training_artifacts": "NOT modified"
+}

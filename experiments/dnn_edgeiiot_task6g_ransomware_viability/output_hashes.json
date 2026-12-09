@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-12-07T10:10:18.932384+00:00",
+  "hashes": {
+    "data_provenance.json": "f282f6438ba038d0f84229674b0d629eb5fb59b6b2572a4b4eeea141334ccd93",
+    "feature_contribution_analysis.json": "ad528de01ec8143ae1441a2403021d3b45445fe763d038a369319f2fe687ef29",
+    "imbalance_and_artifact_audit.json": "de467a3f591b1b9a4adc7ee63573f21860af23d62f50d2ad71bd5a0d845a9583",
+    "joint_separability_results.json": "f192876d7e5463f9eb1f7a13c387d7f25c76ab6eced2e10941141460c36865a8",
+    "protocol_viability_verdict.json": "6e741f1781a500235a721babab36e6fcfea964351ffe701a2801a5f9d26a24c6",
+    "ransomware_distribution_analysis.json": "37f1928228ed22e2f7608629ab270f407b40068e2944ae8bf4a37fff70ee851d"
+  },
+  "note": "output_hashes.json excluded from its own manifest (self-reference cannot be stable)"
+}

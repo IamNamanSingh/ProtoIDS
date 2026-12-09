@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440">
+<text x="10" y="30" font-family="sans-serif" font-size="18" font-weight="bold">Margin: nearest-wrong-class minus nearest-own-class distance</text>
+<text x="10" y="52" font-family="sans-serif" font-size="12">Margin (positive => own class closer)</text>
+<line x1="55" y1="360" x2="60" y2="360" stroke="black" stroke-width="1"/>
+<text x="5" y="364" font-family="sans-serif" font-size="10" text-anchor="end">0.0</text>
+<line x1="55" y1="300" x2="60" y2="300" stroke="black" stroke-width="1"/>
+<text x="5" y="304" font-family="sans-serif" font-size="10" text-anchor="end">32833.6</text>
+<line x1="55" y1="240" x2="60" y2="240" stroke="black" stroke-width="1"/>
+<text x="5" y="244" font-family="sans-serif" font-size="10" text-anchor="end">65667.2</text>
+<line x1="55" y1="180" x2="60" y2="180" stroke="black" stroke-width="1"/>
+<text x="5" y="184" font-family="sans-serif" font-size="10" text-anchor="end">98500.8</text>
+<line x1="55" y1="120" x2="60" y2="120" stroke="black" stroke-width="1"/>
+<text x="5" y="124" font-family="sans-serif" font-size="10" text-anchor="end">131334.4</text>
+<line x1="55" y1="60" x2="60" y2="60" stroke="black" stroke-width="1"/>
+<text x="5" y="64" font-family="sans-serif" font-size="10" text-anchor="end">164168.0</text>
+<rect x="70" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<text x="80.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 80.0,380)">-0.643</text>
+<rect x="90" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="110" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="130" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="150" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="170" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<text x="180.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 180.0,380)">-0.441</text>
+<rect x="190" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<rect x="210" y="358.1" width="19" height="1.9" fill="#4a90e2"/>
+<rect x="230" y="350.6" width="19" height="9.4" fill="#4a90e2"/>
+<rect x="250" y="347.5" width="19" height="12.5" fill="#4a90e2"/>
+<rect x="270" y="327.8" width="19" height="32.2" fill="#4a90e2"/>
+<text x="280.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 280.0,380)">-0.238</text>
+<rect x="290" y="359.1" width="19" height="0.9" fill="#4a90e2"/>
+<rect x="310" y="294.2" width="19" height="65.8" fill="#4a90e2"/>
+<rect x="330" y="358.0" width="19" height="2.0" fill="#4a90e2"/>
+<rect x="350" y="355.5" width="19" height="4.5" fill="#4a90e2"/>
+<rect x="370" y="356.1" width="19" height="3.9" fill="#4a90e2"/>
+<text x="380.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 380.0,380)">-0.036</text>
+<rect x="390" y="355.4" width="19" height="4.6" fill="#4a90e2"/>
+<rect x="410" y="351.2" width="19" height="8.8" fill="#4a90e2"/>
+<rect x="430" y="358.4" width="19" height="1.6" fill="#4a90e2"/>
+<rect x="450" y="60.0" width="19" height="300.0" fill="#4a90e2"/>
+<rect x="470" y="350.9" width="19" height="9.1" fill="#4a90e2"/>
+<text x="480.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 480.0,380)">0.166</text>
+<rect x="490" y="359.6" width="19" height="0.4" fill="#4a90e2"/>
+<rect x="510" y="320.1" width="19" height="39.9" fill="#4a90e2"/>
+<rect x="530" y="359.8" width="19" height="0.2" fill="#4a90e2"/>
+<rect x="550" y="359.5" width="19" height="0.5" fill="#4a90e2"/>
+<rect x="570" y="358.9" width="19" height="1.1" fill="#4a90e2"/>
+<text x="580.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 580.0,380)">0.369</text>
+<rect x="590" y="358.8" width="19" height="1.2" fill="#4a90e2"/>
+<rect x="610" y="354.3" width="19" height="5.7" fill="#4a90e2"/>
+<rect x="630" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<rect x="650" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<rect x="670" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<text x="680.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 680.0,380)">0.571</text>
+<rect x="690" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="710" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="730" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="750" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="770" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<text x="780.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 780.0,380)">0.774</text>
+<rect x="790" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="810" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="830" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="850" y="269.1" width="19" height="90.9" fill="#4a90e2"/>
+</svg>

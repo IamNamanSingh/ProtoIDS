@@ -1,0 +1,109 @@
+{
+  "manifest_enc_vs_csv_mismatch": 0,
+  "attack_csv_vs_manifest_mismatch": 0,
+  "known_classes_in_training": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "all_12_known_in_training": true,
+  "uploading_in_known_train_rows": 0,
+  "mitm_outside_excluded_rows": 0,
+  "fingerprinting_outside_excluded_rows": 0,
+  "label_index_12_in_known_training_rows": 0,
+  "excluded_minus1_in_active_rows": 0,
+  "known_train": {
+    "rows": 1525545,
+    "label_min": 0,
+    "label_max": 11,
+    "unique_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "label_order_mismatch_count": 0
+  },
+  "known_val": {
+    "rows": 326901,
+    "label_min": 0,
+    "label_max": 11,
+    "unique_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "label_order_mismatch_count": 0
+  },
+  "known_test": {
+    "rows": 326906,
+    "label_min": 0,
+    "label_max": 11,
+    "unique_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "label_order_mismatch_count": 0
+  },
+  "unknown_val": {
+    "rows": 5645,
+    "label_min": 12,
+    "label_max": 12,
+    "unique_labels": [
+      12
+    ],
+    "label_order_mismatch_count": 0
+  },
+  "unknown_test": {
+    "rows": 5645,
+    "label_min": 12,
+    "label_max": 12,
+    "unique_labels": [
+      12
+    ],
+    "label_order_mismatch_count": 0
+  },
+  "heldout_unknown_manifest": {
+    "rows": 26344,
+    "expected_rows": 26344,
+    "all_uploading": true,
+    "all_encoded_12": true,
+    "rows_match_heldout_partition": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "task": "Task 6G \u2014 prototype initialization",
+  "generated_utc": "2026-12-06T19:18:02.489269+00:00",
+  "method": "KMeans k=3 per known class on known-train embeddings",
+  "sklearn_kmeans": "init='k-means++', n_init=10, random_state=42",
+  "seed": 42,
+  "source_partition": "known_train",
+  "source_rows": 1525545,
+  "embedding_shape": [
+    1525545,
+    32
+  ],
+  "prototype_shape": [
+    36,
+    32
+  ],
+  "prototype_dtype": "float32",
+  "all_finite": true,
+  "class_major_convention": "prototypes[3c:3c+3] -> class c",
+  "n_known_classes": 12,
+  "prototypes_per_class": 3,
+  "total_prototypes": 36,
+  "unknown_index": 12,
+  "encoder_init_seed": 42
+}

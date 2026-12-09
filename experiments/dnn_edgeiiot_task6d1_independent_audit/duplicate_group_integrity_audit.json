@@ -1,0 +1,122 @@
+{
+  "hash_algorithm": "SHA-256 over all 61 non-label columns, \\x1f utf-8, fillna('')",
+  "n_unique_row_hashes": 2218386,
+  "expected_unique": 2218386,
+  "unique_match": true,
+  "n_duplicate_groups": 8,
+  "expected_duplicate_groups": 8,
+  "dup_group_count_match": true,
+  "n_rows_in_duplicate_groups": 823,
+  "expected_dup_rows": 823,
+  "dup_rows_match": true,
+  "computed_hash_matches_manifest_group_hash": true,
+  "hash_mismatch_count": 0,
+  "n_groups_total": 2218386,
+  "n_groups_expected": 2218386,
+  "group_manifest_row_coverage": 2219201,
+  "group_manifest_coverage_matches_N": true,
+  "groups_spanning_partitions": 0,
+  "no_group_spans_partitions": true,
+  "dup_groups_are_single_label": true,
+  "dup_groups_are_single_partition": true,
+  "mixed_label_groups": 0,
+  "conflicting_label_groups": 0,
+  "duplicate_groups": [
+    {
+      "group_hash": "3b844363f956e293727768d6c81b89c213de54450e23b0444c827909f4286a11",
+      "size": 480,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "a254de133820b1617561be822795eb71539ab444e8372fbea1dfbeb52a882164",
+      "size": 155,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "24048b60ad964c57d71c0185c5ae0282c9ee9d71077a486242bcfbf1dcced53b",
+      "size": 120,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "411d418a10495e52e73dd948bc99e3d88461b9655d6b3016f3a860dd40e3f761",
+      "size": 58,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "27c6d988e011a3a30533e227b7b69d520ede410fcad86da17219432f08e8fea7",
+      "size": 4,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "1f6ba1fe2b50668eb369236af327232caa1d92d7513d320303a042cc9558f715",
+      "size": 2,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "245cb62b86bb8835415326b346389f9c05f94765e0470f203d25eacd5d973c35",
+      "size": 2,
+      "labels": [
+        "MITM"
+      ],
+      "single_label": true,
+      "partitions": [
+        6
+      ],
+      "single_partition": true
+    },
+    {
+      "group_hash": "a6141f52efca0a76f11932313e91a4682127ce2e930e538c8f2749c20047ac5e",
+      "size": 2,
+      "labels": [
+        "DDoS_UDP"
+      ],
+      "single_label": true,
+      "partitions": [
+        0
+      ],
+      "single_partition": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "every_row_accounted": true,
+  "partition_counts": {
+    "known_train": 1525545,
+    "known_val": 326901,
+    "known_test": 326906,
+    "unknown_val": 5645,
+    "unknown_test": 5645,
+    "held_out_unknown": 26344,
+    "excluded_mitm": 1214,
+    "excluded_fingerprinting": 1001
+  },
+  "unknown_in_training_rows": 0,
+  "no_unknown_in_training": true,
+  "excluded_in_active_rows": 0,
+  "no_excluded_in_active": true,
+  "known_classes_in_training": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "all_12_known_in_training": true,
+  "no_row_across_partitions": true,
+  "groups_spanning_partitions": 0,
+  "no_duplicate_group_spans_partitions": true,
+  "row_count_reconciliation": true,
+  "checks_all_pass": true,
+  "pass3_elapsed_s": 38.57
+}

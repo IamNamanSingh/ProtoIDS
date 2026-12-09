@@ -1,0 +1,46 @@
+{
+  "task": "6G-X13",
+  "source": "Universidad Pública de Navarra — IEEE DataPort (DOI 10.21227/qnyn-q136)",
+  "audit_type": "Read-only public metadata investigation; no download, no authentication",
+  "audit_date_utc": "2026-12-07",
+  "official_metadata": {
+    "exact_dataset_title": "Open Repository for the Evaluation of Ransomware Detection Tools",
+    "landing_page": "https://ieee-dataport.org/open-access/open-repository-evaluation-ransomware-detection-tools",
+    "doi": "10.21227/qnyn-q136",
+    "doi_resolution": "Resolves via https://dx.doi.org/10.21227/qnyn-q136 to IEEE DataPort landing page (HTTP 302)",
+    "related_article_doi": "10.1109/ACCESS.2020.2984187",
+    "publication_venue": "IEEE Access",
+    "publication_year": 2020,
+    "authors": [
+      "Eduardo Berrueta",
+      "Daniel Morató",
+      "Eduardo Magaña",
+      "Mikel Izal"
+    ],
+    "institutional_affiliation": "Universidad Pública de Navarra (Public University of Navarre), Spain — all authors",
+    "submitted_by": "Eduardo Berrueta",
+    "date_created_utc": "2020-02-24T07:38:00+00:00",
+    "date_last_updated_utc": "2022-05-18T02:21:00+00:00",
+    "dataset_version": "None listed (no explicit version number)",
+    "dataset_description_authority": "IEEE DataPort open-access dataset page (publicly fetched)",
+    "abstract_summary": "Contains results of running more than 70 samples of ransomware, from different families, dating since 2015; captures DNS and TCP network traffic plus Input/Output operations while malware encrypts a network shared directory. Three text files per sample document DNS requests, TCP connections, and I/O operations.",
+    "published_file_count": 19,
+    "file_inventory_publicly_visible": "Yes — 19 enumerated files on IEEE DataPort page",
+    "original_vs_ieee_mirror_match": "Not explicitly stated; IEEE DataPort hosts bundled zips, original UPNA site hosted trace files individually"
+  },
+  "traffic_formats_collected": ["DNS", "TCP connections", "HTTP method/response code/URL (when TCP carried HTTP)"],
+  "capture_environment_summary": "One machine; traffic probe mirroring traffic; DNS fixed at 8.8.8.8 for all traces; infected machine mounted server-shared directory encrypted by ransomware; probe captured operations processed into I/O records",
+  "samples_coverage_claim": "More than 70 samples of ransomware, from different families, dating since 2015 (author claim)",
+  "malware_family_names_public": "None listed",
+  "sample_sources": "hybrid-analysis.com and malware-traffic-analysis.com (starting 2015)",
+  "scenarios_documented": [
+    "5 GB directory versions 1–10",
+    "10 GB directory (original scenario)",
+    "Network-speed sweep (slow encryption simulation)",
+    "NAT scenario",
+    "Windows 10 scenario"
+  ],
+  "directory_generation": "Statistical distributions of file sizes and locations, varied by seed",
+  "accessibility_notes": "Single combined zip would exceed 650 GB after compression; traces split into separate zips. README.pdf documents structure and field meanings. Login required to download dataset files.",
+  "verified_via": "IEEE DataPort public landing page fetch (WebFetch), DOI redirect 302 to same page"
+}

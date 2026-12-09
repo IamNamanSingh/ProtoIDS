@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440">
+<text x="10" y="30" font-family="sans-serif" font-size="18" font-weight="bold">Distance to nearest prototype (all validation samples)</text>
+<text x="10" y="52" font-family="sans-serif" font-size="12">Cosine distance d = 1 - z.p</text>
+<line x1="55" y1="360" x2="60" y2="360" stroke="black" stroke-width="1"/>
+<text x="5" y="364" font-family="sans-serif" font-size="10" text-anchor="end">0.0</text>
+<line x1="55" y1="300" x2="60" y2="300" stroke="black" stroke-width="1"/>
+<text x="5" y="304" font-family="sans-serif" font-size="10" text-anchor="end">60405.0</text>
+<line x1="55" y1="240" x2="60" y2="240" stroke="black" stroke-width="1"/>
+<text x="5" y="244" font-family="sans-serif" font-size="10" text-anchor="end">120810.0</text>
+<line x1="55" y1="180" x2="60" y2="180" stroke="black" stroke-width="1"/>
+<text x="5" y="184" font-family="sans-serif" font-size="10" text-anchor="end">181215.0</text>
+<line x1="55" y1="120" x2="60" y2="120" stroke="black" stroke-width="1"/>
+<text x="5" y="124" font-family="sans-serif" font-size="10" text-anchor="end">241620.0</text>
+<line x1="55" y1="60" x2="60" y2="60" stroke="black" stroke-width="1"/>
+<text x="5" y="64" font-family="sans-serif" font-size="10" text-anchor="end">302025.0</text>
+<rect x="70" y="60.0" width="19" height="300.0" fill="#4a90e2"/>
+<text x="80.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 80.0,380)">0.000</text>
+<rect x="90" y="359.3" width="19" height="0.7" fill="#4a90e2"/>
+<rect x="110" y="356.4" width="19" height="3.6" fill="#4a90e2"/>
+<rect x="130" y="359.7" width="19" height="0.3" fill="#4a90e2"/>
+<rect x="150" y="359.6" width="19" height="0.4" fill="#4a90e2"/>
+<rect x="170" y="359.7" width="19" height="0.3" fill="#4a90e2"/>
+<text x="180.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 180.0,380)">0.031</text>
+<rect x="190" y="359.8" width="19" height="0.2" fill="#4a90e2"/>
+<rect x="210" y="355.4" width="19" height="4.6" fill="#4a90e2"/>
+<rect x="230" y="359.6" width="19" height="0.4" fill="#4a90e2"/>
+<rect x="250" y="359.6" width="19" height="0.4" fill="#4a90e2"/>
+<rect x="270" y="359.4" width="19" height="0.6" fill="#4a90e2"/>
+<text x="280.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 280.0,380)">0.061</text>
+<rect x="290" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<rect x="310" y="359.0" width="19" height="1.0" fill="#4a90e2"/>
+<rect x="330" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<rect x="350" y="359.8" width="19" height="0.2" fill="#4a90e2"/>
+<rect x="370" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<text x="380.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 380.0,380)">0.092</text>
+<rect x="390" y="355.8" width="19" height="4.2" fill="#4a90e2"/>
+<rect x="410" y="359.2" width="19" height="0.8" fill="#4a90e2"/>
+<rect x="430" y="359.3" width="19" height="0.7" fill="#4a90e2"/>
+<rect x="450" y="359.4" width="19" height="0.6" fill="#4a90e2"/>
+<rect x="470" y="357.8" width="19" height="2.2" fill="#4a90e2"/>
+<text x="480.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 480.0,380)">0.123</text>
+<rect x="490" y="359.2" width="19" height="0.8" fill="#4a90e2"/>
+<rect x="510" y="359.6" width="19" height="0.4" fill="#4a90e2"/>
+<rect x="530" y="359.0" width="19" height="1.0" fill="#4a90e2"/>
+<rect x="550" y="359.9" width="19" height="0.1" fill="#4a90e2"/>
+<rect x="570" y="359.3" width="19" height="0.7" fill="#4a90e2"/>
+<text x="580.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 580.0,380)">0.153</text>
+<rect x="590" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="610" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="630" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="650" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="670" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<text x="680.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 680.0,380)">0.184</text>
+<rect x="690" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="710" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="730" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="750" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="770" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<text x="780.0" y="380" font-family="sans-serif" font-size="9" text-anchor="middle" transform="rotate(-45 780.0,380)">0.215</text>
+<rect x="790" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="810" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="830" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+<rect x="850" y="360.0" width="19" height="0.0" fill="#4a90e2"/>
+</svg>

@@ -1,0 +1,290 @@
+{
+  "n_rows": 2219201,
+  "n_unique_groups": 2218386,
+  "n_duplicate_groups": 8,
+  "n_duplicate_rows": 823,
+  "n_conflicting_label_groups": 0,
+  "group_stats_match_task6c2": true,
+  "unassigned_rows": 0,
+  "split_records": [
+    {
+      "class": "Backdoor",
+      "partition": "known_train",
+      "n_groups": 17403,
+      "n_rows": 17403
+    },
+    {
+      "class": "Backdoor",
+      "partition": "known_val",
+      "n_groups": 3729,
+      "n_rows": 3729
+    },
+    {
+      "class": "Backdoor",
+      "partition": "known_test",
+      "n_groups": 3730,
+      "n_rows": 3730
+    },
+    {
+      "class": "DDoS_HTTP",
+      "partition": "known_train",
+      "n_groups": 34938,
+      "n_rows": 34938
+    },
+    {
+      "class": "DDoS_HTTP",
+      "partition": "known_val",
+      "n_groups": 7487,
+      "n_rows": 7487
+    },
+    {
+      "class": "DDoS_HTTP",
+      "partition": "known_test",
+      "n_groups": 7486,
+      "n_rows": 7486
+    },
+    {
+      "class": "DDoS_ICMP",
+      "partition": "known_train",
+      "n_groups": 81505,
+      "n_rows": 81505
+    },
+    {
+      "class": "DDoS_ICMP",
+      "partition": "known_val",
+      "n_groups": 17465,
+      "n_rows": 17465
+    },
+    {
+      "class": "DDoS_ICMP",
+      "partition": "known_test",
+      "n_groups": 17466,
+      "n_rows": 17466
+    },
+    {
+      "class": "DDoS_TCP",
+      "partition": "known_train",
+      "n_groups": 35043,
+      "n_rows": 35043
+    },
+    {
+      "class": "DDoS_TCP",
+      "partition": "known_val",
+      "n_groups": 7509,
+      "n_rows": 7509
+    },
+    {
+      "class": "DDoS_TCP",
+      "partition": "known_test",
+      "n_groups": 7510,
+      "n_rows": 7510
+    },
+    {
+      "class": "DDoS_UDP",
+      "partition": "known_train",
+      "n_groups": 85097,
+      "n_rows": 85098
+    },
+    {
+      "class": "DDoS_UDP",
+      "partition": "known_val",
+      "n_groups": 18235,
+      "n_rows": 18235
+    },
+    {
+      "class": "DDoS_UDP",
+      "partition": "known_test",
+      "n_groups": 18235,
+      "n_rows": 18235
+    },
+    {
+      "class": "Normal",
+      "partition": "known_train",
+      "n_groups": 1130950,
+      "n_rows": 1130950
+    },
+    {
+      "class": "Normal",
+      "partition": "known_val",
+      "n_groups": 242346,
+      "n_rows": 242346
+    },
+    {
+      "class": "Normal",
+      "partition": "known_test",
+      "n_groups": 242347,
+      "n_rows": 242347
+    },
+    {
+      "class": "Password",
+      "partition": "known_train",
+      "n_groups": 35107,
+      "n_rows": 35107
+    },
+    {
+      "class": "Password",
+      "partition": "known_val",
+      "n_groups": 7523,
+      "n_rows": 7523
+    },
+    {
+      "class": "Password",
+      "partition": "known_test",
+      "n_groups": 7523,
+      "n_rows": 7523
+    },
+    {
+      "class": "Port_Scanning",
+      "partition": "known_train",
+      "n_groups": 15795,
+      "n_rows": 15795
+    },
+    {
+      "class": "Port_Scanning",
+      "partition": "known_val",
+      "n_groups": 3385,
+      "n_rows": 3385
+    },
+    {
+      "class": "Port_Scanning",
+      "partition": "known_test",
+      "n_groups": 3384,
+      "n_rows": 3384
+    },
+    {
+      "class": "Ransomware",
+      "partition": "known_train",
+      "n_groups": 7647,
+      "n_rows": 7647
+    },
+    {
+      "class": "Ransomware",
+      "partition": "known_val",
+      "n_groups": 1639,
+      "n_rows": 1639
+    },
+    {
+      "class": "Ransomware",
+      "partition": "known_test",
+      "n_groups": 1639,
+      "n_rows": 1639
+    },
+    {
+      "class": "SQL_injection",
+      "partition": "known_train",
+      "n_groups": 35842,
+      "n_rows": 35842
+    },
+    {
+      "class": "SQL_injection",
+      "partition": "known_val",
+      "n_groups": 7680,
+      "n_rows": 7680
+    },
+    {
+      "class": "SQL_injection",
+      "partition": "known_test",
+      "n_groups": 7681,
+      "n_rows": 7681
+    },
+    {
+      "class": "Vulnerability_scanner",
+      "partition": "known_train",
+      "n_groups": 35077,
+      "n_rows": 35077
+    },
+    {
+      "class": "Vulnerability_scanner",
+      "partition": "known_val",
+      "n_groups": 7516,
+      "n_rows": 7516
+    },
+    {
+      "class": "Vulnerability_scanner",
+      "partition": "known_test",
+      "n_groups": 7517,
+      "n_rows": 7517
+    },
+    {
+      "class": "XSS",
+      "partition": "known_train",
+      "n_groups": 11140,
+      "n_rows": 11140
+    },
+    {
+      "class": "XSS",
+      "partition": "known_val",
+      "n_groups": 2387,
+      "n_rows": 2387
+    },
+    {
+      "class": "XSS",
+      "partition": "known_test",
+      "n_groups": 2388,
+      "n_rows": 2388
+    },
+    {
+      "class": "Uploading",
+      "partition": "unknown_val",
+      "n_groups": 5645,
+      "n_rows": 5645
+    },
+    {
+      "class": "Uploading",
+      "partition": "unknown_test",
+      "n_groups": 5645,
+      "n_rows": 5645
+    },
+    {
+      "class": "Uploading",
+      "partition": "held_out_unknown",
+      "n_groups": 26344,
+      "n_rows": 26344
+    },
+    {
+      "class": "Fingerprinting",
+      "partition": "excluded_fingerprinting",
+      "n_groups": 1001,
+      "n_rows": 1001
+    },
+    {
+      "class": "MITM",
+      "partition": "excluded_mitm",
+      "n_groups": 400,
+      "n_rows": 1214
+    }
+  ],
+  "class_to_idx": {
+    "Backdoor": 0,
+    "DDoS_HTTP": 1,
+    "DDoS_ICMP": 2,
+    "DDoS_TCP": 3,
+    "DDoS_UDP": 4,
+    "Normal": 5,
+    "Password": 6,
+    "Port_Scanning": 7,
+    "Ransomware": 8,
+    "SQL_injection": 9,
+    "Vulnerability_scanner": 10,
+    "XSS": 11,
+    "Uploading": 12
+  },
+  "excluded_classes": [
+    "Fingerprinting",
+    "MITM"
+  ],
+  "known_classes": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Vulnerability_scanner",
+    "XSS"
+  ]
+}

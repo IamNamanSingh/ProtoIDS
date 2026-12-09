@@ -1,0 +1,68 @@
+{
+  "task": "6E",
+  "phase": "3",
+  "title": "Model input and label contract",
+  "status": "frozen-for-implementation",
+  "source_of_truth": [
+    "experiments/dnn_edgeiiot_task6d2_scaler_remediation/ (corrected artifacts)",
+    "experiments/dnn_edgeiiot_task6d/task6d_lib.py (frozen config)",
+    "reports/task6c1_dnn_edgeiiot_protocol_verification.md (class-count correction: N_known=12)",
+    "reports/task6c_dnn_edgeiiot_frozen_protocol.md (model configuration, corrected by 6C.1)"
+  ],
+  "input": {
+    "input_dim": 3,
+    "feature_names": ["tcp.len", "http.content_length", "mqtt.hdrflags"],
+    "feature_order": "tcp.len -> http.content_length -> mqtt.hdrflags (frozen, column index 0/1/2)",
+    "array_dtype": "float32 (processed arrays); float64 for scaler fit",
+    "scaler": "sklearn.preprocessing.StandardScaler(with_mean=True, with_std=True, ddof=0)",
+    "scaler_fit_subset": "known_train only, n_samples_seen_=1,525,545",
+    "missing_value_convention": "non-numeric/empty cells coerced to NaN via pd.to_numeric(errors='coerce'), then filled with 0.0",
+    "expected_tensor_shape": "[batch_size, 3]",
+    "normalization_state": "known_train transformed rows are zero-mean / unit-std (float64 tolerance ~1e-6)"
+  },
+  "labels": {
+    "array_dtype": "int64",
+    "n_known_classes": 12,
+    "known_class_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "known_class_names": ["Backdoor","DDoS_HTTP","DDoS_ICMP","DDoS_TCP","DDoS_UDP","Normal","Password","Port_Scanning","Ransomware","SQL_injection","Vulnerability_scanner","XSS"],
+    "unknown_class": {"name": "Uploading", "index": 12, "role": "withheld_unknown"},
+    "excluded_classes": {"MITM": -1, "Fingerprinting": -1, "role": "excluded"},
+    "total_model_classes": 13,
+    "supervised_loss_domain": "known classes only, indices 0..11; unknown index 12 is masked from loss",
+    "unknown_in_training": false,
+    "unknown_in_val": true,
+    "unknown_in_val_role": "reporting/sanity only (label 12); never in loss, never in threshold calibration",
+    "unknown_in_test": true,
+    "unknown_in_test_role": "locked single inference only (label 12); never in loss or threshold calibration",
+    "negative_one_in_active_partitions": false
+  },
+  "model_io": {
+    "encoder_input": "[batch_size, 3]",
+    "encoder_output_embedding": "[batch_size, 32] (L2-normalized)",
+    "prototype_matrix": "[36, 32] = 12 known classes x 3 prototypes/class, NO unknown prototypes",
+    "prototype_to_class_indexing": "prototypes [3*c : 3*c+3] belong to class c, c in 0..11",
+    "per_sample_distance": "d(z,p) = 1 - z . p (cosine distance), z and p L2-normalized",
+    "class_distance_matrix": "[batch_size, 12]; D_c = min over the 3 prototypes of class c",
+    "classification_logits": "[batch_size, 12] = -16 x D_c",
+    "decision_rule": "accepted as known iff global_min_distance < tau (strict)",
+    "threshold_source": "tau = 90th percentile of known-validation min distances; unknown distances NOT used; CICIoT2023 tau NOT reused"
+  },
+  "loss_contract": {
+    "cross_entropy": "over 12 known classes only; labels in 0..11; unknown index 12 excluded/masked",
+    "compactness": "mean squared distance to nearest own-class prototype, coefficient lambda_compact=0.1",
+    "lambda_scale": 16.0,
+    "unknown_masked": true
+  },
+  "corrected_artifact_rows": {
+    "known_train": 1525545,
+    "known_val": 326901,
+    "known_test": 326906,
+    "unknown_val": 5645,
+    "unknown_test": 5645
+  },
+  "held_out_and_excluded_not_used_for_model_input": {
+    "held_out_unknown_rows": 26344,
+    "excluded_mitm_rows": 1214,
+    "excluded_fingerprinting_rows": 1001
+  }
+}

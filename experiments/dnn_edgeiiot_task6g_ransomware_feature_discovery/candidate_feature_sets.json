@@ -1,0 +1,210 @@
+{
+  "generated_utc": "2026-12-07T10:46:25.772713+00:00",
+  "phase": "phase3_candidate_feature_sets",
+  "read_only": true,
+  "partition": "known-train only (Task 6D.2 manifest)",
+  "candidate_pool": {
+    "conservative": [
+      "arp.opcode",
+      "arp.hw.size",
+      "tcp.connection.fin",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "tcp.connection.synack",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags"
+    ],
+    "balanced": [
+      "arp.opcode",
+      "arp.hw.size",
+      "tcp.connection.fin",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "tcp.connection.synack",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags",
+      "mqtt.proto_len",
+      "mqtt.ver",
+      "tcp.connection.rst",
+      "tcp.len"
+    ],
+    "expanded": [
+      "arp.opcode",
+      "arp.hw.size",
+      "tcp.connection.fin",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "tcp.connection.synack",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags",
+      "mqtt.proto_len",
+      "mqtt.ver",
+      "tcp.connection.rst",
+      "tcp.len",
+      "tcp.flags",
+      "udp.time_delta",
+      "dns.qry.qu",
+      "udp.port",
+      "dns.retransmission",
+      "tcp.flags.ack",
+      "mbtcp.len",
+      "tcp.connection.syn",
+      "dns.retransmit_request",
+      "mqtt.conack.flags",
+      "dns.retransmit_request_in",
+      "icmp.checksum",
+      "http.content_length",
+      "http.response"
+    ]
+  },
+  "evaluation": {
+    "conservative": {
+      "features": [
+        "arp.opcode",
+        "arp.hw.size",
+        "tcp.connection.fin",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "tcp.connection.synack",
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags"
+      ],
+      "n_features": 8,
+      "ransomware_total_rows": 7647,
+      "ransomware_rows_shared_exact_vector": 7647,
+      "pct_rows_shared_exact_vector": 100.0,
+      "shared_by_other_class": {
+        "DDoS_HTTP": 7647,
+        "Password": 7647,
+        "Port_Scanning": 7647,
+        "Vulnerability_scanner": 7647,
+        "XSS": 7647,
+        "DDoS_ICMP": 7647,
+        "SQL_injection": 7647,
+        "Backdoor": 7647,
+        "Normal": 7647,
+        "DDoS_TCP": 7462,
+        "DDoS_UDP": 7284
+      },
+      "max_abs_pearson_within_set": 1.0,
+      "max_abs_pearson_pair": [
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags",
+        1.0
+      ]
+    },
+    "balanced": {
+      "features": [
+        "arp.opcode",
+        "arp.hw.size",
+        "tcp.connection.fin",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "tcp.connection.synack",
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags",
+        "mqtt.proto_len",
+        "mqtt.ver",
+        "tcp.connection.rst",
+        "tcp.len"
+      ],
+      "n_features": 12,
+      "ransomware_total_rows": 7647,
+      "ransomware_rows_shared_exact_vector": 7647,
+      "pct_rows_shared_exact_vector": 100.0,
+      "shared_by_other_class": {
+        "Normal": 7645,
+        "Backdoor": 7644,
+        "Vulnerability_scanner": 4992,
+        "SQL_injection": 4969,
+        "DDoS_HTTP": 4965,
+        "XSS": 4957,
+        "Password": 4645,
+        "Port_Scanning": 4643,
+        "DDoS_ICMP": 4231,
+        "DDoS_UDP": 3868,
+        "DDoS_TCP": 590
+      },
+      "max_abs_pearson_within_set": 1.0,
+      "max_abs_pearson_pair": [
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags",
+        1.0
+      ]
+    },
+    "expanded": {
+      "features": [
+        "arp.opcode",
+        "arp.hw.size",
+        "tcp.connection.fin",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "tcp.connection.synack",
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags",
+        "mqtt.proto_len",
+        "mqtt.ver",
+        "tcp.connection.rst",
+        "tcp.len",
+        "tcp.flags",
+        "tcp.connection.syn",
+        "icmp.checksum"
+      ],
+      "n_features": 15,
+      "ransomware_total_rows": 7647,
+      "ransomware_rows_shared_exact_vector": 7647,
+      "pct_rows_shared_exact_vector": 100.0,
+      "shared_by_other_class": {
+        "Backdoor": 7644,
+        "Normal": 7233,
+        "DDoS_HTTP": 4965,
+        "Vulnerability_scanner": 4580,
+        "SQL_injection": 4557,
+        "XSS": 4545,
+        "Password": 4233,
+        "Port_Scanning": 1701,
+        "DDoS_ICMP": 876,
+        "DDoS_TCP": 590,
+        "DDoS_UDP": 513
+      },
+      "max_abs_pearson_within_set": 1.0,
+      "max_abs_pearson_pair": [
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags",
+        1.0
+      ]
+    },
+    "four_feature_x5_baseline": {
+      "features": [
+        "tcp.len",
+        "tcp.flags",
+        "icmp.checksum",
+        "tcp.connection.syn"
+      ],
+      "n_features": 4,
+      "ransomware_total_rows": 7647,
+      "ransomware_rows_shared_exact_vector": 7647,
+      "pct_rows_shared_exact_vector": 100.0,
+      "shared_by_other_class": {
+        "Backdoor": 7644,
+        "Normal": 7233,
+        "DDoS_HTTP": 4965,
+        "Vulnerability_scanner": 4580,
+        "SQL_injection": 4557,
+        "XSS": 4545,
+        "Password": 4233,
+        "Port_Scanning": 1701,
+        "DDoS_TCP": 1288,
+        "DDoS_UDP": 876,
+        "DDoS_ICMP": 876
+      },
+      "max_abs_pearson_within_set": 0.40715,
+      "max_abs_pearson_pair": [
+        "tcp.flags",
+        "tcp.connection.syn",
+        -0.40715
+      ]
+    }
+  },
+  "recommendation": "Start with the Conservative set for any future training. Only expand after leakage re-confirmation and validation-only separability checks (see Phase 5 acceptance criteria). Do not restore tcp.flags.ack (perfectly redundant with tcp.flags, Task 6G-X5)."
+}

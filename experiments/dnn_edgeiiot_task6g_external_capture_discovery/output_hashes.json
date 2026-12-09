@@ -1,0 +1,35 @@
+{
+  "task": "6G-X11",
+  "manifest_type": "SHA-256 of all X11 deliverables under experiments/dnn_edgeiiot_task6g_external_capture_discovery/",
+  "computed_at_utc": "2026-12-07T21:16:00+00:00",
+  "note": "output_hashes.json itself is self-referential (not self-hashed; this manifest lists the other 8 deliverables). Hashes verified by re-computation after writing.",
+  "deliverable_hashes": {
+    "candidate_dataset_inventory.csv": "4bc80f31ebbb4f6cb0647c7f76d0e59e00b312473225065d2f953c8b9e93e0f8",
+    "independence_classification.csv": "dbe8c39ce884e90fb49a1b9202593dc193e888bd8d9023c2db87aa5f83eed52a",
+    "pcap_compatibility_matrix.csv": "9085782b3d54ec0a4f126408e899bc345ec967a1eb8b9d3f4fca2c548d16a53e",
+    "license_and_access_matrix.csv": "49eaf064b82c05e7f29c6c7380e9af16d3897964943707970bf85dc2067c76fe",
+    "ranked_candidate_assessment.json": "704bba25c0e3dbcc8d519dff236958fd1cd036941f6a8d1a52ab56d812ca91cc",
+    "external_validation_protocol.json": "b62dbc683d95aba77395bc987d2abaff77680260344883628cf22b87e2452e2c",
+    "search_provenance.json": "fae4aa10b446d3eb0cd9349944d94aeee1c2f98af7bba49ff4853cd7d0fc07bc",
+    "analysis_metadata.json": "1c9a93788f4129713867ff132e0b4348a5147fc8459d727255569a3cf0925ccb"
+  },
+  "input_integrity": {
+    "consolidated_csv_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "consolidated_csv_sha256_match": true,
+    "processes_457_and_316_present_and_unmodified": true,
+    "git_no_new_commit": true
+  },
+  "prohibited_operations_not_performed": [
+    "no download of any dataset, archive, PCAP, CSV, or external file",
+    "no authentication to websites or dataset platforms",
+    "no use of Kaggle credentials or IEEE DataPort credentials",
+    "no access to X-IIoTID",
+    "no modification of existing datasets, scripts, source code, or previous experiment artifacts",
+    "no packet extraction or feature engineering",
+    "no model training, prototype initialization, inference, threshold calibration, or test-data evaluation",
+    "no Stage 3 or another task started automatically",
+    "no exposure of credentials, tokens, cookies, or private configuration",
+    "no assumption that public availability implies permission to download or use data"
+  ],
+  "stop_after_task": true
+}

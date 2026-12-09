@@ -1,0 +1,225 @@
+{
+  "generated_at_utc": "2026-12-07T14:34:15.072151+00:00",
+  "set_A": {
+    "name": "PCAP-only conservative",
+    "description": "All defensible behavioural flow features from the 39 Stage-1 features, excluding the 8 zero-variance (constant) features. Leakage-safe; no identifiers/seqs/ports/IPs/timestamps/capture IDs.",
+    "n_features": 31,
+    "features": [
+      "burst_rate",
+      "bursts",
+      "bwd_byte_count",
+      "bwd_iat_mean",
+      "bwd_packet_count",
+      "bwd_pkt_len_mean",
+      "bwd_rst_count",
+      "flow_duration",
+      "flow_iat_mean",
+      "flow_iat_std",
+      "fwd_bwd_byte_ratio",
+      "fwd_bwd_pkt_ratio",
+      "fwd_byte_count",
+      "fwd_iat_mean",
+      "fwd_packet_count",
+      "fwd_pkt_len_mean",
+      "fwd_syn_count",
+      "periodicity",
+      "pkt_len_max",
+      "pkt_len_mean",
+      "pkt_len_median",
+      "pkt_len_min",
+      "pkt_len_std",
+      "proto",
+      "rst_rate",
+      "syn_rate",
+      "tcp_ack_count",
+      "tcp_rst_count",
+      "tcp_syn_count",
+      "total_bytes",
+      "total_packets"
+    ],
+    "excluded_constant": [
+      "bwd_fin_count",
+      "bwd_syn_count",
+      "fin_rate",
+      "fwd_fin_count",
+      "fwd_rst_count",
+      "tcp_fin_count",
+      "tcp_psh_count",
+      "tcp_urg_count"
+    ],
+    "rationale": "Conservative usable set: every feature is behavioural, leakage-safe, and carries variance."
+  },
+  "set_B": {
+    "name": "PCAP expanded",
+    "description": "Set A plus defensible derived features (packet-length/ IAT dispersion and quantiles, directional PSH/ACK/URG flag rates, fwd/bwd IAT ratio, bytes-per-packet, packets-per-second). All derived from safe base quantities; no new capture information introduced.",
+    "n_features": 43,
+    "features": [
+      "ack_rate",
+      "burst_rate",
+      "bursts",
+      "bwd_byte_count",
+      "bwd_iat_mean",
+      "bwd_packet_count",
+      "bwd_pkt_len_mean",
+      "bwd_rst_count",
+      "bytes_per_packet",
+      "flow_duration",
+      "flow_iat_iqr",
+      "flow_iat_mean",
+      "flow_iat_p25",
+      "flow_iat_p75",
+      "flow_iat_std",
+      "fwd_bwd_byte_ratio",
+      "fwd_bwd_iat_ratio",
+      "fwd_bwd_pkt_ratio",
+      "fwd_byte_count",
+      "fwd_iat_mean",
+      "fwd_packet_count",
+      "fwd_pkt_len_mean",
+      "fwd_syn_count",
+      "packets_per_second",
+      "periodicity",
+      "pkt_len_iqr",
+      "pkt_len_max",
+      "pkt_len_mean",
+      "pkt_len_median",
+      "pkt_len_min",
+      "pkt_len_p25",
+      "pkt_len_p75",
+      "pkt_len_std",
+      "proto",
+      "psh_rate",
+      "rst_rate",
+      "syn_rate",
+      "tcp_ack_count",
+      "tcp_rst_count",
+      "tcp_syn_count",
+      "total_bytes",
+      "total_packets",
+      "urg_rate"
+    ],
+    "derived_features": [
+      "ack_rate",
+      "bytes_per_packet",
+      "flow_iat_iqr",
+      "flow_iat_p25",
+      "flow_iat_p75",
+      "fwd_bwd_iat_ratio",
+      "packets_per_second",
+      "pkt_len_iqr",
+      "pkt_len_p25",
+      "pkt_len_p75",
+      "psh_rate",
+      "urg_rate"
+    ],
+    "derived_definitions": {
+      "pkt_len_iqr": [
+        "Interquartile range of packet lengths (p75 - p25).",
+        "bytes"
+      ],
+      "pkt_len_p25": [
+        "25th percentile of packet lengths.",
+        "bytes"
+      ],
+      "pkt_len_p75": [
+        "75th percentile of packet lengths.",
+        "bytes"
+      ],
+      "flow_iat_iqr": [
+        "IQR of flow inter-arrival times.",
+        "seconds"
+      ],
+      "flow_iat_p25": [
+        "25th percentile of flow inter-arrival times.",
+        "seconds"
+      ],
+      "flow_iat_p75": [
+        "75th percentile of flow inter-arrival times.",
+        "seconds"
+      ],
+      "psh_rate": [
+        "TCP PSH count / forward packet count.",
+        "ratio"
+      ],
+      "ack_rate": [
+        "TCP ACK count / forward packet count.",
+        "ratio"
+      ],
+      "urg_rate": [
+        "TCP URG count / forward packet count.",
+        "ratio"
+      ],
+      "fwd_bwd_iat_ratio": [
+        "Mean forward IAT / mean backward IAT.",
+        "ratio"
+      ],
+      "bytes_per_packet": [
+        "Total bytes / total packets.",
+        "bytes per packet"
+      ],
+      "packets_per_second": [
+        "Total packets / flow duration.",
+        "packets per second"
+      ]
+    },
+    "rationale": "Expanded behavioural set to test whether dispersion/quantile derivatives add separation beyond Set A.",
+    "n_features_materialized": 37,
+    "features_materialized": [
+      "ack_rate",
+      "burst_rate",
+      "bursts",
+      "bwd_byte_count",
+      "bwd_iat_mean",
+      "bwd_packet_count",
+      "bwd_pkt_len_mean",
+      "bwd_rst_count",
+      "bytes_per_packet",
+      "flow_duration",
+      "flow_iat_mean",
+      "flow_iat_std",
+      "fwd_bwd_byte_ratio",
+      "fwd_bwd_iat_ratio",
+      "fwd_bwd_pkt_ratio",
+      "fwd_byte_count",
+      "fwd_iat_mean",
+      "fwd_packet_count",
+      "fwd_pkt_len_mean",
+      "fwd_syn_count",
+      "packets_per_second",
+      "periodicity",
+      "pkt_len_max",
+      "pkt_len_mean",
+      "pkt_len_median",
+      "pkt_len_min",
+      "pkt_len_std",
+      "proto",
+      "psh_rate",
+      "rst_rate",
+      "syn_rate",
+      "tcp_ack_count",
+      "tcp_rst_count",
+      "tcp_syn_count",
+      "total_bytes",
+      "total_packets",
+      "urg_rate"
+    ],
+    "derived_not_materialized": [
+      "flow_iat_iqr",
+      "flow_iat_p25",
+      "flow_iat_p75",
+      "pkt_len_iqr",
+      "pkt_len_p25",
+      "pkt_len_p75"
+    ],
+    "derived_not_materialized_reason": "pkt_len_* / flow_iat_* quantiles and IQR require raw packet lengths/inter-arrival times, which are not retained in the Stage-1 per-flow summary (only mean/std/min/max/median). Not fabricated; excluded from materialized Set B."
+  },
+  "set_C": {
+    "name": "PCAP + eligible CSV",
+    "available": false,
+    "reason": "Cannot join flow-level PCAP features to packet-level consolidated-CSV rows defensibly: CSV rows are per-packet with no flow ID / flow key, PCAP flows are per-flow aggregates; no shared join key exists and any association would be inferred from file order or similar row counts (prohibited).  CSV high-risk fields (ips, ports, frame.time) are also excluded as features.  Set C recorded as unavailable; PCAP-only Sets A/B used instead.",
+    "rationale": "No defensible flow-to-CSV row association exists (per-packet vs per-flow, no shared key). Recorded unavailable rather than guessed."
+  },
+  "leakage_excluded": {
+    "note": "No Stage-1 feature was excluded as an identifier; all 39 passed leakage screening. 8 constant features excluded from Set A as uninformative (not as leakage)."
+  }
+}
