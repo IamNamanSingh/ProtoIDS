@@ -256,9 +256,18 @@ def run_one(cfg, data, device):
     unknown_idx = data['unknown_idx']
     d_val, p_val, y_val = distances(model, data['loaders'][1], device)
     thr = float(np.percentile(d_val[y_val != unknown_idx], cfg['threshold_percentile']))
+    d_te, p_te, y_te = distances(model, data['loaders'][2], device)
+    sweep = {}
+    for pct in (80, 85, 90, 95, 97, 99):
+        t = float(np.percentile(d_val[y_val != unknown_idx], pct))
+        m = metric_block(d_te, p_te, y_te, unknown_idx, t)
+        sweep[str(pct)] = {k: m[k] for k in
+                           ('auroc', 'aupr', 'unknown_f1', 'unknown_detection_rate',
+                            'known_accuracy', 'true_far_unknown_accepted', 'threshold')}
     return {
         'validation': metric_block(d_val, p_val, y_val, unknown_idx, thr),
-        'test': metric_block(*distances(model, data['loaders'][2], device), unknown_idx, thr),
+        'test': metric_block(d_te, p_te, y_te, unknown_idx, thr),
+        'threshold_sweep': sweep,
         'train_seconds': secs,
     }
 
@@ -335,6 +344,7 @@ def main():
             cells[key] = {'protocol': tag, 'phase': job['phase'], 'removed': job['removed'],
                           'epochs': job['epochs'], 'k': args.k, 'dim': args.dim, 'seed': seed,
                           'validation': rec['validation'], 'test': rec['test'],
+                          'threshold_sweep': rec.get('threshold_sweep'),
                           'train_seconds': rec['train_seconds']}
             v = rec['validation']
             print(f"  {name:<42} s{seed:<6} val AUROC={v['auroc']:.4f} AUPR={v['aupr']:.4f} "

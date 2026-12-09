@@ -13,19 +13,24 @@
 - **X-IIoTID** — active dataset. See license caveat below.
 - **UNSW-NB15** — cleared with limitations (Naman's X22), not yet started.
 
-## X-IIoTID license — unresolved, decision needed
+## X-IIoTID license — decision taken (Ashvin, Dec 2026)
 
 Naman's X22 audit marks X-IIoTID **BLOCKED**: Kaggle license unknown, author
-repo has no LICENSE, CloudStor link dead. We downloaded it anyway
-(sha256 `7b929005…ffd98a0`, 820,834 × 68) and trained on it.
+repo has no LICENSE, CloudStor link dead. The authors' own IEEE DataPort
+record (DOI 10.21227/mpb6-py55) lists the licence as Creative Commons
+Attribution, but the download sits behind a subscription.
+
+**Decision (Ashvin): reject that verdict.** The dataset is publicly
+downloadable from Kaggle (`munaalhawawreh/xiiotid-iiot-intrusion-dataset`,
+355,308,902 bytes, sha256 `7b929005…ffd98a0`, 820,834 × 68) — treat it like
+any other open Kaggle dataset: train, publish results, cite the authors.
+No permission will be sought. This overrides the X22 BLOCKED verdict for our
+work; Naman's branch keeps his own position.
 
 His designed protocol also differs from ours: 54 predictors, `Weaponization`
 withheld at class2 level, group-weighted split — vs our 52 features, class1
 target, 3 withheld classes (s1) / disjoint set (s2) / 3 whole families (fam).
-
-**Decision needed before any further non-read-only use or publication:**
-either obtain a license from the author/publisher, or document the risk
-acceptance explicitly. The data is already in use; this must not be silent.
+We keep our protocol; the difference is documented in `docs/WORKLOG.md`.
 
 ## Branches
 
@@ -78,7 +83,7 @@ ashvin-to`). If it resolves to `b4ldw1nN`, pushes to upstream return 403.
 
 ## Open items
 
-- [ ] X-IIoTID license decision (see above)
+- [x] X-IIoTID license decision — taken: use the public Kaggle release, no permission sought (see above)
 - [ ] Merge `protoids-handoff-docs` docs (updated), stop keeping 3 lines
 - [ ] Apply ablation finding: simplified encoder (no dropout/BN/fc2) at 25
       epochs — validate at 6 seeds across all 3 protocols before adopting
