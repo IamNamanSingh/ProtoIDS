@@ -227,8 +227,12 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
             # Create labels where unknown class is model.unknown_class_index
             unknown_labels.append(torch.full_like(batch_y, model.unknown_class_index).cpu())
 
-    unknown_preds = torch.cat(unknown_preds).numpy()
-    unknown_labels = torch.cat(unknown_labels).numpy()
+    if unknown_preds:
+        unknown_preds = torch.cat(unknown_preds).numpy()
+        unknown_labels = torch.cat(unknown_labels).numpy()
+    else:
+        unknown_preds = np.array([], dtype=np.int64)
+        unknown_labels = np.array([], dtype=np.int64)
 
     # Compute known-class metrics (only considering samples predicted as known)
     known_mask = known_preds != model.unknown_class_index
@@ -275,7 +279,18 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
     y_pred_binary = (all_preds == model.unknown_class_index).astype(int)   # 1 = predicted unknown, 0 = predicted known
 
     from sklearn.metrics import confusion_matrix
-    tn, fp, fn, tp = confusion_matrix(y_true_binary, y_pred_binary).ravel()
+    if len(np.unique(y_true_binary)) == 2 and len(np.unique(y_pred_binary)) == 2:
+        tn, fp, fn, tp = confusion_matrix(y_true_binary, y_pred_binary).ravel()
+    elif len(all_labels) == 0:
+        tn = fp = fn = tp = 0
+    elif np.all(y_true_binary == 0):
+        tn = int(np.sum(y_pred_binary == 0))
+        fp = int(np.sum(y_pred_binary == 1))
+        fn = tp = 0
+    else:
+        fn = int(np.sum(y_pred_binary == 0))
+        tp = int(np.sum(y_pred_binary == 1))
+        tn = fp = 0
 
     unknown_precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     unknown_recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
@@ -376,8 +391,8 @@ def main():
                        help='Path to pre-trained model for evaluation')
     parser.add_argument('--withhold_open_set', action='store_true',
                        help='Enable open-set processing (withhold classes from training)')
-    parser.add_argument('--dataset', type=str, choices=['ciciot2023', 'edgeiiot', 'xiiotid'], default='ciciot2023',
-                       help='Dataset to use: ciciot2023, edgeiiot or xiiotid')
+    parser.add_argument('--dataset', type=str, choices=['ciciot2023', 'edgeiiot', 'xiiotid', 'unsw'], default='ciciot2023',
+                       help='Dataset to use: ciciot2023, edgeiiot, xiiotid or unsw')
     parser.add_argument('--withheld_classes', nargs='*', type=str, default=None,
                        help='List of class names to withhold from training (for open-set). If omitted, uses dataset-specific defaults when --withhold_open_set is set.')
     parser.add_argument('--withheld_families', nargs='*', type=str, default=None,
@@ -438,6 +453,13 @@ def main():
             withheld_names = args.withheld_classes
         else:
             withheld_names = []  # no withholding by default for Edge-IIoT
+    elif args.dataset == 'unsw':
+        if args.withheld_classes is not None:
+            withheld_names = args.withheld_classes
+        elif args.withhold_open_set:
+            withheld_names = ['DoS']
+        else:
+            withheld_names = []
     else:  # xiiotid
         if args.withheld_families:
             if args.withheld_classes:
@@ -491,6 +513,11 @@ def main():
         artifact_dir = 'results/baselines'
         development_subset_path = None  # Edge-IIoT does not use development subset
         print(f"Using Edge-IIoT dataset from directory: {data_dir}")
+    elif args.dataset == 'unsw':
+        data_dir = os.environ.get('UNSW_DATA_DIR', 'datasets/unsw')
+        artifact_dir = 'results/baselines'
+        development_subset_path = None
+        print(f"Using UNSW-NB15 dataset from directory: {data_dir}")
     else:  # xiiotid
         data_dir = os.environ.get('XIIOTID_DATA_DIR', 'datasets/xiiotid')
         artifact_dir = 'results/baselines'

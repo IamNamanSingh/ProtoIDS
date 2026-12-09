@@ -101,3 +101,6 @@ tests/_smoke_*/
 # Mirrored from Colab VM (results + logs only)
 colab/results/
 colab/logs/
+
+# Per-trial epoch checkpoints from ablation runs
+experiments/results/*/checkpoints/

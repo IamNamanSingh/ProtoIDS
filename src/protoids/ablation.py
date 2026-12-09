@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 
 from protoids.dataset import create_loaders_from_cache
 from protoids.prototype_layer import PrototypeLayer
-from protoids.training import train_protoids
+from protoids.training import load_checkpoint_for_resume, train_protoids
+import torch.optim as optim
 
 PHASES = [
     ('P0_full', []),
@@ -247,11 +248,30 @@ def run_one(cfg, data, device):
     if 'freeze_prototypes' in removed:
         model.prototype_layer.prototypes.requires_grad_(False)
     lam = 0.0 if 'compactness' in removed else cfg['lambda_compact']
+    ckpt_dir = cfg.get('checkpoint_dir')
+    start_epoch = 0
+    best_val_loss = float('inf')
+    optimizer = optim.Adam(model.parameters(), lr=cfg['learning_rate'])
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode='min', factor=0.5, patience=10)
+    last_path = os.path.join(ckpt_dir, 'last.pth') if ckpt_dir else None
+    if last_path and os.path.isfile(last_path):
+        try:
+            state = load_checkpoint_for_resume(last_path, model, optimizer, scheduler, device)
+            start_epoch = state['start_epoch']
+            best_val_loss = state['best_val_loss']
+            print(f"  resumed {cfg['name']} s{cfg['seed']} at epoch {start_epoch}", flush=True)
+        except Exception as exc:
+            print(f"  resume failed for {cfg['name']} ({exc}); starting fresh", flush=True)
+            start_epoch = 0
+            best_val_loss = float('inf')
     t0 = time.time()
     train_protoids(
         model=model, train_loader=data['loaders'][0], val_loader=data['loaders'][1],
         device=device, num_epochs=cfg['epochs'], learning_rate=cfg['learning_rate'],
-        lambda_compact=lam, class_weights=None, verbose=False, checkpoint_dir=None)
+        lambda_compact=lam, class_weights=None, verbose=False, checkpoint_dir=ckpt_dir,
+        start_epoch=start_epoch, best_val_loss=best_val_loss,
+        optimizer=optimizer, scheduler=scheduler)
     secs = time.time() - t0
     unknown_idx = data['unknown_idx']
     d_val, p_val, y_val = distances(model, data['loaders'][1], device)
@@ -333,7 +353,8 @@ def main():
             cfg = {'name': name, 'phase': job['phase'], 'removed': job['removed'],
                    'epochs': job['epochs'], 'seed': seed, 'num_prototypes': args.k,
                    'embedding_dim': args.dim, 'lambda_compact': 0.1, 'dropout_rate': 0.2,
-                   'learning_rate': 1e-3, 'threshold_percentile': 90.0}
+                   'learning_rate': 1e-3, 'threshold_percentile': 90.0,
+                   'checkpoint_dir': os.path.join(args.out, 'checkpoints', key.replace('|', '__').replace('/', '_'))}
             try:
                 rec = run_one(cfg, data, device)
             except RuntimeError as exc:

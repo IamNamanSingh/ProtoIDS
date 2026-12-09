@@ -80,6 +80,18 @@ These are reference points, not acceptance bars for new runs:
 - Task 6G fresh baseline: best val_loss 0.884527 @ epoch 68; final val known accuracy 0.778545; all 10 progress reports generated; checkpoints loadable via `load_checkpoint()`
 - Task 6F: 79/79 synthetic tests PASS
 
-## 8. Version pinning discipline
+## 8. Addendum (Ashvin, Dec 2026)
+
+The pinned environment above describes Naman's Windows box, not this repo's
+working environment. The repo `.venv` (Python 3.12.11, torch 2.14.0+cu130,
+numpy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1) is what all X-IIoTID/ablation
+numbers were produced with — see `docs/STATUS.md`. `requirements.txt` in the
+merged tree is unpinned (`torch`, `numpy`, …) plus `pyproject.toml`/`uv.lock`;
+prefer `uv sync --python 3.12 --link-mode=copy`. Two suites named above do not
+exist in git: `src/protoids/test_open_set_metrics.py` and `tests/dnn_edgeiiot/`
+(both only ever existed on Naman's machine). `test_training_reliability.py`
+was rewritten by Ashvin (10/10 pass) after his original was never uploaded.
+
+## 9. Version pinning discipline
 
 If you add a dependency, add it to `requirements.txt` with an exact pin (`==`) and re-run `pip check`. Never commit `.venv_repro/`, `site-packages/`, `__pycache__/`, or `*.pyc`.

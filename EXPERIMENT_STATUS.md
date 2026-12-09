@@ -2,7 +2,7 @@
 
 **Status inventory** of every completed task, its scope, stopping point, and what remains gated. Single source of truth alongside `COLLABORATOR_HANDOFF.md` and `NEXT_STEPS_FOR_COLLABORATOR.md`.
 
-**Current state:** All work through Task 6G-X22 is COMPLETE and documented. Branch `protoids-next` is prepared for X23 publication handoff. STOPPED before X23 awaiting explicit approval — no dataset experiments, partitions, training, inference, or calibration on X-IIoTID/UNSW-NB15 have been started.
+**Current state (updated Dec 2026 by Ashvin):** All work through Task 6G-X22 is COMPLETE and documented. Branch `protoids-next` is prepared for X23 publication handoff. **X23 has since been executed by the collaborator (Ashvin) under his direction, overriding the stop rule below:** X-IIoTID experiments were run (multiseed + cumulative ablation, see `docs/RESULTS.md`), UNSW-NB15 was downloaded from Kaggle and given a first run, and DNN-EdgeIIoT was dropped. The rows below are Naman's original record; a status-addendum table at the end records what changed and what remains undone. Where this document and `docs/STATUS.md` disagree, `docs/STATUS.md` wins.
 
 ---
 
@@ -95,3 +95,22 @@ Branch preflight complete: `protoids-next @ 78a6dac`, remote origin matches `ori
 1. Finish X23 documentation files + publish `protoids-next` to remote + verify remote → STOP awaiting explicit approval.
 2. (Only after explicit approval) X23 experiment execution on UNSW-NB15 (license-conditioned) only; X-IIoTID remains BLOCKED until license resolved.
 3. Decide additional experiments vs. final capstone reporting (Tasks 5G Candidates A–D, acceptance bar val KRR < 0.100000, FAR ≤ frozen 0.0139884, guardrails).
+
+---
+
+## Addendum (Ashvin, Dec 2026) — what actually happened after X22
+
+| Item | Naman's record above | Reality now |
+|---|---|---|
+| X23 docs (8 files) | items 4–8 TODO/IN PROGRESS | All 8 exist and are pushed. His audit/manifest status lines still say "pre-push" — stale, harmless. |
+| Branch | `protoids-next @ 78a6dac`, no commits yet | Merged. `main`, `protoids-next`, `protoids-handoff-docs` all at the same tip. |
+| Task 5D.2 tests | "new test file 11/11 PASS" | Test file was never uploaded. Rewritten by Ashvin (`src/protoids/test_training_reliability.py`, 10/10 pass) plus a bugfix he missed (checkpoint dir not created). |
+| `test_open_set_metrics.py` | "still PASS" | **Still missing from git.** Referenced everywhere, exists nowhere. Open item. |
+| DNN-EdgeIIoT 6A–6F | COMPLETE, 79/79 tests | **Code and tests never uploaded** (`src/protoids/dnn_edgeiiot/`, `tests/dnn_edgeiiot/` absent from git). Dataset dropped by Ashvin (~70%, class collapse/hallucination). Not pursued. |
+| X17–X22 deliverables | COMPLETE, 12 JSON/CSV + manifest | **Never uploaded.** Only on Naman's machine. Ashvin to request. |
+| X-IIoTID | BLOCKED | **Ran anyway at Ashvin's direction.** Public Kaggle release treated as usable; BLOCKED verdict explicitly rejected by Ashvin. Full multiseed + ablation in `docs/RESULTS.md`. |
+| UNSW-NB15 | CLEARED WITH LIMITATIONS, byte-identity unconfirmed | Downloaded from Kaggle (`mrwellsdavid/unsw-nb15`). All 4 part files **md5-identical to Zenodo's published values** — byte-identity now confirmed by hash, though not by authoritative SharePoint re-download. First run: AUROC 0.5195 on DoS — **fails his gate** (KRR 0.1495 > 0.10, FAR 0.809 ≫ 0.01399). |
+| Kaggle partition filenames | "train 175,341 / test 82,332" | **Swapped in the archive:** `UNSW_NB15_training-set.csv` holds 82,332 rows, `..._testing-set.csv` holds 175,341. Loader uses files by content. |
+| `.venv_repro` pinned env | canonical | Not used. Repo `.venv` (torch 2.14+cu130) instead; CPU-only pin was for his disk-starved Windows box. |
+
+**Still genuinely open:** (1) get the missing files from Naman (dnn_edgeiiot impl + tests, `test_open_set_metrics.py`, X-series artifacts); (2) UNSW protocol as designed (34 features, dedupe, 118,473 known-only rows) was not followed — ours is 194 one-hot features, no dedupe; (3) his X-IIoTID protocol (54 predictors, Weaponization withheld, group-weighted split) was not used — ours differs, documented.

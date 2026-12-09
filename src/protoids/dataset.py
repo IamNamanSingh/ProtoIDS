@@ -1509,6 +1509,255 @@ def create_loaders_from_cache(processed_dir: str, batch_size: int = 256,
     return (*loaders, meta['num_classes'], input_dim)
 
 
+UNSW_CATEGORICAL = ['proto', 'service', 'state']
+UNSW_DROP = ['id', 'attack_cat', 'label']
+UNSW_WITHHELD_DEFAULT = ['DoS']
+
+
+def _locate_unsw_files(data_dir: str) -> Tuple[str, str]:
+    if os.path.isfile(data_dir):
+        raise ValueError("data_dir must be a directory for UNSW-NB15")
+    train_candidates = [
+        os.path.join(data_dir, 'UNSW_NB15_testing-set.csv'),
+        os.path.join(data_dir, 'UNSW_NB15_training-set.csv'),
+    ]
+    test_candidates = [
+        os.path.join(data_dir, 'UNSW_NB15_training-set.csv'),
+        os.path.join(data_dir, 'UNSW_NB15_testing-set.csv'),
+    ]
+    train_path = next((p for p in train_candidates if os.path.isfile(p)), None)
+    test_path = next((p for p in test_candidates if os.path.isfile(p)), None)
+    if train_path is None or test_path is None:
+        raise FileNotFoundError(
+            f"UNSW-NB15 partition files not found under {data_dir}. "
+            "Expected UNSW_NB15_training-set.csv and UNSW_NB15_testing-set.csv.")
+    return train_path, test_path
+
+
+def _unsw_feature_frame(df: pd.DataFrame, categories: Optional[dict] = None):
+    drop = [c for c in UNSW_DROP if c in df.columns]
+    work = df.drop(columns=drop).copy()
+    if categories is None:
+        categories = {}
+        for c in UNSW_CATEGORICAL:
+            if c in work.columns:
+                categories[c] = sorted(work[c].astype(str).unique().tolist())
+    parts = []
+    numeric_cols = []
+    for c in work.columns:
+        if c in categories:
+            vals = work[c].astype(str)
+            for level in categories[c]:
+                parts.append((vals == level).astype(np.float32).rename(f"{c}={level}"))
+        else:
+            coerced = pd.to_numeric(work[c], errors='coerce')
+            if coerced.notna().mean() > 0.5:
+                parts.append(coerced.fillna(0).astype(np.float64))
+                numeric_cols.append(c)
+    X = pd.concat(parts, axis=1)
+    return X, X.columns.tolist(), categories
+
+
+def _create_data_loaders_unsw(data_dir: str, batch_size: int = 256,
+                              artifact_dir: str = 'results/baselines',
+                              development_subset_path: Optional[str] = None,
+                              withheld_classes: Optional[List[str]] = None,
+                              open_set: bool = False,
+                              scaler_save_dir: Optional[str] = None,
+                              dataset_name: str = 'unsw',
+                              max_rows: Optional[int] = None) -> Tuple:
+    train_path, test_path = _locate_unsw_files(data_dir)
+    print(f"Loading UNSW-NB15 train (by content): {train_path}")
+    print(f"Loading UNSW-NB15 test  (by content): {test_path}")
+    df_train_file = pd.read_csv(train_path, encoding='utf-8-sig', low_memory=False, nrows=max_rows)
+    df_test_file = pd.read_csv(test_path, encoding='utf-8-sig', low_memory=False, nrows=max_rows)
+    n_train_file = len(df_train_file)
+    n_test_file = len(df_test_file)
+    if n_train_file < n_test_file:
+        print("  WARNING: train file has fewer rows than test file; "
+              "the Kaggle partition filenames appear swapped, using content sizes as-is.")
+
+    label_col = 'attack_cat'
+    if label_col not in df_train_file.columns:
+        raise ValueError(f"UNSW label column {label_col!r} not found in {list(df_train_file.columns)}")
+
+    X_all, feature_names, categories = _unsw_feature_frame(df_train_file)
+    X_test_all, _, _ = _unsw_feature_frame(df_test_file, categories)
+    X_test_all = X_test_all.reindex(columns=feature_names, fill_value=0)
+    y_all_raw = df_train_file[label_col].astype(str).values
+    y_test_raw = df_test_file[label_col].astype(str).values
+
+    classes = sorted(set(y_all_raw.tolist()) | set(y_test_raw.tolist()))
+    print(f"Found {len(classes)} classes: {classes}")
+
+    if withheld_classes is not None and len(withheld_classes) > 0:
+        missing = set(withheld_classes) - set(classes)
+        if missing:
+            raise ValueError(f"Withheld classes not present in dataset: {missing}")
+        withheld_set = set(withheld_classes)
+    else:
+        withheld_set = set()
+        open_set = False
+
+    known_list = [c for c in classes if c not in withheld_set]
+    label_to_int = {c: i for i, c in enumerate(known_list)}
+    unknown_class_index = len(known_list) if open_set else None
+
+    def map_labels(y_raw):
+        out = np.full(len(y_raw), fill_value=(unknown_class_index if unknown_class_index is not None else -1),
+                      dtype=np.int64)
+        for cls, idx in label_to_int.items():
+            out[y_raw == cls] = idx
+        return out
+
+    y_all = map_labels(y_all_raw)
+    y_test = map_labels(y_test_raw)
+    if not open_set:
+        y_all[y_all == -1] = 0
+        y_test[y_test == -1] = 0
+
+    known_mask_all = np.ones(len(y_all_raw), dtype=bool)
+    if open_set:
+        known_mask_all = y_all != unknown_class_index
+    known_idx = np.where(known_mask_all)[0]
+    print(f"Known classes: {len(known_list)}, Withheld: {sorted(withheld_set)}")
+    print(f"Official train rows (known only): {len(known_idx)}")
+
+    sss = StratifiedShuffleSplit(n_splits=1, test_size=0.15, random_state=42)
+    for tr_rel, va_rel in sss.split(known_idx, y_all_raw[known_idx]):
+        pass
+    train_indices = known_idx[tr_rel]
+    val_indices = known_idx[va_rel]
+    test_indices = np.arange(len(y_test_raw), dtype=np.int64)
+    print(f"Split sizes: train {len(train_indices)}, val {len(val_indices)}, test {len(test_indices)}")
+
+    X_train_raw = X_all.iloc[train_indices].to_numpy(dtype=np.float64)
+    means = X_train_raw.mean(axis=0)
+    stds = X_train_raw.std(axis=0)
+    col_min = X_train_raw.min(axis=0)
+    col_max = X_train_raw.max(axis=0)
+    constant_mask = col_min == col_max
+    constant_cols = [feature_names[i] for i in range(len(feature_names)) if constant_mask[i]]
+    if constant_cols:
+        print(f"Constant columns in known-train (dropped): {constant_cols}")
+    keep = ~constant_mask
+    final_features = [feature_names[i] for i in range(len(feature_names)) if keep[i]]
+    means_final = means[keep]
+    stds_final = np.where(stds[keep] == 0, 1.0, stds[keep])
+    input_dim = len(final_features)
+    print(f"Final input dimension: {input_dim}")
+
+    def scaled(frame_or_array):
+        arr = frame_or_array.to_numpy(dtype=np.float64) if hasattr(frame_or_array, 'to_numpy') else frame_or_array
+        return np.clip((arr[:, keep] - means_final) / stds_final, -5, 5).astype(np.float32)
+
+    X_train_s = scaled(X_all.iloc[train_indices])
+    X_val_s = scaled(X_all.iloc[val_indices])
+    X_test_s = scaled(X_test_all)
+
+    processed_base = (scaler_save_dir.replace('results', 'processed')
+                      if scaler_save_dir else os.path.join('experiments', 'processed', 'unsw'))
+    os.makedirs(processed_base, exist_ok=True)
+
+    def write_split(name, X, y):
+        d = os.path.join(processed_base, name)
+        os.makedirs(d, exist_ok=True)
+        fp, lp = os.path.join(d, 'features.dat'), os.path.join(d, 'labels.dat')
+        feats = np.memmap(fp, dtype='float32', mode='w+', shape=X.shape)
+        labs = np.memmap(lp, dtype='int64', mode='w+', shape=(len(y),))
+        feats[:] = X
+        labs[:] = y
+        feats.flush()
+        labs.flush()
+        return len(y)
+
+    w_train = write_split('train', X_train_s, y_all[train_indices])
+    w_val = write_split('validation', X_val_s, y_all[val_indices])
+    w_test = write_split('test', X_test_s, y_test)
+    print(f"Written: train {w_train}, val {w_val}, test {w_test}")
+
+    scaler = StandardScaler()
+    scaler.mean_ = means_final
+    scaler.scale_ = stds_final
+    scaler.var_ = stds_final ** 2
+    scaler.n_features_in_ = input_dim
+    scaler.n_samples_seen_ = len(train_indices)
+
+    train_dataset = MemmapDataset(*_split_paths(processed_base, 'train'),
+                                  w_train, input_dim,
+                                  unknown_class_index=unknown_class_index, label_mapping=label_to_int)
+    val_dataset = MemmapDataset(*_split_paths(processed_base, 'validation'),
+                                w_val, input_dim,
+                                unknown_class_index=unknown_class_index, label_mapping=label_to_int)
+    test_dataset = MemmapDataset(*_split_paths(processed_base, 'test'),
+                                 w_test, input_dim,
+                                 unknown_class_index=unknown_class_index, label_mapping=label_to_int)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True,
+                              num_workers=0, pin_memory=False)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False,
+                            num_workers=0, pin_memory=False)
+    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False,
+                             num_workers=0, pin_memory=False)
+    num_classes = (len(known_list) + 1) if open_set else len(known_list)
+
+    reasons = {c: 'Identifier/index column' for c in UNSW_DROP if c in df_train_file.columns}
+    reasons.update({c: 'Label column' for c in ('attack_cat', 'label') if c in df_train_file.columns})
+    reasons.update({f"{c}={lvl}": 'One-hot level dropped (constant)' for c in constant_cols
+                    for lvl in [c.split('=', 1)[-1]] if '=' in c})
+    split_meta = {
+        'dataset': dataset_name,
+        'processed_dir': processed_base,
+        'csv_path': train_path,
+        'test_csv_path': test_path,
+        'label_column': label_col,
+        'input_dim': input_dim,
+        'retained_features': final_features,
+        'removed_columns': list(reasons.keys()) + constant_cols,
+        'withheld_classes': sorted(withheld_set) if open_set else [],
+        'known_classes': known_list,
+        'label_to_int': {c: int(i) for c, i in label_to_int.items()},
+        'unknown_class_index': unknown_class_index,
+        'open_set': bool(open_set),
+        'num_classes': num_classes,
+        'split_strategy': 'official_partition',
+        'counts': {'train': w_train, 'validation': w_val, 'test': w_test},
+        'scaler_n_samples_seen': int(len(train_indices)),
+        'split_seed': 42,
+        'note': 'Kaggle partition filenames are swapped relative to row counts; files used by content (175341-row file as train).',
+    }
+    with open(os.path.join(processed_base, 'split_meta.json'), 'w') as f:
+        json.dump(split_meta, f, indent=2)
+    print(f"Split manifest: {os.path.join(processed_base, 'split_meta.json')}")
+
+    if scaler_save_dir is not None:
+        os.makedirs(scaler_save_dir, exist_ok=True)
+        joblib.dump(scaler, os.path.join(scaler_save_dir, f'{dataset_name}_preprocessor.joblib'))
+        manifest = {
+            'original_columns': df_train_file.columns.tolist(),
+            'removed_columns': list(reasons.keys()) + constant_cols,
+            'retained_columns': final_features,
+            'removal_reasons': reasons,
+            'label_column': label_col,
+            'categorical_columns': UNSW_CATEGORICAL,
+            'categories': categories,
+            'train_file': train_path,
+            'test_file': test_path,
+        }
+        with open(os.path.join(scaler_save_dir, f'{dataset_name}_feature_manifest.json'), 'w') as f:
+            json.dump(manifest, f, indent=2)
+        label_mapping = {
+            "multiclass": {"label_to_int": {c: int(i) for c, i in label_to_int.items()}},
+            "classes": known_list,
+            "withheld_classes": sorted(withheld_set) if open_set else [],
+            "unknown_class_index": unknown_class_index,
+        }
+        with open(os.path.join(scaler_save_dir, f'{dataset_name}_label_mapping.json'), 'w') as f:
+            json.dump(label_mapping, f, indent=2)
+        print(f"Saved scaler, manifest, and label mapping to {scaler_save_dir}")
+
+    return train_loader, val_loader, test_loader, num_classes, input_dim
+
+
 def create_data_loaders(data_dir: str, batch_size: int = 256,
                         artifact_dir: str = 'results/baselines',
                         development_subset_path: Optional[str] = None,
@@ -1537,7 +1786,7 @@ def create_data_loaders(data_dir: str, batch_size: int = 256,
                           If None and dataset_type is 'edgeiiot', treated as no withholding (closed set) unless open_set True and withheld_classes provided.
         open_set: Whether to perform open-set processing (withhold classes before scaling)
         scaler_save_dir: Directory to save scaler and label mappings (if open_set)
-        dataset_type: 'ciciot2023', 'edgeiiot' or 'xiiotid' (default: 'ciciot2023')
+        dataset_type: 'ciciot2023', 'edgeiiot', 'xiiotid' or 'unsw' (default: 'ciciot2023')
         label_col: (xiiotid only) force a specific target label column; auto-detected if None
         max_rows: (xiiotid only) cap the number of CSV rows read, for fast smoke tests
         split_strategy: (xiiotid only) 'random' stratified, or 'temporal' contiguous
@@ -1589,6 +1838,18 @@ def create_data_loaders(data_dir: str, batch_size: int = 256,
             scaler_save_dir=scaler_save_dir,
             dataset_name='edgeiiot'
         )
+    elif dataset_type == 'unsw':
+        return _create_data_loaders_unsw(
+            data_dir=data_dir,
+            batch_size=batch_size,
+            artifact_dir=artifact_dir,
+            development_subset_path=development_subset_path,
+            withheld_classes=withheld_classes,
+            open_set=open_set,
+            scaler_save_dir=scaler_save_dir,
+            dataset_name='unsw',
+            max_rows=max_rows,
+        )
     elif dataset_type == 'xiiotid':
         return _create_data_loaders_xiiotid(
             data_dir=data_dir,
@@ -1608,7 +1869,7 @@ def create_data_loaders(data_dir: str, batch_size: int = 256,
         )
     else:
         raise ValueError(f"Unknown dataset_type: {dataset_type}. "
-                         "Supported: 'ciciot2023', 'edgeiiot', 'xiiotid'.")
+                         "Supported: 'ciciot2023', 'edgeiiot', 'xiiotid', 'unsw'.")
 
 
 if __name__ == '__main__':

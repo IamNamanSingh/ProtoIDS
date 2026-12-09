@@ -356,36 +356,56 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
             best_val_loss = avg_val_loss
             checkpoint_path = os.path.join(checkpoint_dir, 'best_model.pth')
             os.makedirs(checkpoint_dir, exist_ok=True)
-            torch.save({
-                'epoch': epoch,
-                'model_state_dict': model.state_dict(),
-                'optimizer_state_dict': optimizer.state_dict(),
-                'scheduler_state_dict': scheduler.state_dict(),
-                'val_loss': avg_val_loss,
-                'best_val_loss': best_val_loss,
-                'protoids_args': {
-                    'input_dim': model.input_dim,
-                    'num_classes': model.num_classes,
-                    'embedding_dim': model.embedding_dim,
-                    'num_prototypes_per_class': model.num_prototypes_per_class,
-                    'dropout_rate': model.dropout_rate,
-                    'unknown_class_index': model.unknown_class_index
-                },
-                'rng_state': {
-                    'torch': torch.get_rng_state(),
-                    'numpy': np.random.get_state(),
-                    'python': random.getstate(),
-                },
-                'training_config': {
-                    'learning_rate': learning_rate,
-                    'lambda_compact': lambda_compact,
-                },
-                'training_history': training_history,
-            }, checkpoint_path)
+            _save_checkpoint(checkpoint_path, epoch, model, optimizer, scheduler,
+                             avg_val_loss, best_val_loss, learning_rate,
+                             lambda_compact, training_history)
             if verbose:
                 print(f"  --> Saved best model checkpoint to {checkpoint_path}")
 
+        if checkpoint_dir is not None:
+            os.makedirs(checkpoint_dir, exist_ok=True)
+            _save_checkpoint(os.path.join(checkpoint_dir, 'last.pth'), epoch, model,
+                             optimizer, scheduler, avg_val_loss, best_val_loss,
+                             learning_rate, lambda_compact, training_history)
+
     return training_history
+
+
+def _save_checkpoint(path, epoch, model, optimizer, scheduler, val_loss,
+                     best_val_loss, learning_rate, lambda_compact, training_history):
+    tmp = path + '.tmp'
+    torch.save({
+        'epoch': epoch,
+        'model_state_dict': model.state_dict(),
+        'optimizer_state_dict': optimizer.state_dict(),
+        'scheduler_state_dict': scheduler.state_dict(),
+        'val_loss': val_loss,
+        'best_val_loss': best_val_loss,
+        'protoids_args': {
+            'input_dim': model.input_dim,
+            'num_classes': model.num_classes,
+            'embedding_dim': model.embedding_dim,
+            'num_prototypes_per_class': model.num_prototypes_per_class,
+            'dropout_rate': model.dropout_rate,
+            'unknown_class_index': model.unknown_class_index
+        },
+        'rng_state': {
+            'torch': torch.get_rng_state(),
+            'numpy': np.random.get_state(),
+            'python': random.getstate(),
+        },
+        'training_config': {
+            'learning_rate': learning_rate,
+            'lambda_compact': lambda_compact,
+        },
+        'training_history': training_history,
+    }, tmp)
+    os.replace(tmp, path)
+
+
+def _legacy_checkpoint_only():
+    if False:
+        pass
 
 
 def load_checkpoint_for_resume(checkpoint_or_path, model, optimizer, scheduler, device):

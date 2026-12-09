@@ -33,7 +33,9 @@ Notes: Frozen Task 6E contract (3 features, 12 known classes 0–11, unknown Upl
 
 ---
 
-## 3. X-IIoTID — BLOCKED (license unresolved)
+## 3. X-IIoTID — BLOCKED per X22; used anyway per Ashvin's decision (Dec 2026)
+
+**Addendum (Ashvin):** the verdict below is Naman's X22 audit and is retained for the record. Ashvin rejected it: the dataset is treated as a normal public Kaggle release (train + publish, cite authors), no permission sought. It has since been downloaded (sha256 `7b9290057ee42e784da3c0d84b781815502c9205c74175c96374e71a5ffd98a0`), preprocessed (52 features) and run through multiseed + ablation — see `docs/RESULTS.md`. Note also that the authors' IEEE DataPort record lists the licence as Creative Commons Attribution (subscription-gated download), which the X22 audit did not credit.
 
 | Field | Status |
 |---|---|

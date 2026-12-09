@@ -4,6 +4,8 @@
 **Precondition:** read `README.md`, `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md`, `DATASET_PROVENANCE_AND_LICENSE_STATUS.md`, `REPRODUCIBILITY.md` in that order.  
 **Standing stop rule:** Do NOT start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval. Nothing in this document authorizes experiments — only documentation and environment setup are unblocked.
 
+**Addendum (Ashvin, Dec 2026):** Phase 0–1 done and merged. Phase 2 resolved by decision, not by license: Ashvin rejected the X-IIoTID BLOCKED verdict and directed that the public Kaggle release be used for training/publication. Phase 3 partially executed — X-IIoTID multiseed + ablation complete (see `docs/RESULTS.md`); UNSW-NB15 downloaded (Kaggle `mrwellsdavid/unsw-nb15`, all four part files md5-identical to Zenodo's published values) and given a first run that **fails the gate** (AUROC 0.5195, KRR 0.1495, FAR 0.809 vs required KRR<0.10, FAR≤0.01399). DNN-EdgeIIoT dropped. Remaining: get the un-uploaded files from Naman, write `test_open_set_metrics.py`, decide UNSW's designed protocol (34 features + dedupe) vs the as-run one (194 one-hot features).
+
 ---
 
 ## Phase 0 — Handoff ingestion (do first, in this order)

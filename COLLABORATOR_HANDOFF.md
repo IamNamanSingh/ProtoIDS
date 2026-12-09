@@ -4,6 +4,8 @@
 
 **Where you are:** All work through Task 6G-X22 (final dataset clearance) is complete and documented. This branch (`protoids-next`) is ready for handoff publication to `https://github.com/IamNamanSingh/ProtoIDS.git`. No commits or pushes have been made yet in this session — you will do that as part of handoff (see `EXPERIMENT_STATUS.md`).
 
+**Addendum (Ashvin, Dec 2026):** handoff completed and merged — `main`, `protoids-next` and `protoids-handoff-docs` are one line. X23 was then executed at Ashvin's direction: X-IIoTID ran extensively (his BLOCKED verdict was explicitly rejected — public Kaggle release treated as usable), UNSW-NB15 was downloaded and given a first run (AUROC 0.52 on withheld DoS, fails the Task 5 gate), and DNN-EdgeIIoT was dropped. His referenced code (`src/protoids/dnn_edgeiiot/`, `tests/dnn_edgeiiot/`, `test_open_set_metrics.py`, X-series artifacts) was never uploaded and remains outstanding — see the addendum in `EXPERIMENT_STATUS.md`. Numbers: `docs/RESULTS.md`.
+
 ## 1. What ProtoIDS does (one paragraph)
 
 ProtoIDS is an **open-set intrusion detection** system: an encoder (MLP, 32-D L2-normalized embedding) plus per-class L2-normalized prototypes, cosine-distance scoring, frozen thresholding, and an "unknown" class reject. It says "I don't know this attack" instead of forcing zero-day attacks into known classes. See `README.md` "Reference ProtoIDS method" for exact architecture and loss.
