@@ -355,6 +355,7 @@ def train_protoids(model, train_loader, val_loader, device, num_epochs=100,
         if checkpoint_dir is not None and avg_val_loss < best_val_loss:
             best_val_loss = avg_val_loss
             checkpoint_path = os.path.join(checkpoint_dir, 'best_model.pth')
+            os.makedirs(checkpoint_dir, exist_ok=True)
             torch.save({
                 'epoch': epoch,
                 'model_state_dict': model.state_dict(),

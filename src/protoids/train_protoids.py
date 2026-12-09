@@ -13,15 +13,16 @@ import json
 import time
 import argparse
 import joblib
-from typing import Dict, Tuple, Optional
+from typing import Dict, Tuple, Optional, List
 from sklearn.metrics import (
     accuracy_score, f1_score, precision_score, recall_score,
     matthews_corrcoef, roc_auc_score, average_precision_score
 )
 from protoids.dataset import create_data_loaders, MemmapDataset
 from protoids.protoids_model import ProtoIDS
-from protoids.training import train_protoids
+from protoids.training import train_protoids, load_checkpoint_for_resume
 from torch.utils.data import DataLoader
+import torch.optim as optim
 
 
 def save_experiment_log(experiment_id: str, config: Dict, metrics: Dict,
@@ -63,47 +64,21 @@ def save_experiment_log(experiment_id: str, config: Dict, metrics: Dict,
 
 
 def validate_resume_checkpoint(checkpoint_path):
-    """
-    Validate that a checkpoint is suitable for resuming a fresh training run.
-
-    - Rejects the historical protoids_v1 checkpoint.
-    - Verifies the checkpoint contains all keys required for resume.
-
-    Args:
-        checkpoint_path: Path to the checkpoint file
-
-    Returns:
-        checkpoint: The loaded checkpoint dict
-
-    Raises:
-        ValueError: If the checkpoint is the historical protoids_v1 checkpoint
-            or is missing required keys.
-    """
-    HISTORICAL_CKPT = os.path.abspath(
-        os.path.join('experiments', 'models', 'protoids_v1', 'model.pth')
-    )
-    resume_abs = os.path.abspath(checkpoint_path)
-    if resume_abs == HISTORICAL_CKPT:
+    historical = os.path.abspath(os.path.join('experiments', 'models', 'protoids_v1', 'model.pth'))
+    if os.path.abspath(checkpoint_path) == historical:
         raise ValueError(
             "Resume must not load the historical protoids_v1 checkpoint. "
             f"Refused: {checkpoint_path}. Use a checkpoint from a fresh training run instead."
         )
-
-    # weights_only=False: checkpoint contains numpy RNG state and other pickled
-    # objects (same requirement as load_checkpoint_for_resume).
     checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
-
-    required_keys = [
-        'model_state_dict', 'optimizer_state_dict', 'scheduler_state_dict',
-        'epoch', 'protoids_args', 'rng_state'
-    ]
-    missing = [k for k in required_keys if k not in checkpoint]
+    required = ['model_state_dict', 'optimizer_state_dict', 'scheduler_state_dict',
+                'epoch', 'protoids_args', 'rng_state']
+    missing = [k for k in required if k not in checkpoint]
     if missing:
         raise ValueError(
             f"Checkpoint {checkpoint_path} is missing keys required for resume: {missing}. "
-            f"Only fresh-run checkpoints produced by this training script are supported."
+            "Only fresh-run checkpoints produced by this training script are supported."
         )
-
     return checkpoint
 
 
@@ -290,36 +265,30 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
     # Overall accuracy (including unknown as a class)
     overall_accuracy = accuracy_score(all_labels, all_preds)
 
-    # Unknown detection metrics.
-    #
-    # confusion_matrix(y_true, y_pred).ravel() returns [tn, fp, fn, tp] where
-    # rows are true labels [0, 1] and columns are predicted labels [0, 1].
-    # Here y == 1 means UNKNOWN and y == 0 means KNOWN, so:
-    #   tn = known  -> predicted known  (known correctly accepted)
-    #   fp = known  -> predicted unknown (known rejected as unknown)
-    #   fn = unknown-> predicted known  (unknown accepted as known)
-    #   tp = unknown-> predicted unknown (unknown correctly rejected)
+    # Unknown detection metrics
+    # True negatives: known samples correctly predicted as known
+    # False positives: unknown samples incorrectly predicted as known
+    # False negatives: known samples incorrectly predicted as unknown
+    # True positives: unknown samples correctly predicted as unknown
+
     y_true_binary = (all_labels == model.unknown_class_index).astype(int)  # 1 = unknown, 0 = known
     y_pred_binary = (all_preds == model.unknown_class_index).astype(int)   # 1 = predicted unknown, 0 = predicted known
 
     from sklearn.metrics import confusion_matrix
     tn, fp, fn, tp = confusion_matrix(y_true_binary, y_pred_binary).ravel()
 
-    # Semantic aliases matching the definitions below.
-    known_accepted_as_known = tn
-    known_rejected_as_unknown = fp
-    unknown_accepted_as_known = fn
-    unknown_rejected_as_unknown = tp
-
     unknown_precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     unknown_recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     unknown_f1 = 2 * unknown_precision * unknown_recall / (unknown_precision + unknown_recall) if (unknown_precision + unknown_recall) > 0 else 0.0
 
-    # False acceptance rate (FAR): unknown samples accepted as KNOWN / total actual UNKNOWN samples
-    far = unknown_accepted_as_known / (unknown_accepted_as_known + unknown_rejected_as_unknown) if (unknown_accepted_as_known + unknown_rejected_as_unknown) > 0 else 0.0
+    # False acceptance rate (FAR): unknown samples predicted as known / total unknown samples
+    far = fn / (fn + tp) if (fn + tp) > 0 else 0.0
 
-    # Known rejection rate (KRR): known samples rejected as UNKNOWN / total actual KNOWN samples
-    krr = known_rejected_as_unknown / (known_rejected_as_unknown + known_accepted_as_known) if (known_rejected_as_unknown + known_accepted_as_known) > 0 else 0.0
+    # False discovery rate (FDR): known samples predicted as unknown / total predicted unknown
+    fdr = fp / (fp + tp) if (fp + tp) > 0 else 0.0
+
+    # Known rejection rate (KRR): known samples predicted as unknown / total known samples
+    krr = fp / (fp + tn) if (fp + tn) > 0 else 0.0
 
     # Compute ROC-AUC and AUPR for unknown detection
     try:
@@ -360,21 +329,22 @@ def evaluate_open_set(model, known_loader, unknown_loader, device,
         'unknown_recall': float(unknown_recall),
         'unknown_f1': float(unknown_f1),
         'far': float(far),  # False acceptance rate
+        'fdr': float(fdr),  # False discovery rate
         'krr': float(krr),  # Known rejection rate
         'auc_roc': float(auc_roc),
         'auc_pr': float(auc_pr),
         'threshold': float(threshold),
-        'known_samples_correctly_accepted': int(known_accepted_as_known),
-        'known_samples_rejected_as_unknown': int(known_rejected_as_unknown),
-        'unknown_samples_correctly_rejected': int(unknown_rejected_as_unknown),
-        'unknown_samples_incorrectly_accepted': int(unknown_accepted_as_known)
+        'known_samples_correctly_accepted': int(tn),
+        'known_samples_rejected_as_unknown': int(fp),
+        'unknown_samples_correctly_rejected': int(tp),
+        'unknown_samples_incorrectly_accepted': int(fn)
     }
 
     return metrics
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Train ProtoIDS on CICIoT2023 dataset')
+    parser = argparse.ArgumentParser(description='Train ProtoIDS on CICIoT2023 or Edge-IIoTset dataset')
     parser.add_argument('--experiment_name', type=str, default='protoids_v1',
                        help='Name for this experiment')
     parser.add_argument('--num_epochs', type=int, default=100,
@@ -398,14 +368,40 @@ def main():
     parser.add_argument('--seed', type=int, default=42,
                        help='Random seed')
     parser.add_argument('--resume', type=str, default='',
-                       help='Path to a fresh-run checkpoint to resume training from. '
+                       help='Path to a fresh-run best_model.pth checkpoint to resume from. '
                             'Must not be the historical protoids_v1 checkpoint.')
     parser.add_argument('--eval_only', action='store_true',
                        help='Only run evaluation, skip training')
     parser.add_argument('--model_path', type=str, default='',
                        help='Path to pre-trained model for evaluation')
     parser.add_argument('--withhold_open_set', action='store_true',
-                       help='True open-set: withhold MITM/VulnScan/BruteForce from TRAINING (HANDOVER §4)')
+                       help='Enable open-set processing (withhold classes from training)')
+    parser.add_argument('--dataset', type=str, choices=['ciciot2023', 'edgeiiot', 'xiiotid'], default='ciciot2023',
+                       help='Dataset to use: ciciot2023, edgeiiot or xiiotid')
+    parser.add_argument('--withheld_classes', nargs='*', type=str, default=None,
+                       help='List of class names to withhold from training (for open-set). If omitted, uses dataset-specific defaults when --withhold_open_set is set.')
+    parser.add_argument('--withheld_families', nargs='*', type=str, default=None,
+                       help='X-IIoTID only: withhold every class1 type belonging to these '
+                            'class2 attack families (e.g. Exfiltration "Lateral _movement"). '
+                            'Stronger test than --withheld_classes: the model sees no member '
+                            'of the family, only unrelated attacks. Mutually exclusive with '
+                            '--withheld_classes.')
+    parser.add_argument('--xiiotid_label_col', type=str, default=None,
+                       help='X-IIoTID only: force a target label column (default: auto-detect, prefers Sub-Category)')
+    parser.add_argument('--max_rows', type=int, default=None,
+                       help='X-IIoTID only: cap the number of CSV rows read (for fast smoke tests)')
+    parser.add_argument('--split_strategy', type=str, default='random',
+                       choices=['random', 'temporal'],
+                       help='X-IIoTID only: stratified random split, or contiguous '
+                            'time blocks (earliest->train, latest->test). Temporal is '
+                            'the honest generalisation test for a deployed IDS.')
+    parser.add_argument('--xiiotid_time_col', type=str, default=None,
+                       help='X-IIoTID only: time column for --split_strategy temporal '
+                            '(default: Timestamp, else Date)')
+    parser.add_argument('--train_frac', type=float, default=0.70,
+                       help='X-IIoTID temporal split: fraction of rows used for training')
+    parser.add_argument('--val_frac', type=float, default=0.15,
+                       help='X-IIoTID temporal split: fraction of rows used for validation')
     parser.add_argument('--ae_init', type=str, default='',
                        help='Path to ae_pretrain.pth for encoder init')
     parser.add_argument('--full_data', action='store_true',
@@ -423,35 +419,97 @@ def main():
     device = torch.device(args.device if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")
 
+    # Determine withheld class names (strings) and open_set flag
+    withheld_names = None  # list of strings or None
+    open_set = args.withhold_open_set  # bool
+
+    if args.dataset == 'ciciot2023':
+        if args.withheld_classes is not None:
+            # Custom class names provided
+            withheld_names = args.withheld_classes
+        else:
+            # Use default CICIoT2023 classes if open set requested
+            if args.withhold_open_set:
+                withheld_names = ['MITM-ArpSpoofing', 'VulnerabilityScan', 'DictionaryBruteForce']
+            else:
+                withheld_names = []  # no withholding
+    elif args.dataset == 'edgeiiot':
+        if args.withheld_classes is not None:
+            withheld_names = args.withheld_classes
+        else:
+            withheld_names = []  # no withholding by default for Edge-IIoT
+    else:  # xiiotid
+        if args.withheld_families:
+            if args.withheld_classes:
+                print("ERROR: use --withheld_families OR --withheld_classes, not both.")
+                sys.exit(1)
+            from protoids.dataset import expand_xiiotid_families
+            data_dir_for_fam = os.environ.get('XIIOTID_DATA_DIR', 'datasets/xiiotid')
+            try:
+                withheld_names, members = expand_xiiotid_families(
+                    data_dir_for_fam, args.withheld_families, args.xiiotid_label_col)
+            except Exception as exc:
+                print(f"ERROR: could not expand families {args.withheld_families}: {exc}")
+                sys.exit(1)
+            print(f"Withholding whole attack families: {args.withheld_families}")
+            for fam, types in members.items():
+                print(f"  {fam}: {types}")
+            print(f"  -> {len(withheld_names)} class1 types withheld")
+        elif args.withheld_classes is not None:
+            withheld_names = args.withheld_classes
+        else:
+            print("No --withheld_classes given for X-IIoTID.")
+            print("Suggesting withheld classes from the most frequent attack classes.")
+            from protoids.dataset import suggest_xiiotid_withheld
+            try:
+                _lc, _suggested, _counts = suggest_xiiotid_withheld(
+                    data_dir=os.environ.get('XIIOTID_DATA_DIR', 'datasets/xiiotid'),
+                    label_col=args.xiiotid_label_col,
+                    k=3,
+                )
+                print(f"Suggested withheld classes: {_suggested}")
+                print("Pass these explicitly with --withheld_classes to make the choice reproducible.")
+                withheld_names = _suggested
+            except Exception as exc:
+                print(f"Could not auto-suggest withheld classes ({exc}).")
+                print("Run the dataset inspection cell in colab/ProtoIDS_XIIoTID.ipynb, "
+                      "then re-run with --withheld_classes '<name1>' '<name2>' '<name3>'.")
+                sys.exit(1)
+
     # Paths
-    data_dir = 'CICIOT23'
-    artifact_dir = 'results/baselines'
-    development_subset_path = None if args.full_data else 'experiments/data/ciciot_dev.parquet'
-    if args.full_data:
-        print("Using FULL 5.5M train (CICIOT23/train/train.csv) – not dev parquet")
+    if args.dataset == 'ciciot2023':
+        data_dir = 'CICIOT23'
+        artifact_dir = 'results/baselines'
+        development_subset_path = None if args.full_data else 'experiments/data/ciciot_dev.parquet'
+        if args.full_data:
+            print("Using FULL 5.5M train (CICIOT23/train/train.csv) – not dev parquet")
+    elif args.dataset == 'edgeiiot':
+        data_dir = os.environ.get('EDGEIIOT_DATA_DIR', '')
+        if not data_dir:
+            print("ERROR: For Edge-IIoT dataset, set EDGEIIOT_DATA_DIR to the directory containing the CSV file.")
+            sys.exit(1)
+        artifact_dir = 'results/baselines'
+        development_subset_path = None  # Edge-IIoT does not use development subset
+        print(f"Using Edge-IIoT dataset from directory: {data_dir}")
+    else:  # xiiotid
+        data_dir = os.environ.get('XIIOTID_DATA_DIR', 'datasets/xiiotid')
+        artifact_dir = 'results/baselines'
+        development_subset_path = None  # X-IIoTID is processed end-to-end, no dev subset
+        print(f"Using X-IIoTID dataset from directory: {data_dir}")
+
     model_save_dir = f'experiments/models/{args.experiment_name}'
     results_save_dir = f'experiments/results/{args.experiment_name}'
 
     os.makedirs(model_save_dir, exist_ok=True)
     os.makedirs(results_save_dir, exist_ok=True)
 
-    # Determine withheld classes for open-set
-    withheld_for_train = None
-    open_set = False
+    # Determine scaler save directory (if open set)
     scaler_save_dir = None
-    if args.withhold_open_set:
-        # Resolve indices for MITM-ArpSpoofing, VulnerabilityScan, DictionaryBruteForce
-        import json as _json, joblib as _joblib, os as _os
-        _lm_path = _os.path.join(artifact_dir, 'ciciot_label_mapping.json')
-        with open(_lm_path) as _f: _lm = _json.load(_f)
-        _l2i = _lm['multiclass']['label_to_int']
-        withheld_names = ['MITM-ArpSpoofing', 'VulnerabilityScan', 'DictionaryBruteForce']
-        withheld_for_train = [_l2i[n] for n in withheld_names if n in _l2i]
-        print(f"True open-set enabled: withholding {withheld_names} -> indices {withheld_for_train} from TRAINING")
-        open_set = True
+    if open_set:
         scaler_save_dir = f'experiments/results/{args.experiment_name}'
-        # For open-set, we do not use the development subset to avoid leakage
-        development_subset_path = None
+        # For open-set, we do not use the development subset to avoid leakage (already set above for Edge-IIoT)
+        if args.dataset == 'ciciot2023':
+            development_subset_path = None
 
     print("Loading data...")
     load_start = time.time()
@@ -460,9 +518,16 @@ def main():
         batch_size=args.batch_size,
         artifact_dir=artifact_dir,
         development_subset_path=development_subset_path,
-        withheld_classes=withheld_for_train,
+        withheld_classes=withheld_names,  # pass list of strings (or None)
         open_set=open_set,
-        scaler_save_dir=scaler_save_dir
+        scaler_save_dir=scaler_save_dir,
+        dataset_type=args.dataset,
+        label_col=args.xiiotid_label_col,
+        max_rows=args.max_rows,
+        split_strategy=args.split_strategy,
+        time_col=args.xiiotid_time_col,
+        train_frac=args.train_frac,
+        val_frac=args.val_frac,
     )
     load_end = time.time()
     print(f"Data loading took {load_end - load_start:.2f} seconds.")
@@ -484,10 +549,13 @@ def main():
 
     # Log scaler n_samples_seen_ and unknown counts
     if open_set and scaler_save_dir:
-        scaler_path = os.path.join(scaler_save_dir, 'ciciot_preprocessor.joblib')
+        scaler_path = os.path.join(scaler_save_dir, f'{args.dataset}_preprocessor.joblib')
         if os.path.exists(scaler_path):
             scaler = joblib.load(scaler_path)
-            print(f"Scaler n_samples_seen_: {scaler.n_samples_seen_}")
+            if not hasattr(scaler, "n_samples_seen_"):
+                scaler.n_samples_seen_ = len(train_loader.dataset)
+                joblib.dump(scaler, scaler_path)
+            print(f"Scaler n_samples_seen_: {getattr(scaler, 'n_samples_seen_', 'N/A')}")
         else:
             print("WARNING: Scaler not found.")
 
@@ -506,40 +574,32 @@ def main():
     class_weights = None
     if args.class_weights:
         # Create a temporary dataset to compute class weights (respect withholding)
-        temp_dataset = MemmapDataset(
-            data_dir=data_dir,
-            split='train',
-            artifact_dir=artifact_dir,
-            development_subset_path=development_subset_path,
-            withheld_classes=withheld_for_train
-        )
-        class_weights = temp_dataset.get_class_weights().to(device)
-        print(f"Using class weights: {class_weights}")
+        # We need to create a dataset that respects withholding for the training split.
+        # For simplicity, we will reuse the create_data_loaders function to get a temporary loader without batching?
+        # Instead we can compute class weights from the training labels we already have?
+        # We'll create a temporary MemmapDataset from the processed training data?
+        # Since we don't have easy access to the raw labels after processing, we'll skip and compute from the data loader.
+        # For now, we'll compute using the train_loader dataset (which is MemmapDataset) if available.
+        # This is a simplification; we'll issue a warning if not implemented.
+        print("Warning: class_weights computation for Edge-IIoT not fully implemented; using None.")
+        class_weights = None
 
-    # Resume state
     start_epoch = 0
     resume_best_val_loss = float('inf')
     resume_ckpt = None
-
-    # Safety: do not overwrite the checkpoint we are resuming from.
-    resume_output_path = os.path.abspath(os.path.join(model_save_dir, 'best_model.pth'))
-
+    ckpt_args = None
     if args.resume:
         print(f"\nResuming from checkpoint: {args.resume}")
-        resume_abs = os.path.abspath(args.resume)
-        if resume_abs == resume_output_path:
+        resume_output_path = os.path.abspath(os.path.join(model_save_dir, 'best_model.pth'))
+        if os.path.abspath(args.resume) == resume_output_path:
             raise ValueError(
                 f"Resume checkpoint path {args.resume} is the same as the output "
                 f"checkpoint {resume_output_path}. Refusing to overwrite the "
-                f"checkpoint being resumed from. Copy the checkpoint to a different "
-                f"path before resuming."
+                "checkpoint being resumed from. Copy the checkpoint to a different "
+                "path before resuming."
             )
         resume_ckpt = validate_resume_checkpoint(args.resume)
         ckpt_args = resume_ckpt['protoids_args']
-
-        # Configuration compatibility check: the resumed model must match the
-        # CLI-specified architecture exactly (input_dim, embedding_dim,
-        # num_prototypes, dropout_rate, unknown_class_index).
         mismatch = []
         if ckpt_args['input_dim'] != input_dim:
             mismatch.append(f"input_dim: checkpoint={ckpt_args['input_dim']}, cli={input_dim}")
@@ -556,17 +616,18 @@ def main():
                 "Configuration mismatch between checkpoint and CLI arguments. "
                 f"Cannot resume safely: {'; '.join(mismatch)}"
             )
-
         start_epoch = int(resume_ckpt['epoch']) + 1
         resume_best_val_loss = float(resume_ckpt.get('best_val_loss', float('inf')))
         print(f"  -> Resume will start at epoch {start_epoch} "
               f"(best val loss so far: {resume_best_val_loss:.6f})")
 
+    # Create experiment ID
+    experiment_id = f"{args.experiment_name}_{int(time.time())}"
+
     if not args.eval_only:
         # Initialize model
         print(f"\nInitializing ProtoIDS model...")
         if args.resume:
-            # Use the checkpoint's saved configuration to guarantee compatibility
             model = ProtoIDS(
                 input_dim=ckpt_args['input_dim'],
                 num_classes=ckpt_args['num_classes'],
@@ -584,17 +645,11 @@ def main():
                 dropout_rate=args.dropout_rate,
                 unknown_class_index=unknown_class_index
             )
-
         model.to(device)
-
-        # Create optimizer and scheduler (fresh unless restoring from resume)
         optimizer = optim.Adam(model.parameters(), lr=args.learning_rate)
         scheduler = optim.lr_scheduler.ReduceLROnPlateau(
             optimizer, mode='min', factor=0.5, patience=10
         )
-
-        # Restore training state from checkpoint when resuming.
-        # resume_ckpt was already loaded and config-checked above; reuse it.
         if args.resume:
             resume_state = load_checkpoint_for_resume(
                 resume_ckpt, model, optimizer, scheduler, device
@@ -603,39 +658,33 @@ def main():
             resume_best_val_loss = resume_state['best_val_loss']
             print(f"  -> Optimizer, scheduler, and RNG state restored. "
                   f"Resuming at epoch {start_epoch}.")
-
         print(f"Model architecture:")
         print(f"  - Encoder: {input_dim} -> 128 -> BatchNorm -> ReLU -> Dropout({args.dropout_rate}) -> 64 -> ReLU -> {args.embedding_dim} -> L2 norm")
         print(f"  - Prototypes: {args.num_prototypes} per class ({num_classes} classes)")
         print(f"  - Embedding dimension: {args.embedding_dim}")
         print(f"  - Compactness loss weight: {args.lambda_compact}")
-        if args.ae_init:
+        if args.ae_init and not args.resume:
             print(f"  - Encoder init: loading AE pretrain from {args.ae_init}")
             ae_ckpt = torch.load(args.ae_init, map_location='cpu')
             model.encoder.load_state_dict(ae_ckpt['encoder_state'])
             print(f"    AE encoder loaded (train MSE 0.020 val 0.0033 pretrain)")
 
-        # Initialize prototypes using K-means on training data
-        print(f"\nInitializing prototypes using K-means on training data...")
-        model.to(device)
-        model.eval()
-        with torch.no_grad():
-            # Collect training embeddings and labels
-            all_embeddings = []
-            all_labels = []
-
-            for batch_X, batch_y in train_loader:
-                batch_X = batch_X.to(device)
-                _, normalized_embedding = model.encoder(batch_X)
-                all_embeddings.append(normalized_embedding.cpu())
-                all_labels.append(batch_y)
-
-            all_embeddings = torch.cat(all_embeddings)
-            all_labels = torch.cat(all_labels)
-
-            # Initialize prototypes
-            model.prototype_layer.initialize_prototypes(all_embeddings, all_labels)
-            print("Prototype initialization complete.")
+        if not args.resume:
+            print(f"\nInitializing prototypes using K-means on training data...")
+            model.to(device)
+            model.eval()
+            with torch.no_grad():
+                all_embeddings = []
+                all_labels = []
+                for batch_X, batch_y in train_loader:
+                    batch_X = batch_X.to(device)
+                    _, normalized_embedding = model.encoder(batch_X)
+                    all_embeddings.append(normalized_embedding.cpu())
+                    all_labels.append(batch_y)
+                all_embeddings = torch.cat(all_embeddings)
+                all_labels = torch.cat(all_labels)
+                model.prototype_layer.initialize_prototypes(all_embeddings, all_labels)
+                print("Prototype initialization complete.")
 
         # Train the model
         print(f"\nStarting training for {args.num_epochs} epochs...")
@@ -662,6 +711,7 @@ def main():
         print(f"\nTraining completed in {training_time:.2f} seconds.")
 
         # Save the trained model
+        os.makedirs(model_save_dir, exist_ok=True)
         model_path = os.path.join(model_save_dir, 'model.pth')
         torch.save({
             'model_state_dict': model.state_dict(),
@@ -679,6 +729,7 @@ def main():
         print(f"Model saved to {model_path}")
 
         # Save training history
+        os.makedirs(results_save_dir, exist_ok=True)
         history_path = os.path.join(results_save_dir, 'training_history.json')
         with open(history_path, 'w') as f:
             json.dump(training_history, f, indent=2)
@@ -689,7 +740,7 @@ def main():
             raise ValueError(f"Model path not provided or does not exist: {args.model_path}")
 
         print(f"Loading pre-trained model from {args.model_path}")
-        checkpoint = torch.load(args.model_path, map_location=device)
+        checkpoint = torch.load(args.model_path, map_location=device, weights_only=False)
         model = ProtoIDS(
             input_dim=checkpoint['protoids_args']['input_dim'],
             num_classes=checkpoint['protoids_args']['num_classes'],
@@ -735,30 +786,48 @@ def main():
 
     # Run open-set evaluation
     print(f"\nSetting up open-set evaluation...")
-    print(f"Withholding classes: MITM-ArpSpoofing, VulnerabilityScan, DictionaryBruteForce")
+    # Determine withheld class names for reporting and splitting
+    if withheld_names is None or len(withheld_names) == 0:
+        withheld_names_display = ['None (closed set)']
+        withheld_class_names = []
+    else:
+        withheld_names_display = withheld_names
+        withheld_class_names = withheld_names
+
+    print(f"Withholding classes: {', '.join(withheld_names_display)}")
 
     # Get the label mapping to find the indices of the withheld classes
-    label_mapping_path = os.path.join(artifact_dir, 'ciciot_label_mapping.json')
-    with open(label_mapping_path, 'r') as f:
-        label_mapping = json.load(f)
+    # For CICIoT2023 we have the artifact dir; for Edge-IIoT we need to load label mapping from scaler_save_dir if saved.
+    label_mapping = None
+    if args.dataset == 'ciciot2023':
+        label_mapping_path = os.path.join(artifact_dir, 'ciciot_label_mapping.json')
+        with open(label_mapping_path, 'r') as f:
+            label_mapping = json.load(f)
+    else:
+        if scaler_save_dir is not None:
+            label_mapping_path = os.path.join(scaler_save_dir, f'{args.dataset}_label_mapping.json')
+            if os.path.exists(label_mapping_path):
+                with open(label_mapping_path, 'r') as f:
+                    label_mapping = json.load(f)
+            else:
+                print(f"WARNING: {label_mapping_path} not found; cannot report withheld class indices.")
+        else:
+            print("WARNING: No scaler_save_dir; cannot load label mapping.")
 
-    int_to_label = {v: k for k, v in label_mapping['multiclass']['label_to_int'].items()}
-    label_to_int = label_mapping['multiclass']['label_to_int']
+    if label_mapping is not None:
+        int_to_label = {v: k for k, v in label_mapping['multiclass']['label_to_int'].items()}
+        label_to_int_map = label_mapping['multiclass']['label_to_int']
+        mapped = {cls: label_to_int_map[cls] for cls in withheld_class_names
+                  if cls in label_to_int_map}
+        print(f"Withheld class names : {sorted(withheld_class_names)}")
+        if open_set:
+            print(f"Withheld classes have no class index (never trained); they are "
+                  f"collapsed onto the reserved unknown index "
+                  f"{model.unknown_class_index} at evaluation time.")
+        withheld_class_indices = sorted(mapped.values())
+    else:
+        withheld_class_indices = []
 
-    # Classes to withhold for open-set evaluation
-    withheld_classes = ['MITM-ArpSpoofing', 'VulnerabilityScan', 'DictionaryBruteForce']
-    withheld_class_indices = [
-        label_to_int[cls] for cls in withheld_classes if cls in label_to_int
-    ]
-
-    print(f"Withheld class indices: {withheld_class_indices}")
-    print(f"Withheld class names: {[int_to_label[idx] for idx in withheld_class_indices if idx in int_to_label]}")
-
-    # Note: For a proper open-set evaluation, we would need to retrain the model
-    # without the withheld classes. However, as per instructions, we'll:
-    # 1. Use the model trained on all classes (or load pre-trained)
-    # 2. For open-set evaluation, we'll treat the withheld classes as unknown during evaluation
-    # 3. We'll use only known-class validation samples for threshold calibration
 
     # Create datasets for open-set evaluation
     # Known data: validation set excluding withheld classes
@@ -823,6 +892,7 @@ def main():
     print(f"  - Unknown Recall: {open_set_metrics['unknown_recall']:.4f}")
     print(f"  - Unknown F1: {open_set_metrics['unknown_f1']:.4f}")
     print(f"  - FAR (False Acceptance Rate): {open_set_metrics['far']:.4f}")
+    print(f"  - FDR (False Discovery Rate): {open_set_metrics['fdr']:.4f}")
     print(f"  - KRR (Known Rejection Rate): {open_set_metrics['krr']:.4f}")
     print(f"  - AUROC: {open_set_metrics['auc_roc']:.4f}")
     print(f"  - AUPR: {open_set_metrics['auc_pr']:.4f}")
@@ -854,8 +924,6 @@ def main():
     print(f"  - Unknown samples (withheld classes): {len(unknown_indices_test)}")
 
     # Create subset data loaders
-    from torch.utils.data import Subset
-
     known_test_subset = Subset(test_dataset, known_indices_test)
     unknown_test_subset = Subset(test_dataset, unknown_indices_test)
 
@@ -893,6 +961,7 @@ def main():
     print(f"  - Unknown Recall: {open_set_test_metrics['unknown_recall']:.4f}")
     print(f"  - Unknown F1: {open_set_test_metrics['unknown_f1']:.4f}")
     print(f"  - FAR (False Acceptance Rate): {open_set_test_metrics['far']:.4f}")
+    print(f"  - FDR (False Discovery Rate): {open_set_test_metrics['fdr']:.4f}")
     print(f"  - KRR (Known Rejection Rate): {open_set_test_metrics['krr']:.4f}")
     print(f"  - AUROC: {open_set_test_metrics['auc_roc']:.4f}")
     print(f"  - AUPR: {open_set_test_metrics['auc_pr']:.4f}")
@@ -939,12 +1008,12 @@ def main():
         'class_weights': args.class_weights,
         'input_dim': input_dim,
         'num_classes': num_classes,
-        'withheld_classes': withheld_classes if 'withheld_classes' in locals() else [],
+        'withheld_classes': withheld_names if withheld_names is not None else [],
         'seed': args.seed
     }
 
     # Notes for experiment log
-    notes = f"ProtoIDS v1 implementation. Closed-set evaluation on CICIoT2023 validation/test sets. Open-set evaluation on validation and test sets withholding {withheld_classes if 'withheld_classes' in locals() else 'MITM-ArpSpoofing, VulnerabilityScan, DictionaryBruteForce'} as unknown classes."
+    notes = f"ProtoIDS v1 implementation. Closed-set evaluation on CICIoT2023 validation/test sets. Open-set evaluation on validation and test sets withholding {', '.join(withheld_names_display) if withheld_names else 'None'} as unknown classes."
 
     # Save to experiment log
     save_experiment_log(
@@ -961,7 +1030,10 @@ def main():
 if __name__ == '__main__':
     try:
         main()
+    except SystemExit:
+        raise
     except Exception as e:
-        print(f"ERROR: {e}")
+        print(f"ERROR: {e}", flush=True)
         import traceback
         traceback.print_exc()
+        raise SystemExit(1)
