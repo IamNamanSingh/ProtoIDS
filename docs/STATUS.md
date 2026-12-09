@@ -1,17 +1,20 @@
 # STATUS — Where ProtoIDS stands
 
 > Companion to `docs/RESULTS.md` (numbers) and `docs/WORKLOG.md` (history).
-> **`protoids-handoff-docs` deliberately left separate** — see
-> "Branches" below. Do not merge it without a decision.
+> Branches consolidated Dec 2026 — see "Branches" below.
 
 ## Pipeline
 
 - **CICIoT2023** — primary, frozen (Task 5). Test set locked and consumed.
   Do not re-run or modify.
 - **DNN-EdgeIIoT / Edge-IIoTset** — **dropped**. ~70% and class collapse /
-  hallucinated classes; Naman never uploaded it. Do not present as a benchmark.
-- **X-IIoTID** — active dataset. See license caveat below.
-- **UNSW-NB15** — cleared with limitations (Naman's X22), not yet started.
+  hallucinated classes. Implementation + 79 tests now in git (merged from
+  `protoids-x24-handoff`) but kept for the record only. Do not present as a benchmark.
+- **X-IIoTID** — active dataset. See license decision below.
+- **UNSW-NB15** — downloaded (Kaggle `mrwellsdavid/unsw-nb15`, 4 part files
+  md5-verified vs Zenodo), loader built, first run done: **AUROC 0.5195 on
+  withheld DoS — fails Naman's gate** (KRR 0.1495 > 0.10, FAR 0.809 ≫ 0.01399).
+  Designed-protocol variant (unsw_designed, deduped) built but not yet run.
 
 ## X-IIoTID license — decision taken (Ashvin, Dec 2026)
 
@@ -44,10 +47,11 @@ We keep our protocol; the difference is documented in `docs/WORKLOG.md`.
 | `protoids-merge` | `86901a5` | untouched |
 | `archive/protoids-next-e6cadb3` | `e6cadb3` | Ashvin's pre-rewrite line, preserved |
 
-To merge `protoids-handoff-docs` into `main` later: take its 6 docs (updated
-for our findings), and reconcile `training.py`/`train_protoids.py` — note our
-port (`8132405`) already fixes two bugs in his version (swapped fp/fn counts
-in the open-set metrics; missing checkpoint-dir creation).
+`protoids-handoff-docs` and `protoids-x24-handoff` were merged into `main`
+(Dec 2026): his 6 docs carry addendums, our port (`8132405`) fixes two bugs in
+his 5D.2 version (swapped fp/fn counts in the open-set metrics; missing
+checkpoint-dir creation). `experiment_log.json` was union-merged (20 entries,
+no ID overlap).
 
 ## Remotes
 
@@ -86,9 +90,15 @@ ashvin-to`). If it resolves to `b4ldw1nN`, pushes to upstream return 403.
 
 - [x] X-IIoTID license decision — taken: use the public Kaggle release, no permission sought (see above)
 - [x] Merge `protoids-handoff-docs` + `protoids-x24-handoff` into `main` (one line; experiment_log.json union-merged, 20 entries, no ID overlap)
-- [ ] Apply ablation finding: simplified encoder (no dropout/BN/fc2) at 25
-      epochs — validate at 6 seeds across all 3 protocols before adopting
+- [x] Simplified encoder (no dropout/BN/fc2) validated: P3 beats P0 paired on
+      AUROC/AUPR/unknown-F1 at 25ep (18 pairs) and 50ep (9 pairs); applied to
+      `encoder.py`. K re-validation on the simplified model running (kval lanes).
 - [x] `test_open_set_metrics.py` rewritten (12/12 with reliability suite); DNN-EdgeIIoT suite present and 79/79 green
-- [ ] UNSW-NB15: authoritative re-download (SharePoint 403) + byte-identity
-      check before any use
+- [x] UNSW-NB15 downloaded from Kaggle; all 4 part files md5-match Zenodo's
+      published values (byte-identity confirmed by hash, not by SharePoint,
+      which returned 403). Note the partition filenames in that archive are
+      swapped vs row counts (training-set file holds 82,332 rows) — loader
+      uses files by content.
+- [ ] UNSW designed-protocol run (`unsw_designed` split, deduped) — decides
+      whether the 0.52 AUROC is a feature/protocol artefact or real
 - [ ] Colab results already mirrored to `colab/` — keep that habit

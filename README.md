@@ -71,8 +71,8 @@ Capstone Project/
 |---|---|---|---|---|
 | CICIoT2023 | Primary experiment | 31 known + 3 withheld | Frozen / ready | Baseline open-set results recorded; test set locked |
 | DNN-EdgeIIoT (Edge-IIoTset) | Secondary diagnostic | 12 known + unknown Uploading | Exploratory | Class collapse observed; not a second benchmark |
-| X-IIoTID | Candidate additional dataset | 8 known + Weaponization withheld | **BLOCKED** | License unresolved — do not use for non-read-only work |
-| UNSW-NB15 | Candidate additional dataset | 8 known + DoS withheld | Cleared w/ limitations | Academic use permitted; Kaggle-mirror byte identity unverified |
+| X-IIoTID | Active (Ashvin's line) | 19 `class1` → 16 known + 3 withheld (s1) / disjoint (s2) / 3 families (fam) | **In use** | License: public Kaggle release used by collaborator decision, overriding Naman's X22 BLOCKED verdict — see `docs/STATUS.md`. Full multiseed + ablation results in `docs/RESULTS.md`. |
+| UNSW-NB15 | Candidate additional dataset | 8 known + DoS withheld | Cleared w/ limitations | Academic use permitted. Kaggle mirror (`mrwellsdavid/unsw-nb15`) downloaded, all 4 part files md5-verified against Zenodo's published values. First run: AUROC 0.52 on withheld DoS — fails the Task 5 gate, not yet pursued further. |
 
 See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and conditions.
 
@@ -88,7 +88,7 @@ See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and 
 
 - CICIoT2023 primary experiment is scientifically ready under its defined protocol; prototype movement reduced known-rejection rate modestly with FAR unchanged.
 - DNN-EdgeIIoT is a diagnostic secondary study — four of twelve known classes had zero F1 in one recorded validation diagnostic; no threshold calibration or test evaluation was performed. **Do not present it as a successful second benchmark.**
-- X-IIoTID: usage license unresolved → BLOCKED. UNSW-NB15: academic permission confirmed by the authoritative publisher, but local Kaggle-mirror copy byte-identity to the authoritative release is unverified.
+- X-IIoTID: Naman's X22 audit marked it BLOCKED (license unresolved); the collaborator (Ashvin) explicitly rejected that verdict and ran it anyway from the public Kaggle release — see `docs/STATUS.md`. UNSW-NB15: academic permission confirmed by the authoritative publisher (UNSW Sydney, in perpetuity); Kaggle-mirror copy now downloaded and md5-verified against Zenodo's published values for all four part files, though not re-downloaded from the authoritative SharePoint.
 
 ## Installation
 
@@ -124,22 +124,26 @@ These are CPU-safe and quick. Full training on the real datasets is **not** a ca
 
 ## Where to find reports and evidence
 
+- **`docs/RESULTS.md`** — measured results (K sweep, component ablation, epoch curve). Read this first.
+- **`docs/STATUS.md`** — current state, branches, remotes, environment, standing rules, open items.
+- **`docs/WORKLOG.md`** — condensed history, including retracted claims.
+- **`colab/REPORT.md`** — ablation report (mirrored copy in `experiments/results/ablation_phase_report/`).
 - `reports/` — all experiment reports (Tasks 5B–5P, 6A–6G, X17–X22)
 - `reports/figures/` — SVG figures
-- `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md` — state inventory
+- `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md` — state inventory (with Dec 2026 addendums)
 - `reports/github_collaborator_handoff_publication_audit.md` — this publication's audit
 - `PUBLICATION_MANIFEST.json` — Task 6G-X24 publication manifest (include/exclude lists + hashes)
 
 ## Dataset acquisition restrictions
 
 - **CICIoT2023:** existing frozen primary experiment; do not modify.
-- **DNN-EdgeIIoT:** existing Edge-IIoTset-derived artifacts; do not re-download raw PCAP.
-- **X-IIoTID:** license unresolved → **BLOCKED**. Do not redistribute; do not run non-read-only experiments until permission is resolved.
-- **UNSW-NB15:** academic research use permitted by the authoritative publisher (UNSW Sydney, in perpetuity), but the local Kaggle-mirror copy's byte-identity to the authoritative release is unverified. Re-download from the authoritative UNSW source and confirm match before any non-read-only use.
+- **DNN-EdgeIIoT:** dropped (see below); do not re-download raw PCAP.
+- **X-IIoTID:** Naman's X22 verdict was BLOCKED (license unresolved). **Overridden by Ashvin (Dec 2026):** the public Kaggle release is used like any other open Kaggle dataset — train, publish, cite authors. His `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` keeps the original verdict for the record; `docs/STATUS.md` records the override.
+- **UNSW-NB15:** academic research use permitted by the authoritative publisher (UNSW Sydney, in perpetuity). Kaggle mirror (`mrwellsdavid/unsw-nb15`) downloaded by the user; all four part files md5-verified against Zenodo's published values (byte-identity confirmed by hash, not by authoritative SharePoint re-download, which returned 403 earlier). Note: the partition filenames in that archive are swapped relative to row counts — loader uses files by content.
 
 ## Current project status
 
-ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22, and the collaborator handoff publication is complete through Task 6G-X24. No experiment execution (training/inference/calibration/evaluation) occurred in X22–X24. The next developer should not start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval and dataset clearance conditions are met.
+ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22, and the collaborator handoff publication is complete through Task 6G-X24. **Since then (Ashvin, Dec 2026):** X23 was executed at the collaborator's direction — X-IIoTID multiseed + cumulative ablation complete, UNSW-NB15 downloaded and given a first run (AUROC 0.52 on withheld DoS; fails its gate), DNN-EdgeIIoT dropped, and the handoff branches consolidated into one line. Details: `docs/RESULTS.md`, `docs/STATUS.md`.
 
 ### Update: X-IIoTID multiseed + ablation (Ashvin, Dec 2026)
 
@@ -159,9 +163,10 @@ with multi-seed paired comparisons — see `docs/RESULTS.md` and
 - Known accuracy stays ≈ 0.98 across every ablation; architecture choices move
   open-set separation, not closed-set accuracy.
 
-The X-IIoTID license question from X22 remains open and is now the gating
-decision — see `docs/STATUS.md`. Branch `protoids-handoff-docs` is the merged
-line (this README's docs + the X-IIoTID work); `main`/`protoids-next` mirror it.
+The X-IIoTID licence question from X22 was resolved by decision (see above) —
+the dataset is in use from its public Kaggle release. All branches
+(`main` = `protoids-next` = `protoids-handoff-docs` = `protoids-x24-handoff`)
+now carry one merged line of history.
 
 ### Update: handoff branches consolidated (Dec 2026)
 
@@ -183,6 +188,6 @@ the code is kept for the record. `test_open_set_metrics.py` has been rewritten
 ## Git collaboration
 
 - Handoff publication branch: `protoids-x24-handoff` (remote `origin` = https://github.com/IamNamanSingh/ProtoIDS.git), created from clean handoff commit `a1711f9` and pushed **without force**.
-- Local `protoids-next` (`a1711f9`) was NOT pushed: remote `origin/protoids-next` was force-updated after preflight to commit `1b2c62e` containing unreviewed X-IIoTID experiment artifacts under a BLOCKED license; those changes were not merged, overwritten, or deleted.
+- **Consolidated (Dec 2026):** `protoids-handoff-docs` and `protoids-x24-handoff` were merged into `main`; all four branch names now point at the same merged history. The earlier note that `protoids-next` was force-updated to `1b2c62e` with X-IIoTID artifacts is superseded — that work is now reviewed, tested, and documented in `docs/RESULTS.md`.
 - Do not force-push; do not overwrite remote history; do not delete historical artifacts.
 - Ask before running long CPU experiments or starting new tasks (X23 requires explicit approval).

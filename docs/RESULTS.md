@@ -67,12 +67,44 @@ AUROC 0.530, unknown detection 0.088 — near chance.
 | **25** | **0.850** | 0.416 | 0.403 | 0.982 |
 | 50 | 0.837 | 0.417 | 0.395 | 0.984 |
 
+## P3 validation (simplified encoder, paired, K=5/dim64)
+
+P3 (dropout + BatchNorm + fc2 removed) vs P0, paired by protocol×seed:
+
+| epochs | pairs | ΔAUROC | ΔAUPR | ΔUnkF1 | verdict |
+|---|---|---|---|---|---|
+| 25 | 18 | **+0.0376 ± 0.0194** | **+0.1072 ± 0.0352** | **+0.0635 ± 0.0312** | better on all three |
+| 50 | 9 | **+0.0438 ± 0.0282** | **+0.1412 ± 0.0694** | **+0.0515 ± 0.0223** | better on all three |
+
+Positive on every protocol (s1 +0.056, s2 +0.030, fam +0.026 AUROC at 25ep;
+15/18 seeds improved). **Adopted:** `encoder.py` is now the P3 form
+(one hidden layer, 15,040 params vs 25,760). K re-validation on the simplified
+model is in progress (`experiments/results/p3_kval_*`).
+
+### Threshold percentile sensitivity (test, pooled cells, P3)
+
+AUROC/AUPR are threshold-free and therefore constant across percentiles;
+what moves is the detection/rejection tradeoff:
+
+| pct | UnkF1 | UnkDetect | KnownAcc | TrueFAR |
+|---|---|---|---|---|
+| 80 | 0.377 | 0.806 | 0.983 | 0.194 |
+| 85 | 0.416 | 0.754 | 0.983 | 0.246 |
+| 90 | 0.463 | 0.679 | 0.983 | 0.321 |
+| **95** | **0.516** | 0.571 | 0.983 | 0.429 |
+| 97 | 0.522 | 0.495 | 0.983 | 0.505 |
+| 99 | 0.453 | 0.343 | 0.983 | 0.657 |
+
+95th percentile maximises unknown-F1 (0.516 vs 0.463 at the current 90th).
+Selection must use validation only in deployment; this table is descriptive.
+
 ## What this means for the architecture
 
 Keep: fc1, L2 normalization, compactness loss, learnable prototypes,
 KMeans init is optional. Drop or simplify: dropout, BatchNorm, fc2.
 A single-hidden-layer encoder at 25 epochs is as good as or better than the
-current two-layer design, and cheaper.
+current two-layer design, and cheaper. **Done:** `encoder.py` simplified to P3;
+headline config is now K=5/dim64 pending the kval re-validation.
 
 ## Retracted claims (do not cite)
 
@@ -81,10 +113,33 @@ current two-layer design, and cheaper.
 - "K=1 beats K=3" — false under paired multi-seed testing; K=1 is worse.
 - Any single-run AUROC/AUPR figure from the earlier 18-config sweep.
 
+## UNSW-NB15 (first run, designed protocol not yet followed)
+
+Downloaded from Kaggle (`mrwellsdavid/unsw-nb15`); all four part files
+md5-identical to Zenodo's published values. Note the partition filenames in
+that archive are swapped vs row counts — loader uses files by content.
+
+| metric | value |
+|---|---|
+| Known accuracy (test) | 0.8548 |
+| Known macro-recall | 0.4683 |
+| AUROC (withheld DoS) | **0.5195** |
+| AUPR | 0.0607 |
+| Unknown recall | 0.1912 |
+| True FAR | 0.8088 |
+| KRR | 0.1495 |
+
+Near chance: DoS flows sit inside the known distribution in this feature
+space. Fails Naman's gate (KRR < 0.10, FAR ≤ 0.01399) by a wide margin.
+Designed-protocol loader (34 features, dedupe) is built
+(`src/protoids/unsw_designed.py`) but not yet run — see `docs/STATUS.md`.
+
 ## Where the evidence lives
 
 - `experiments/results/ablation_phase_report/` — `REPORT.md`, `phase_table.json`, `cells_merged.json`
+- `experiments/results/p3_verdict/` — paired P3 verdict + threshold sweep
 - `colab/REPORT.md` — same report, mirrored copy
 - `experiments/results/multiseed/` — K=1/K=3 cells + summary
 - `colab/results/multiseed_protoids-xiiotid/` — K=5 cells + summary (Colab T4)
 - `experiments/results/noise_probe/` — the seed-noise measurement that drives the methodology
+- `experiments/results/unsw_k5_e32_ep25/` — UNSW first run
