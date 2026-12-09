@@ -98,3 +98,6 @@ content/
 artifacts/
 .ipynb_checkpoints/
 tests/_smoke_*/
+# Mirrored from Colab VM (results + logs only)
+colab/results/
+colab/logs/

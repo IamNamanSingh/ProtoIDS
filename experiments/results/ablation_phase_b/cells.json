@@ -1,0 +1,695 @@
+{
+  "s1|P3_no_fc2_ep25_k5_e32|s42": {
+    "protocol": "s1",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 42,
+    "validation": {
+      "known_accuracy": 0.9812138602290269,
+      "unknown_detection_rate": 0.6672572643515238,
+      "true_far_unknown_accepted": 0.3327427356484763,
+      "open_set_far_known_rejected": 0.1000008721513357,
+      "unknown_f1": 0.4416559165005277,
+      "threshold": 0.09723731130361557,
+      "n_known": 114659,
+      "n_unknown": 8466,
+      "auroc": 0.9042789936754854,
+      "aupr": 0.4331930251226857
+    },
+    "test": {
+      "known_accuracy": 0.9806209663352521,
+      "unknown_detection_rate": 0.6638317977793528,
+      "true_far_unknown_accepted": 0.3361682022206473,
+      "open_set_far_known_rejected": 0.09956392813535671,
+      "unknown_f1": 0.44074974511802995,
+      "threshold": 0.09723731130361557,
+      "n_known": 114660,
+      "n_unknown": 8466,
+      "auroc": 0.9052710982446732,
+      "aupr": 0.44348891839523075
+    },
+    "train_seconds": 545.0602080821991
+  },
+  "s1|P3_no_fc2_ep25_k5_e32|s7": {
+    "protocol": "s1",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 7,
+    "validation": {
+      "known_accuracy": 0.9816150498434488,
+      "unknown_detection_rate": 0.6244979919678715,
+      "true_far_unknown_accepted": 0.3755020080321285,
+      "open_set_far_known_rejected": 0.1000008721513357,
+      "unknown_f1": 0.41928704548158136,
+      "threshold": 0.09319882094860077,
+      "n_known": 114659,
+      "n_unknown": 8466,
+      "auroc": 0.8746156087764566,
+      "aupr": 0.408862423595622
+    },
+    "test": {
+      "known_accuracy": 0.9812576312576312,
+      "unknown_detection_rate": 0.6299314906685566,
+      "true_far_unknown_accepted": 0.3700685093314434,
+      "open_set_far_known_rejected": 0.10072387929530786,
+      "unknown_f1": 0.42078270474988166,
+      "threshold": 0.09319882094860077,
+      "n_known": 114660,
+      "n_unknown": 8466,
+      "auroc": 0.8740659681646317,
+      "aupr": 0.41451710255885293
+    },
+    "train_seconds": 466.43137192726135
+  },
+  "s1|P3_no_fc2_ep25_k5_e32|s1234": {
+    "protocol": "s1",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 1234,
+    "validation": {
+      "known_accuracy": 0.980960936341674,
+      "unknown_detection_rate": 0.6151665485471297,
+      "true_far_unknown_accepted": 0.3848334514528703,
+      "open_set_far_known_rejected": 0.1000008721513357,
+      "unknown_f1": 0.4143198090692124,
+      "threshold": 0.09869799762964249,
+      "n_known": 114659,
+      "n_unknown": 8466,
+      "auroc": 0.8755779813142328,
+      "aupr": 0.45408540287187643
+    },
+    "test": {
+      "known_accuracy": 0.9798622012907727,
+      "unknown_detection_rate": 0.6168202220647295,
+      "true_far_unknown_accepted": 0.38317977793527047,
+      "open_set_far_known_rejected": 0.10055817198674341,
+      "unknown_f1": 0.4141486239987311,
+      "threshold": 0.09869799762964249,
+      "n_known": 114660,
+      "n_unknown": 8466,
+      "auroc": 0.8759625974784929,
+      "aupr": 0.456526173377437
+    },
+    "train_seconds": 435.0927412509918
+  },
+  "s1|P4_no_fc1_ep25_k5_e32|s42": {
+    "protocol": "s1",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 42,
+    "validation": {
+      "known_accuracy": 0.9736261436084389,
+      "unknown_detection_rate": 0.32459248759744863,
+      "true_far_unknown_accepted": 0.6754075124025514,
+      "open_set_far_known_rejected": 0.1000008721513357,
+      "unknown_f1": 0.24232804232804234,
+      "threshold": 0.2061174511909485,
+      "n_known": 114659,
+      "n_unknown": 8466,
+      "auroc": 0.7918435196622542,
+      "aupr": 0.1984950592100555
+    },
+    "test": {
+      "known_accuracy": 0.9735042735042735,
+      "unknown_detection_rate": 0.324120009449563,
+      "true_far_unknown_accepted": 0.675879990550437,
+      "open_set_far_known_rejected": 0.09901447758590616,
+      "unknown_f1": 0.24323006692372467,
+      "threshold": 0.2061174511909485,
+      "n_known": 114660,
+      "n_unknown": 8466,
+      "auroc": 0.7963363571151867,
+      "aupr": 0.20060523837142535
+    },
+    "train_seconds": 415.87844610214233
+  },
+  "s1|P4_no_fc1_ep25_k5_e32|s7": {
+    "protocol": "s1",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 7,
+    "validation": {
+      "known_accuracy": 0.9737569663087939,
+      "unknown_detection_rate": 0.3120718166784786,
+      "true_far_unknown_accepted": 0.6879281833215214,
+      "open_set_far_known_rejected": 0.1000008721513357,
+      "unknown_f1": 0.23407459909630549,
+      "threshold": 0.22221137583255768,
+      "n_known": 114659,
+      "n_unknown": 8466,
+      "auroc": 0.8061584616727306,
+      "aupr": 0.2283960736545251
+    },
+    "test": {
+      "known_accuracy": 0.9736961451247166,
+      "unknown_detection_rate": 0.31703283723127806,
+      "true_far_unknown_accepted": 0.6829671627687219,
+      "open_set_far_known_rejected": 0.09857840572126286,
+      "unknown_f1": 0.23907718344987308,
+      "threshold": 0.22221137583255768,
+      "n_known": 114660,
+      "n_unknown": 8466,
+      "auroc": 0.8087729098435791,
+      "aupr": 0.22652547667690462
+    },
+    "train_seconds": 424.64723682403564
+  },
+  "s1|P4_no_fc1_ep25_k5_e32|s1234": {
+    "protocol": "s1",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 1234,
+    "validation": {
+      "known_accuracy": 0.9740534977629318,
+      "unknown_detection_rate": 0.28726671391448144,
+      "true_far_unknown_accepted": 0.7127332860855186,
+      "open_set_far_known_rejected": 0.1000008721513357,
+      "unknown_f1": 0.2174923984975854,
+      "threshold": 0.21657398343086243,
+      "n_known": 114659,
+      "n_unknown": 8466,
+      "auroc": 0.7750910357147784,
+      "aupr": 0.1684169857015035
+    },
+    "test": {
+      "known_accuracy": 0.9738880167451596,
+      "unknown_detection_rate": 0.2791164658634538,
+      "true_far_unknown_accepted": 0.7208835341365462,
+      "open_set_far_known_rejected": 0.09830804116518402,
+      "unknown_f1": 0.2138364779874214,
+      "threshold": 0.21657398343086243,
+      "n_known": 114660,
+      "n_unknown": 8466,
+      "auroc": 0.7771055317400362,
+      "aupr": 0.1693705011149195
+    },
+    "train_seconds": 415.736572265625
+  },
+  "s2|P3_no_fc2_ep25_k5_e32|s42": {
+    "protocol": "s2",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 42,
+    "validation": {
+      "known_accuracy": 0.9806485075027275,
+      "unknown_detection_rate": 0.49252146207628994,
+      "true_far_unknown_accepted": 0.5074785379237101,
+      "open_set_far_known_rejected": 0.10000357698567418,
+      "unknown_f1": 0.39683388597710983,
+      "threshold": 0.09734773635864258,
+      "n_known": 111826,
+      "n_unknown": 11299,
+      "auroc": 0.8387573578518548,
+      "aupr": 0.47868785798203395
+    },
+    "test": {
+      "known_accuracy": 0.9804161785615281,
+      "unknown_detection_rate": 0.49473404726081954,
+      "true_far_unknown_accepted": 0.5052659527391805,
+      "open_set_far_known_rejected": 0.09859872839296413,
+      "unknown_f1": 0.400501522478954,
+      "threshold": 0.09734773635864258,
+      "n_known": 111827,
+      "n_unknown": 11299,
+      "auroc": 0.8404448954309414,
+      "aupr": 0.4772373783385662
+    },
+    "train_seconds": 425.213525056839
+  },
+  "s2|P3_no_fc2_ep25_k5_e32|s7": {
+    "protocol": "s2",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 7,
+    "validation": {
+      "known_accuracy": 0.9816142936347539,
+      "unknown_detection_rate": 0.4284449951323126,
+      "true_far_unknown_accepted": 0.5715550048676874,
+      "open_set_far_known_rejected": 0.10000357698567418,
+      "unknown_f1": 0.3543534750942429,
+      "threshold": 0.10332345962524414,
+      "n_known": 111826,
+      "n_unknown": 11299,
+      "auroc": 0.7710364390544426,
+      "aupr": 0.38699802183895915
+    },
+    "test": {
+      "known_accuracy": 0.981104742146351,
+      "unknown_detection_rate": 0.42924152579874325,
+      "true_far_unknown_accepted": 0.5707584742012567,
+      "open_set_far_known_rejected": 0.10053922576837436,
+      "unknown_f1": 0.3541179906542056,
+      "threshold": 0.10332345962524414,
+      "n_known": 111827,
+      "n_unknown": 11299,
+      "auroc": 0.7745094398475726,
+      "aupr": 0.38642990247318615
+    },
+    "train_seconds": 427.97465682029724
+  },
+  "s2|P3_no_fc2_ep25_k5_e32|s1234": {
+    "protocol": "s2",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 1234,
+    "validation": {
+      "known_accuracy": 0.981489099136158,
+      "unknown_detection_rate": 0.6012036463403841,
+      "true_far_unknown_accepted": 0.3987963536596159,
+      "open_set_far_known_rejected": 0.10000357698567418,
+      "unknown_f1": 0.46408198121263877,
+      "threshold": 0.1042667031288147,
+      "n_known": 111826,
+      "n_unknown": 11299,
+      "auroc": 0.86163678345336,
+      "aupr": 0.4462181681822762
+    },
+    "test": {
+      "known_accuracy": 0.9809348368462,
+      "unknown_detection_rate": 0.5980175236746614,
+      "true_far_unknown_accepted": 0.4019824763253385,
+      "open_set_far_known_rejected": 0.10013681847854275,
+      "unknown_f1": 0.4619539208313393,
+      "threshold": 0.1042667031288147,
+      "n_known": 111827,
+      "n_unknown": 11299,
+      "auroc": 0.8631058447797599,
+      "aupr": 0.44703027744499746
+    },
+    "train_seconds": 434.1500699520111
+  },
+  "s2|P4_no_fc1_ep25_k5_e32|s42": {
+    "protocol": "s2",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 42,
+    "validation": {
+      "known_accuracy": 0.9740489689338794,
+      "unknown_detection_rate": 0.33020621293919816,
+      "true_far_unknown_accepted": 0.6697937870608018,
+      "open_set_far_known_rejected": 0.10000357698567418,
+      "unknown_f1": 0.2846679128676611,
+      "threshold": 0.275584876537323,
+      "n_known": 111826,
+      "n_unknown": 11299,
+      "auroc": 0.7308651238383608,
+      "aupr": 0.32561256451454607
+    },
+    "test": {
+      "known_accuracy": 0.9739240076189114,
+      "unknown_detection_rate": 0.3293211788653863,
+      "true_far_unknown_accepted": 0.6706788211346136,
+      "open_set_far_known_rejected": 0.09893853899326638,
+      "unknown_f1": 0.28530900168685785,
+      "threshold": 0.275584876537323,
+      "n_known": 111827,
+      "n_unknown": 11299,
+      "auroc": 0.7344383118591606,
+      "aupr": 0.3206721700576604
+    },
+    "train_seconds": 411.007937669754
+  },
+  "s2|P4_no_fc1_ep25_k5_e32|s7": {
+    "protocol": "s2",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 7,
+    "validation": {
+      "known_accuracy": 0.9736376155813496,
+      "unknown_detection_rate": 0.42755996105850075,
+      "true_far_unknown_accepted": 0.5724400389414992,
+      "open_set_far_known_rejected": 0.09997674959311788,
+      "unknown_f1": 0.35378982057854264,
+      "threshold": 0.27773183584213257,
+      "n_known": 111826,
+      "n_unknown": 11299,
+      "auroc": 0.8394855624410376,
+      "aupr": 0.39473601255751883
+    },
+    "test": {
+      "known_accuracy": 0.9736736208607939,
+      "unknown_detection_rate": 0.42481635542968404,
+      "true_far_unknown_accepted": 0.575183644570316,
+      "open_set_far_known_rejected": 0.10013681847854275,
+      "unknown_f1": 0.35168699857127156,
+      "threshold": 0.27773183584213257,
+      "n_known": 111827,
+      "n_unknown": 11299,
+      "auroc": 0.8410705053906404,
+      "aupr": 0.39181856217983535
+    },
+    "train_seconds": 415.3736791610718
+  },
+  "s2|P4_no_fc1_ep25_k5_e32|s1234": {
+    "protocol": "s2",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 1234,
+    "validation": {
+      "known_accuracy": 0.9740668538622503,
+      "unknown_detection_rate": 0.31294804849986724,
+      "true_far_unknown_accepted": 0.6870519515001328,
+      "open_set_far_known_rejected": 0.10000357698567418,
+      "unknown_f1": 0.27181182258436465,
+      "threshold": 0.27690204977989197,
+      "n_known": 111826,
+      "n_unknown": 11299,
+      "auroc": 0.7653149671301244,
+      "aupr": 0.2772060411623786
+    },
+    "test": {
+      "known_accuracy": 0.973825641392508,
+      "unknown_detection_rate": 0.31250553146296134,
+      "true_far_unknown_accepted": 0.6874944685370387,
+      "open_set_far_known_rejected": 0.09825891779266188,
+      "unknown_f1": 0.27353009528236116,
+      "threshold": 0.27690204977989197,
+      "n_known": 111827,
+      "n_unknown": 11299,
+      "auroc": 0.7685572922779691,
+      "aupr": 0.27321687224547647
+    },
+    "train_seconds": 412.2573480606079
+  },
+  "fam|P3_no_fc2_ep25_k5_e32|s42": {
+    "protocol": "fam",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 42,
+    "validation": {
+      "known_accuracy": 0.9855018100929036,
+      "unknown_detection_rate": 0.851472320376914,
+      "true_far_unknown_accepted": 0.148527679623086,
+      "open_set_far_known_rejected": 0.10000436166964714,
+      "unknown_f1": 0.5318765404848619,
+      "threshold": 0.0650118738412857,
+      "n_known": 114635,
+      "n_unknown": 8490,
+      "auroc": 0.9332610821985672,
+      "aupr": 0.7046594287897177
+    },
+    "test": {
+      "known_accuracy": 0.9855805717176828,
+      "unknown_detection_rate": 0.8493344327953822,
+      "true_far_unknown_accepted": 0.15066556720461774,
+      "open_set_far_known_rejected": 0.09989793871088741,
+      "unknown_f1": 0.5311038267467129,
+      "threshold": 0.0650118738412857,
+      "n_known": 114637,
+      "n_unknown": 8489,
+      "auroc": 0.9301696900963597,
+      "aupr": 0.6972938871624517
+    },
+    "train_seconds": 380.0814754962921
+  },
+  "fam|P3_no_fc2_ep25_k5_e32|s7": {
+    "protocol": "fam",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 7,
+    "validation": {
+      "known_accuracy": 0.9856850002180835,
+      "unknown_detection_rate": 0.8115429917550059,
+      "true_far_unknown_accepted": 0.18845700824499412,
+      "open_set_far_known_rejected": 0.10000436166964714,
+      "unknown_f1": 0.5133363135151244,
+      "threshold": 0.07609820365905762,
+      "n_known": 114635,
+      "n_unknown": 8490,
+      "auroc": 0.909926920199375,
+      "aupr": 0.7353586269881418
+    },
+    "test": {
+      "known_accuracy": 0.9854322775369209,
+      "unknown_detection_rate": 0.8124631876546119,
+      "true_far_unknown_accepted": 0.18753681234538816,
+      "open_set_far_known_rejected": 0.10053473136945314,
+      "unknown_f1": 0.5125784994983464,
+      "threshold": 0.07609820365905762,
+      "n_known": 114637,
+      "n_unknown": 8489,
+      "auroc": 0.9086680979523546,
+      "aupr": 0.7341035863688652
+    },
+    "train_seconds": 431.9529275894165
+  },
+  "fam|P3_no_fc2_ep25_k5_e32|s1234": {
+    "protocol": "fam",
+    "phase": "P3_no_fc2",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 1234,
+    "validation": {
+      "known_accuracy": 0.985824573646792,
+      "unknown_detection_rate": 0.8106007067137809,
+      "true_far_unknown_accepted": 0.18939929328621907,
+      "open_set_far_known_rejected": 0.10000436166964714,
+      "unknown_f1": 0.5128931286331793,
+      "threshold": 0.06852994859218597,
+      "n_known": 114635,
+      "n_unknown": 8490,
+      "auroc": 0.9237960679522443,
+      "aupr": 0.7018514943248094
+    },
+    "test": {
+      "known_accuracy": 0.9859207760147247,
+      "unknown_detection_rate": 0.8044528212981505,
+      "true_far_unknown_accepted": 0.19554717870184946,
+      "open_set_far_known_rejected": 0.10125875589905528,
+      "unknown_f1": 0.5072420708608779,
+      "threshold": 0.06852994859218597,
+      "n_known": 114637,
+      "n_unknown": 8489,
+      "auroc": 0.9215276895686999,
+      "aupr": 0.6977611082092023
+    },
+    "train_seconds": 423.2013518810272
+  },
+  "fam|P4_no_fc1_ep25_k5_e32|s42": {
+    "protocol": "fam",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 42,
+    "validation": {
+      "known_accuracy": 0.978767392157718,
+      "unknown_detection_rate": 0.4700824499411072,
+      "true_far_unknown_accepted": 0.5299175500588929,
+      "open_set_far_known_rejected": 0.10000436166964714,
+      "unknown_f1": 0.33334725412403426,
+      "threshold": 0.22473956644535065,
+      "n_known": 114635,
+      "n_unknown": 8490,
+      "auroc": 0.8261976078836383,
+      "aupr": 0.30528962786972547
+    },
+    "test": {
+      "known_accuracy": 0.9788201017123617,
+      "unknown_detection_rate": 0.47143361997879607,
+      "true_far_unknown_accepted": 0.5285663800212039,
+      "open_set_far_known_rejected": 0.09974964453012553,
+      "unknown_f1": 0.33453147203878625,
+      "threshold": 0.22473956644535065,
+      "n_known": 114637,
+      "n_unknown": 8489,
+      "auroc": 0.8242500240401438,
+      "aupr": 0.3014440761521309
+    },
+    "train_seconds": 404.74430751800537
+  },
+  "fam|P4_no_fc1_ep25_k5_e32|s7": {
+    "protocol": "fam",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 7,
+    "validation": {
+      "known_accuracy": 0.9787237754612466,
+      "unknown_detection_rate": 0.5156654888103651,
+      "true_far_unknown_accepted": 0.4843345111896349,
+      "open_set_far_known_rejected": 0.10000436166964714,
+      "unknown_f1": 0.35985533453887886,
+      "threshold": 0.2218548208475113,
+      "n_known": 114635,
+      "n_unknown": 8490,
+      "auroc": 0.8708063941152292,
+      "aupr": 0.34101854337947063
+    },
+    "test": {
+      "known_accuracy": 0.9783141568603505,
+      "unknown_detection_rate": 0.5224408057486158,
+      "true_far_unknown_accepted": 0.47755919425138416,
+      "open_set_far_known_rejected": 0.09931348517494351,
+      "unknown_f1": 0.3648854333785841,
+      "threshold": 0.2218548208475113,
+      "n_known": 114637,
+      "n_unknown": 8489,
+      "auroc": 0.8696279457325033,
+      "aupr": 0.34725931138664073
+    },
+    "train_seconds": 399.451096534729
+  },
+  "fam|P4_no_fc1_ep25_k5_e32|s1234": {
+    "protocol": "fam",
+    "phase": "P4_no_fc1",
+    "removed": [
+      "dropout",
+      "bn",
+      "fc2",
+      "fc1"
+    ],
+    "epochs": 25,
+    "k": 5,
+    "dim": 32,
+    "seed": 1234,
+    "validation": {
+      "known_accuracy": 0.9790727090330178,
+      "unknown_detection_rate": 0.5341578327444052,
+      "true_far_unknown_accepted": 0.4658421672555948,
+      "open_set_far_known_rejected": 0.10000436166964714,
+      "unknown_f1": 0.37037037037037035,
+      "threshold": 0.23317423462867737,
+      "n_known": 114635,
+      "n_unknown": 8490,
+      "auroc": 0.8463435779140873,
+      "aupr": 0.312476047848865
+    },
+    "test": {
+      "known_accuracy": 0.9796662508614147,
+      "unknown_detection_rate": 0.5397573330192014,
+      "true_far_unknown_accepted": 0.4602426669807987,
+      "open_set_far_known_rejected": 0.09961007353646728,
+      "unknown_f1": 0.3741935483870968,
+      "threshold": 0.23317423462867737,
+      "n_known": 114637,
+      "n_unknown": 8489,
+      "auroc": 0.8461301952085785,
+      "aupr": 0.3117378899288203
+    },
+    "train_seconds": 415.181809425354
+  }
+}

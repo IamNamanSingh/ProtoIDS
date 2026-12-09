@@ -1,0 +1,131 @@
+{
+  "config": {
+    "name": "probe_k1_lam0.1_e64",
+    "num_prototypes": 1,
+    "embedding_dim": 64,
+    "lambda_compact": 0.1,
+    "dropout_rate": 0.2,
+    "learning_rate": 0.001,
+    "epochs": 10,
+    "threshold_percentile": 90.0
+  },
+  "seeds": [
+    42,
+    7,
+    1234
+  ],
+  "protocol": [
+    "Dictionary",
+    "Reverse_shell",
+    "Scanning_vulnerability"
+  ],
+  "summary": {
+    "auroc": {
+      "mean": 0.837256527792627,
+      "sd": 0.060248757540805886,
+      "se": 0.034784636384524774,
+      "values": [
+        0.8624122207650036,
+        0.8808507928790016,
+        0.7685065697338758
+      ]
+    },
+    "aupr": {
+      "mean": 0.3630200508630181,
+      "sd": 0.08974448980217428,
+      "se": 0.05181400534557095,
+      "values": [
+        0.3710941034012331,
+        0.44845470003681354,
+        0.26951134915100755
+      ]
+    },
+    "unknown_f1": {
+      "mean": 0.37351360698284064,
+      "sd": 0.08289988256222178,
+      "se": 0.047862269513087106,
+      "values": [
+        0.39639567158775496,
+        0.44256915142991093,
+        0.2815759979308561
+      ]
+    },
+    "known_accuracy": {
+      "mean": 0.976751352561363,
+      "sd": 0.0003817924863121941,
+      "se": 0.0002204279947469218,
+      "values": [
+        0.9763472557758223,
+        0.976800774470386,
+        0.977106027437881
+      ]
+    }
+  },
+  "objective": {
+    "mean": 0.707557289376207,
+    "sd": 0.04503998010642474,
+    "se": 0.026003844638739712
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "validation": {
+        "known_accuracy": 0.9763472557758223,
+        "unknown_detection_rate": 0.5819749586581621,
+        "true_far_unknown_accepted": 0.41802504134183793,
+        "open_set_far_known_rejected": 0.1000008721513357,
+        "unknown_f1": 0.39639567158775496,
+        "threshold": 0.05690572410821915,
+        "n_known": 114659,
+        "n_unknown": 8466,
+        "auroc": 0.8624122207650036,
+        "aupr": 0.3710941034012331,
+        "mean_known_dist": 0.01974150910973549,
+        "mean_unknown_dist": 0.08628842234611511,
+        "final_train_loss": 0.07685470195074705,
+        "final_val_accuracy": 0.909214198589325
+      },
+      "objective": 0.7215796150984317
+    },
+    {
+      "seed": 7,
+      "validation": {
+        "known_accuracy": 0.976800774470386,
+        "unknown_detection_rate": 0.669029057406095,
+        "true_far_unknown_accepted": 0.330970942593905,
+        "open_set_far_known_rejected": 0.1000008721513357,
+        "unknown_f1": 0.44256915142991093,
+        "threshold": 0.05589885637164116,
+        "n_known": 114659,
+        "n_unknown": 8466,
+        "auroc": 0.8808507928790016,
+        "aupr": 0.44845470003681354,
+        "mean_known_dist": 0.020296631380915642,
+        "mean_unknown_dist": 0.09564577043056488,
+        "final_train_loss": 0.07706614702295055,
+        "final_val_accuracy": 0.9096365571022034
+      },
+      "objective": 0.7439181289359191
+    },
+    {
+      "seed": 1234,
+      "validation": {
+        "known_accuracy": 0.977106027437881,
+        "unknown_detection_rate": 0.38577840774864164,
+        "true_far_unknown_accepted": 0.6142215922513584,
+        "open_set_far_known_rejected": 0.1000008721513357,
+        "unknown_f1": 0.2815759979308561,
+        "threshold": 0.05810164287686348,
+        "n_known": 114659,
+        "n_unknown": 8466,
+        "auroc": 0.7685065697338758,
+        "aupr": 0.26951134915100755,
+        "mean_known_dist": 0.019554564729332924,
+        "mean_unknown_dist": 0.0650063082575798,
+        "final_train_loss": 0.07722234674464397,
+        "final_val_accuracy": 0.9099208116531372
+      },
+      "objective": 0.65717412409427
+    }
+  ]
+}
