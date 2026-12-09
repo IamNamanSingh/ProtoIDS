@@ -1,0 +1,69 @@
+{
+  "task": "6G-X15",
+  "title": "Stratosphere MCF Ransomware + Backdoor Verification — Flow-Label Reliability for X14 Candidates CAN-02 / CAN-03",
+  "task_description": "Verify flow-label reliability for X14's top candidates (CAN-02 ransomware captures IDs 176–299; CAN-03 backdoor/RAT captures), prepare a bounded acquisition proposal (≤500 MB max), and audit disposable temp files for repository cleanup. Strictly read-only.",
+  "investigation_date_utc": "2026-12-07",
+  "researcher": "Claude Code (Task 6G-X15)",
+  "parent_task": "6G-X14 Independent Dataset Viability (STRONG CANDIDATE FOUND — CAN-02 93.75/100, CAN-03 100/100)",
+  "datasets_investigated": [
+    "Stratosphere Malware Capture Facility (MCF), mcfp.felk.cvut.cz/publicDatasets/ — CTU-Malware-Capture-Botnet-XXX[-N] capture pages",
+    "Contrast references: Edge-IIoTset (DNN-EdgeIIoT consolidated CSV, CC BY-NC-SA via Kaggle mirror); CTU-13 capture 42 (Neeris, binetflow WITH label column)"
+  ],
+  "captures_assessed": {
+    "ransomware_CAN_02": "35 IDs (Cryptowall 134-1; Locky 183-1/184-1/214-1/221-1/-2/236-1; generic Ransomware 224-1; WannaCry 252-1/253-1/254-1(fetched)/256-1/258-1/270-1/283-1..287-1/290-1..297-1; NotPetya 288-1/289-1/298-1/299-1)",
+    "backdoor_CAN_03": "18 IDs (NjRAT 117-1/120-1,-2/161-1/230-1; Gh0st RAT 151-1(fetched); LuminosityLink 187-1/187-2; Ammyy 186-1/190-1/190-2/192-1..5; NanoCore 229-1)"
+  },
+  "key_findings": [
+    "X14's claim that ALL IDs 176–299 are ransomware is INACCURATE — many IDs in that range are non-ransomware (e.g., 176-1 Necurs, 177-1 PUA Yantai, 205-1 website). Exact ransomware/backdoor IDs enumerated in inventory CSVs.",
+    "CTU-13 captures (e.g., 42 Neeris) publish binetflow WITH a label column (Background/Botnet/C&C/Normal) — per-flow labels VERIFIED there.",
+    "MCF ransomware/backdoor captures use standard Argus binetflow WITHOUT a label column — per-flow labels NOT verified; capture-level malware identity known only.",
+    "Only .mitm.weblog carries labels and it is web/HTTP-only and not consistently published (absent from 254-1 file table; not released for 151-1).",
+    "PCAP missing at observation time for 254-1 ("NO PCAP"); 151-1 pcap (6.4M) listed in catalog but not downloaded (read-only).",
+    "No checksums published for PCAP/biargus/binetflow files (malware binary checksums only).",
+    "No Stratosphere MCF capture meets X15 selection criteria (verified flow labels + pcap present + X9 Set A compatible + independent from X14 lineage).",
+    "X9 Set A (31 packet-derived flow features) is INCOMPATIBLE with Argus-only exports — ~21 of 31 features require pcap (packet lengths, IAT, TCP flags, active/idle, window bytes).",
+    "Flow-label verdict for both CAN-02 and CAN-03: UNVERIFIED — verification would require external label inference (e.g., flows to/from infected host), which is outside this read-only task."
+  ],
+  "limited_operations_performed": [
+    "Fetched MCF capture pages via HTTP (read-only): 254-1, 151-1",
+    "Read X14 deliverables, X8 manifest, DNN-EdgeIIoT consolidated CSV, CTU-13 capture 42 page (read-only)"
+  ],
+  "operations_explicitly_NOT_performed": [
+    "No downloads of PCAP/flow/malware-binary artifacts",
+    "No login to any system",
+    "No malware execution",
+    "No feature extraction (no X9 Set A computation)",
+    "No ProtoIDS training, inference, or calibration",
+    "No validation/test set access",
+    "No X-IIoTID access",
+    "No deletion of scientific artifacts",
+    "No threshold sweeps, no source changes"
+  ],
+  "deliverables": [
+    "ransomware_capture_inventory.csv (35 rows)",
+    "backdoor_capture_inventory.csv (18 rows)",
+    "ransomware_flow_label_verification.csv (32 rows)",
+    "backdoor_flow_label_verification.csv (19 rows)",
+    "capture_independence_assessment.csv (38 rows)",
+    "pcap_flow_pairing_assessment.csv (32 rows)",
+    "x9_set_a_compatibility.csv (15 features + overall)",
+    "candidate_capture_selection.csv (39 rows)",
+    "bounded_acquisition_manifest.csv (10 rows, ≤500 MB, none acquired)",
+    "license_and_provenance_assessment.json",
+    "evidence_register.csv (24 rows E-001..E-024)",
+    "research_metadata.json (this file)",
+    "repository_cleanup_audit.json (Section 11 audit)",
+    "task6g_x15_stratosphere_capture_and_label_verification_report.md",
+    "output_hashes.json (SHA-256 of the 14 X15 deliverables)"
+  ],
+  "decision_gates": {
+    "ransomware_CAN_02": "FAIL — flow labels UNVERIFIED; only fetched capture (254-1) lacks pcap; remaining 34 IDs index-only; X9 incompatible",
+    "backdoor_CAN_03": "FAIL — flow labels UNVERIFIED; only fetched capture (151-1) lacks labeling documentation and pcap was not downloaded; remaining 17 IDs index-only; X9 incompatible",
+    "overall_X15": "NO Stratosphere MCF capture is verified-suitable for X14 candidate verification; recommend retaining Edge-IIoTset (DNN-EdgeIIoT) as the verified source for CAN-02/CAN-03",
+    "future_work_if_approved": "Fetch candidate capture pages; publish per-flow labels (or document label-inference method); acquire pcap under ≤500 MB bound with malware-binary do-not-execute controls"
+  },
+  "resource_summary": {
+    "estimated_acquisition_if_authorized_MB": "≈0.6 MB flow files + optional 6.4 MB pcap (151-1); malware binary zips (MAN-008/MAN-009) flagged do-not-download",
+    "read_only_artifacts_touched": "None modified — only new files written under experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/ and reports/"
+  }
+}

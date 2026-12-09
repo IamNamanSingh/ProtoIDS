@@ -1,0 +1,39 @@
+{
+  "task": "6G-X15",
+  "title": "License and Provenance Assessment — Stratosphere MCF ransomware/backdoor captures",
+  "assessment_date_utc": "2026-12-07T23:30:00+00:00",
+  "assessor": "read-only verification (Task 6G-X15)",
+  "dataset": "Stratosphere Malware Capture Facility (MCF), mcfp.felk.cvut.cz/publicDatasets/",
+  "captures_assessed": [
+    "CTU-Malware-Capture-Botnet-254-1 (WannaCry ransomware)",
+    "CTU-Malware-Capture-Botnet-151-1 (Gh0st RAT backdoor)"
+  ],
+  "license_terms": {
+    "stated_license": "Not stated on the fetched MCF capture pages; Stratosphere project materials are traditionally released for academic research use",
+    "attribution_required": "Expected — Stratosphere / CTU-FELK dataset provenance must be cited",
+    "redistribution_restrictions": "Unknown — not documented on capture pages; assume restricted to research use, no redistribution confirmed",
+    "malware_binary_handling": "Binaries (toor.exe, WannaCry zip) are malware specimens — static analysis in sandbox only; never execute; checksums not published for capture files",
+    "commercial_use": "Not documented — treat as prohibited without explicit Stratosphere clearance",
+    "license_verdict": "UNVERIFIED — license terms not published on fetchable MCF capture pages;"
+  },
+  "provenance": {
+    "collector": "Stratosphere ICS / CTU-FELK (Malware Capture Facility project)",
+    "collection_method": "Automated Argus flow generation (biargus/binetflow) from mirrored malware infection traffic; PCAP captured where available",
+    "capture_level_identity": "Malware family known at capture level (e.g., WannaCry 254-1, Gh0st RAT 151-1); provenance through MCF index pages",
+    "file_level_provenance_gaps": "No MD5/SHA256 published for PCAP/biargus/binetflow files (malware binary checksums only in datasets.json where applicable); per-capture pages not consistently providing checksums",
+    "label_provenance": "Capture-level malware identity documented; per-flow label provenance NOT documented for MCF ransomware/backdoor captures (unlike CTU-13 which has label column)",
+    "provenance_verdict": "PARTIAL — capture identity and collection method documented; file checksums and label provenance missing"
+  },
+  "access_constraints": {
+    "download_required": "Yes — PCAP/flow access requires HTTP download from mcfp.felk.cvut.cz (no login reported for index/capture pages)",
+    "read_only_compliance": "This assessment performed read-only: capture pages fetched; no PCAP/flow/malware binary downloaded; nothing executed",
+    "maximum_acquisition_size_if_authorized": "500 MB (user-imposed bound for Task 6G-X15)"
+  },
+  "findings": [
+    "F-LIC-01: MCF ransomware/backdrop capture pages do not publish license terms; assume academic/research use only, attribution required.",
+    "F-PROV-01: No checksums published for PCAP/biargus/binetflow files — byte-level integrity of any later download cannot be verified against publisher intent.",
+    "F-PROV-02: Per-flow label provenance absent for CAN-02/CAN-03 captures — binetflow is standard Argus without label column.",
+    "F-MAL-01: Malware binary zips are present (254-1 password "infected" documented; 151-1 toor.exe zip password unknown) — must never be executed; static sandbox inspection only."
+  ],
+  "recommendation": "Proceed only with explicit user authorization for any download; attribute Stratosphere/CTU-FELK; treat all artifacts as research-restricted; never execute malware binaries."
+}

@@ -1,0 +1,74 @@
+{
+  "task": "6G-X16",
+  "section": "7 — Flow Label Reconstruction Feasibility",
+  "assessment_date_utc": "2026-12-07T23:05:00Z",
+  "assessor": "Claude Code (Task 6G-X16), strictly read-only — NO packet/flow feature extraction, NO flow dataset reconstruction performed by this task; existing X8/X9 results cited read-only only",
+  "question": "Can per-packet / per-flow labels for the X8 original captures be assigned without guessing?",
+  "l1_l5_label_confidence_scale": {
+    "L1": "Label directly recorded at file/capture granularity (e.g., CSV Attack_type column constant across a whole file). Definitively attributable; no inference required.",
+    "L2": "Label inferred from filename/directory pairing without an independent label column (e.g., PCAP file placed under Attack traffic/ ).",
+    "L3": "Label requires reconciling conflicting evidence between sources (e.g., CSV frame.time vs PCAP capture window disagree).",
+    "L4": "Label requires heuristic or time-window inference (e.g., assigning every packet/flow the capture-level class by timestamp overlap).",
+    "L5": "Label is a pure guess with no evidentiary basis."
+  },
+  "i1_i4_independence_scale": {
+    "I1": "Distinct capture session.",
+    "I2": "Distinct device / sensor type.",
+    "I3": "Distinct collection environment.",
+    "I4": "Same session / replicate (separate files from the same capture are NOT independent)."
+  },
+  "reconstruction_dimensions": [
+    {
+      "dimension": "Flow labels stored directly in PCAPs",
+      "evidence": "PCAPs carry no label column. Labels exist only via capture directory/filename pairing and (for CSVs) the Attack_type column.",
+      "feasible": false,
+      "max_confidence": "L2 (path inference only)"
+    },
+    {
+      "dimension": "CSV -> PCAP packet/flow join",
+      "evidence": "No shared flow key, 5-tuple, flow ID, or packet ID between PCAP packets and consolidated-CSV rows. CSV rows are per-packet; PCAP flows are per-flow aggregates.",
+      "feasible": false,
+      "max_confidence": "L5 (any join would require order/count inference, which X16 prohibits)"
+    },
+    {
+      "dimension": "Time-based packet binding",
+      "evidence": "CSV frame.time is time-of-day only (00:00:01 -> 23:59:59); PCAP capture windows span hours to ~32.4 h (Ransomware) with a ~30.1 h discontinuity.",
+      "feasible": false,
+      "max_confidence": "L4 at best (heuristic time-window inference); not defensible"
+    },
+    {
+      "dimension": "Capture/file-level label (CSV)",
+      "evidence": "CSV Attack_type column directly records the class for every row: Ransomware 10,925 rows == consolidated Ransomware count 10,925; Backdoor 24,862 == consolidated 24,862; Heart_Rate 165,319 rows are a Normal subset.",
+      "feasible": true,
+      "max_confidence": "L1 at file/capture granularity only",
+      "granularity": "file/capture, NOT packet or flow"
+    },
+    {
+      "dimension": "Packet/flow pseudo-labels via capture inheritance",
+      "evidence": "Inheriting the file label to every packet/flow is capture-level class inheritance — heuristic inference, not independently verifiable at packet granularity.",
+      "feasible": false_without_guessing,
+      "max_confidence": "L4 (heuristic inheritance); L5 if claimed as verified per-packet truth"
+    }
+  ],
+  "available_without_guessing": [
+    "File/capture-level label L1 for all three X8 CSVs (Ransomware / Backdoor / Normal) via CSV Attack_type column",
+    "File/capture-level label L2 for all three X8 PCAPs via path placement",
+    "Row-count agreement Ransomware 10,925 == 10,925 and Backdoor 24,862 == 24,862 vs consolidated CSV (file-level equivalence, verified)"
+  ],
+  "not_available": [
+    "Per-packet labels for any X8 capture",
+    "Per-flow labels independent of capture inheritance",
+    "CSV row <-> PCAP packet mapping",
+    "Independent verification of any X8 label against a second source"
+  ],
+  "verdict": "CAPTURE_LEVEL_LABEL_RECONSTRUCTION_FEASIBLE_L1; PACKET_AND_FLOW_LEVEL_LABEL_RECONSTRUCTION_NOT_DEFENSIBLE_WITHOUT_GUESSING — under X16 restrictions (no guessing, no order-based inference, no new extraction), only capture/file-level labels can be assigned, and they are not independently verifiable",
+  "implication_for_protoids": "Original captures cannot manufacture defensible per-flow unknown/known labels for ProtoIDS training or validation; consolidated CSV row labels remain the only traceable labels, and they are capture-granularity duplicates of the X8 CSVs",
+  "prohibited_operations_not_performed": [
+    "no packet/flow feature extraction",
+    "no flow dataset reconstruction",
+    "no per-packet or per-flow label assignment by inference",
+    "no source/report/config/checkpoint changes",
+    "no existing file deleted or overwritten"
+  ],
+  "files_modified_by_this_section": []
+}
