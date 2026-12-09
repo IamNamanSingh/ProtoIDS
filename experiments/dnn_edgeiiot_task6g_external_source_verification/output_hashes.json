@@ -1,0 +1,46 @@
+{
+  "task": "6G-X12",
+  "description": "SHA-256 integrity hashes for all Task 6G-X12 deliverables",
+  "computed_at_utc": "2026-12-07T22:00:00+00:00",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "deliverables": [
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/unavarra_source_audit.json",
+      "sha256": "c13f54554da881922fa0a0fed6eeafafa05f406fd8e0677cf15f2f40adba7d1e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/malware_traffic_analysis_capture_inventory.csv",
+      "sha256": "d4198b97fb189004e264cdc136cef684df107ad29d3035ec07ce0a4d4af8c96f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/source_independence_assessment.csv",
+      "sha256": "50f17bfd227b339c51c74d0929c5b3cc11e5e262b0fe24d5689a82189b422f5a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/pcap_compatibility_assessment.csv",
+      "sha256": "6ca126ba02c32adb19958e960858281f36cf5566f871278ea2b3f955ded9f6c9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/license_and_access_verification.csv",
+      "sha256": "6dc8132dbc18407d4b68880455c4df4a0614a23dc568241b9105902619156008"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/source_evidence_register.csv",
+      "sha256": "7ffc98819268d747eb82f6547edc23c85f20e507d6246b4a76d13e1fa715d71b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/comparative_recommendation.json",
+      "sha256": "2d564404602980dc55451cc7daa65ade7272057f8dda89e588b564ff030398b7"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/analysis_metadata.json",
+      "sha256": "a3d65e810373e3d914e866aa66834145a8df600e4eff2b7ef8f74bb282750f4c"
+    },
+    {
+      "path": "reports/task6g_external_source_verification_report.md",
+      "sha256": "8947fa44d19315bb6f3e66381727bbf81fff9adff190aa686302758e12286eda"
+    }
+  ],
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). All other 9 deliverables hashed after final writes; no deliverable was modified after hashing."
+}

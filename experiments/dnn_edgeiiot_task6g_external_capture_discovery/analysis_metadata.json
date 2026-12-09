@@ -1,0 +1,73 @@
+{
+  "task": "6G-X11",
+  "stage": "External independent attack-capture discovery and compatibility audit (public web research only)",
+  "purpose": "Identify publicly documented, independently collected network traffic datasets containing Ransomware and/or Backdoor attack captures suitable for external validation of ProtoIDS; document candidates, compare against ProtoIDS packet-level requirements, and design a future external validation protocol.",
+  "generated_at_utc": "2026-12-07T21:15:00+00:00",
+  "generated_by": "Claude Code (assistant), user-authorized bounded read-only public research",
+  "inputs": {
+    "task6g_x8_source_access_audit": "reports/task6g_pcap_stage1_source_access_audit.md",
+    "task6g_x9_report": "reports/task6g_pcap_stage2_feature_engineering_report.md",
+    "task6g_x9_closure_audit": "reports/task6g_x9_closure_audit.md",
+    "task6g_x10_report": "reports/task6g_independent_capture_feasibility_report.md",
+    "task6g_x10_capture_inventory": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/capture_inventory.csv",
+    "task6g_x10_provenance_matrix": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/source_provenance_matrix.csv",
+    "task6g_x10_independence_assessment": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/capture_independence_assessment.csv",
+    "task6g_x10_analysis_metadata": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/analysis_metadata.json"
+  },
+  "x9_feature_context": {
+    "set_a": "31 PCAP-only conservative behavioral features; 15 pass all three gates vs Heart_Rate_Normal (|Cohen's d| > 0.5, MI > 0.01 bits, exact-vector overlap < 90%); max |d| = 4.5308 (syn_rate); overlap 0.2558",
+    "set_b": "37 PCAP-expanded features incl. 6 derived rate features; 19 pass gates; 41 redundant pairs |r| > 0.90; rate-derived features show segment instability (max drift 2.27)",
+    "set_c": "UNAVAILABLE (no defensible flow<->CSV association)",
+    "required_packet_level_info": "packet lengths, packet timestamps/inter-arrival timing, source/destination direction, TCP flags, bidirectional flow construction (canonical 5-tuple key, 30 s idle timeout, 0.5 s burst gap)"
+  },
+  "decisions": {
+    "overall_verdict": "PARTIAL CANDIDATE FOUND",
+    "credible_independent_ransomware_datasets_fully_verified": 0,
+    "credible_independent_backdoor_datasets_fully_verified": 0,
+    "candidates_documented": 7,
+    "candidates_ranked": 5,
+    "candidates_excluded_not_ranked": 2,
+    "independence_scale": "I1 strong / I2 likely / I3 uncertain / I4 not independent",
+    "compatibility_scale": "HIGH / MEDIUM / LOW / INCOMPATIBLE / UNKNOWN"
+  },
+  "limitations_marked_unknown": [
+    "unavarra.es Ransomware PCAP repository unreachable (ECONNREFUSED on all attempted paths) — contents, labels, license, PCAP availability unverifiable",
+    "malware-traffic-analysis.net public excerpt lacks ransomware/backdoor labels, capture count, labeling scheme, license, checksums",
+    "IoT-23 license not specified on page",
+    "CTU-13 malware family names not visible (tables are images); complete mixed-traffic pcap restricted for privacy",
+    "913 Malicious PCAPs protocol/timing/capture-duration specifics undocumented; per-class ransomware/backdoor labels absent",
+    "brett-fitz/malware-pcap PCAP downloadability unconfirmed (empty directories reported)"
+  ],
+  "prohibited_operations_not_performed": [
+    "no download of any dataset, archive, PCAP, CSV, or external file",
+    "no authentication to websites or dataset platforms",
+    "no use of Kaggle credentials or IEEE DataPort credentials",
+    "no access to X-IIoTID",
+    "no modification of existing datasets, scripts, source code, or previous experiment artifacts",
+    "no packet extraction or feature engineering",
+    "no model training, prototype initialization, inference, threshold calibration, or test-data evaluation",
+    "no Stage 3 or another task started automatically",
+    "no exposure of credentials, tokens, cookies, or private configuration",
+    "no assumption that public availability implies permission to download or use data"
+  ],
+  "verified_input_integrity": {
+    "consolidated_csv_sha256_match": true,
+    "consolidated_csv_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "processes_457_and_316_present_and_unmodified": true,
+    "git_no_new_commit": true
+  },
+  "deliverables": [
+    "candidate_dataset_inventory.csv",
+    "independence_classification.csv",
+    "pcap_compatibility_matrix.csv",
+    "license_and_access_matrix.csv",
+    "ranked_candidate_assessment.json",
+    "external_validation_protocol.json",
+    "search_provenance.json",
+    "analysis_metadata.json",
+    "output_hashes.json"
+  ],
+  "location": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/",
+  "report": "reports/task6g_external_independent_attack_capture_discovery_report.md",
+  "stop_after_task": true
+}

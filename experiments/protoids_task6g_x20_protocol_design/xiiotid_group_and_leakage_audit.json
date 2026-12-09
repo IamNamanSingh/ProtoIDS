@@ -1,0 +1,72 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X20",
+  "role": "group_and_leakage_audit",
+  "status": "read-only_protocol_specification",
+  "derived_from": "x20_xiiotid_report.json (repo root; inspection only)",
+  "grouping_key_feasibility": {
+    "native_group_key_available": false,
+    "reason": "no IP/port/timestamp/session/capture/device identifier in the 59 predictors; IP/port/timestamp live only in the metadata table, which is excluded from model input per release policy",
+    "candidate_grouping_key_1": "predictor-vector hash (exact duplicate network/host-flow vector)",
+    "candidate_1_rows_beyond_first": 119689,
+    "candidate_1_pct_of_rows": 14.58,
+    "candidate_1_use": "co-location constraint: all rows sharing an identical 59-column predictor vector must fall in the same split (train/val/test) to avoid leaky near-duplicate across splits",
+    "candidate_grouping_key_2": "Source Row (metadata join)",
+    "candidate_2_unique": true,
+    "candidate_2_use": "session/flow coherence grouping only; requires release-policy approval because metadata is not a predictor",
+    "candidate_2_rows_covered_by_metadata_missing": 451
+  },
+  "duplicate_vector_analysis": {
+    "exact_duplicate_predictor_rows_beyond_first": 119689,
+    "exact_duplicate_pct_of_rows": 14.58,
+    "implication": "many observations are exact repeats of the same flow vector; cross-split duplication would let the model effectively see test vectors during training",
+    "required_split_control": "co-locate identical predictor vectors in one split; stratified split performed over unique predictor vectors with group weights"
+  },
+  "leakage_risks_identified": [
+    {
+      "risk": "third-party detector outputs in predictors",
+      "columns": ["anomaly_alert", "OSSEC_alert", "OSSEC_alert_level"],
+      "severity": "high",
+      "mitigation": "exclude all three from model input (see xiiotid_feature_quality_audit.csv)"
+    },
+    {
+      "risk": "constant columns",
+      "columns": ["Bad_checksum", "is_SYN_with_RST"],
+      "severity": "low",
+      "mitigation": "exclude (no information)"
+    },
+    {
+      "risk": "cross-split exact-duplicate flow vectors",
+      "columns": "all 59 predictors",
+      "severity": "high",
+      "mitigation": "co-location constraint in split construction"
+    },
+    {
+      "risk": "label-derived columns leaking class",
+      "columns": "none in predictors; class1/class2/class3 live only in labels table",
+      "severity": "none",
+      "mitigation": "n/a"
+    },
+    {
+      "risk": "identifier leakage",
+      "columns": ["Scr_IP", "Des_IP", "Scr_port", "Des_port", "Source Row"],
+      "severity": "medium",
+      "mitigation": "identifiers live only in metadata table; excluded from predictors; Source Row allowed only for grouping with policy approval"
+    },
+    {
+      "risk": "temporal leakage from Timestamps/Date",
+      "columns": "metadata only",
+      "severity": "low",
+      "mitigation": "metadata excluded from predictors; if temporal ordering is used for split construction, do so on known-only train boundary"
+    }
+  ],
+  "preprocessing_discipline_required": [
+    "scaler/standardizer fit on known-only train (never val/test/unknown)",
+    "categorical encoders fit on known-only train categories",
+    "imputation fit on known train only; same transform applied to val/test",
+    "negative-value structural artifacts handled identically across splits (documented, fit on train)",
+    "prototypes computed from known-train embeddings only",
+    "threshold calibrated on known-val min-distance only (frozen, never test-tuned)"
+  ],
+  "recommendation": "X-IIoTID has no native group key; use exact-duplicate-predictor-vector co-location within a fixed stratified train/val/test split (see xiiotid_cross_validation_protocol.json). Group-aware 5-fold CV on a semantic group (device/capture) is NOT feasible without a group key; Source-Row grouping requires release-policy approval."
+}

@@ -23,13 +23,15 @@ ProtoIDS solves this by learning **prototypes** — representative embeddings of
 Capstone Project/
 ├── README.md                      # this file
 ├── COLLABORATOR_HANDOFF.md        # detailed notes for the next developer
-├── EXPERIMENT_STATUS.md           # task-by-task completion status (5B–5P, 6A–6F, 6G, X1–X22)
+├── DNN_EDGEIIOT_DEBUGGING_GUIDE.md  # DNN-EdgeIIoT inspection/repair guide (Task 6G-X24)
+├── EXPERIMENT_STATUS.md           # task-by-task completion status (5B–5P, 6A–6F, 6G, X1–X24)
 ├── NEXT_STEPS_FOR_COLLABORATOR.md # prioritized plan for continuing development
 ├── DATASET_PROVENANCE_AND_LICENSE_STATUS.md  # dataset clearance & license status
 ├── REPRODUCIBILITY.md             # environment, dependencies, safe test commands
 ├── requirements.txt               # pinned Python dependencies
 ├── .gitignore
 ├── HANDOVER.md                    # legacy developer handoff
+├── PUBLICATION_MANIFEST.json      # Task 6G-X24 publication manifest (include/exclude + hashes)
 ├── src/
 │   ├── baselines/                 # closed-set baselines (RF, GB, MLP) + ablation
 │   ├── preprocessing/             # CICIoT2023 / Edge-IIoTset preprocessing pipelines
@@ -47,6 +49,7 @@ Capstone Project/
 ├── experiments/
 │   ├── data/                      # small preprocessed development subsets (tracked)
 │   ├── dnn_edgeiiot_*/            # DNN-EdgeIIoT task artifacts (Tasks 6A–6G)
+│   ├── dnn_edgeiiot_collaborator_handoff/  # collaborator handoff package: README, limitations, manifest
 │   ├── protoids_task6g_x17_*/     # X17 scientific readiness audit
 │   ├── protoids_task6g_x19_*/     # X19 additional dataset discovery & acquisition
 │   ├── protoids_task6g_x20_*/     # X20 dataset protocol design
@@ -79,6 +82,7 @@ See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and 
 - **Tasks 6A–6F (DNN-EdgeIIoT):** implementation, protocol design, grouping/duplicate resolution, model-readiness audit; 79/79 synthetic tests pass under `.venv_repro`.
 - **Task 6G:** baseline training (100 epochs), progress reporting, reliability improvements (checkpoint resume, loss-label validation, known-only validation accuracy).
 - **X17–X22:** scientific readiness audit, additional-dataset discovery/acquisition (X-IIoTID, UNSW-NB15), protocol design, readiness blocker resolution, final dataset clearance & provenance audit.
+- **Task 6G-X24:** collaborator handoff publication — DNN-EdgeIIoT implementation + tests + diagnostics + X-series records on dedicated branch `protoids-x24-handoff`, pushed without force.
 
 ## Current scientific findings
 
@@ -89,9 +93,11 @@ See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and 
 ## Installation
 
 ### Python version
+
 Python 3.12.x is used (`.venv_repro`: Python 3.12.4, torch 2.15.0+cpu, numpy 1.26.4, pandas 2.3.3, scikit-learn 1.9.1, joblib 1.6.0).
 
 ### Dependencies
+
 ```bash
 python -m venv .venv_repro
 . .venv_repro/Scripts/activate      # Windows (Git Bash)
@@ -122,6 +128,7 @@ These are CPU-safe and quick. Full training on the real datasets is **not** a ca
 - `reports/figures/` — SVG figures
 - `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md` — state inventory
 - `reports/github_collaborator_handoff_publication_audit.md` — this publication's audit
+- `PUBLICATION_MANIFEST.json` — Task 6G-X24 publication manifest (include/exclude lists + hashes)
 
 ## Dataset acquisition restrictions
 
@@ -132,7 +139,7 @@ These are CPU-safe and quick. Full training on the real datasets is **not** a ca
 
 ## Current project status
 
-ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22. No experiment execution (training/inference/calibration/evaluation) occurred in X22 or X23. The next developer should not start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval and dataset clearance conditions are met.
+ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22, and the collaborator handoff publication is complete through Task 6G-X24. No experiment execution (training/inference/calibration/evaluation) occurred in X22–X24. The next developer should not start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval and dataset clearance conditions are met.
 
 ### Update: X-IIoTID multiseed + ablation (Ashvin, Dec 2026)
 
@@ -165,6 +172,7 @@ line (this README's docs + the X-IIoTID work); `main`/`protoids-next` mirror it.
 
 ## Git collaboration
 
-- Current development branch: `protoids-next` (remote `origin` = https://github.com/IamNamanSingh/ProtoIDS.git)
+- Handoff publication branch: `protoids-x24-handoff` (remote `origin` = https://github.com/IamNamanSingh/ProtoIDS.git), created from clean handoff commit `a1711f9` and pushed **without force**.
+- Local `protoids-next` (`a1711f9`) was NOT pushed: remote `origin/protoids-next` was force-updated after preflight to commit `1b2c62e` containing unreviewed X-IIoTID experiment artifacts under a BLOCKED license; those changes were not merged, overwritten, or deleted.
 - Do not force-push; do not overwrite remote history; do not delete historical artifacts.
 - Ask before running long CPU experiments or starting new tasks (X23 requires explicit approval).

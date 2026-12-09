@@ -1,0 +1,119 @@
+{
+  "config_version": "6c-frozen-protocol-v1",
+  "status": "FROZEN — design-only specification (no training, no fitting)",
+  "date_frozen": "2026-12-06",
+  "dataset": {
+    "path": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "rows": 2219201,
+    "columns": 63,
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "label_column": "Attack_type",
+    "label_supervisory_column": "Attack_label",
+    "unknown_manufacturing": "class_withholding (no unknown samples exist in the file)"
+  },
+  "primary_protocol": "Protocol A",
+  "n_known_classes": 13,
+  "unknown_class_index": 13,
+  "total_model_classes": 14,
+  "known_class_names": [
+    "Normal","DDoS_UDP","DDoS_ICMP","SQL_injection","Password","Vulnerability_scanner",
+    "DDoS_TCP","DDoS_HTTP","Backdoor","Port_Scanning","XSS","Ransomware"
+  ],
+  "withheld_unknown_class_names": ["Uploading"],
+  "excluded_class_names": ["MITM","Fingerprinting"],
+  "exclusion_reason": "MITM (1,214) and Fingerprinting (1,001) are too few samples for reliable per-class prototype learning or per-family FAR estimation; excluded from both protocols",
+  "features": {
+    "input_dim": 3,
+    "feature_names": ["tcp.len","http.content_length","mqtt.hdrflags"],
+    "feature_positions": [30,12,48],
+    "selection_basis": "Task 6C Phase 1 verification against actual data (final_feature_selection.csv); 5 of Task 6B's 8 Strategy-A features are near-constant zero (>88%) and removed.",
+    "zero_fractions": {"tcp.len":0.704,"http.content_length":0.980,"mqtt.hdrflags":0.850},
+    "meaning_of_zero": {"tcp.len":"TCP segment with no payload","http.content_length":"no HTTP response body / no HTTP traffic","mqtt.hdrflags":"no MQTT control packet"},
+    "scaler": "train-only fit on known-train; frozen; transforms val/test/unknown only",
+    "categorical_features": "none (all 3 retained features are numeric flow measurements)"
+  },
+  "encoder": {
+    "architecture": "Linear(input_dim→128) → BatchNorm1d → ReLU → Dropout(0.2) → Linear(128→64) → ReLU → Linear(64→32) → L2-normalize",
+    "input_dim": 3,
+    "hidden_dims": [128,64],
+    "embedding_dim": 32,
+    "dropout": 0.2,
+    "batch_norm": true,
+    "output_normalization": "L2 (unit norm, cosine-geometry compatible)"
+  },
+  "prototype_layer": {
+    "prototypes_per_class": 3,
+    "total_prototypes": 39,
+    "prototype_shape": [39,32],
+    "unknown_class_index": 13,
+    "has_unknown_prototypes": false,
+    "initialization": "KMeans k=3 per known class on known-train L2-normalized embeddings (random_state=42); empty-class random fallback",
+    "note": "prototypes_per_class=3 is the default candidate; re-validate 1–4 in a future experiment. Prototype count derived from N_known=13 (NOT borrowed from CICIoT2023's 93)."
+  },
+  "loss": {
+    "classification": "negative scaled distance logits (−λ_scale × d) + CrossEntropy over known classes only",
+    "compactness": "mean squared distance of known samples to nearest own-class prototype",
+    "lambda_scale": 16.0,
+    "lambda_compact": 0.1,
+    "unknown_mask": "unknown-class samples excluded from supervised loss (known-mask in training loop)",
+    "validation_loss": "computed on known validation samples only"
+  },
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.001,
+    "scheduler": "ReduceLROnPlateau(monitor=val_loss, mode=min, factor=0.5, patience=10)",
+    "checkpoint_selection": "best validation loss"
+  },
+  "training": {
+    "epoch_limit": 100,
+    "early_stopping": "no improvement in best validation loss; tied to scheduler patience",
+    "random_seed": 42,
+    "batch_size": 256,
+    "shuffle_train": true,
+    "num_workers": 0,
+    "note": "epoch_limit, early-stopping patience, batch size are first-cut DNN-EdgeIIoT values; re-validate after baseline run. Threshold τ is NOT set here — calibrated separately on known-validation."
+  },
+  "threshold_calibration": {
+    "method": "90th percentile of known-validation minimum distances (nearest-prototype distance among known prototypes)",
+    "calibration_population": "known validation samples only",
+    "tau_ciciot2023_reusable": false,
+    "tau_ciciot2023_value": "0.01360210180282595 (NEVER reused — CICIoT2023-specific)",
+    "unknown_distances_used_for_calibration": false,
+    "decision_rule": "accepted_as_known iff global_min_distance < τ (strict inequality)"
+  },
+  "split": {
+    "method": "group-aware stratified (duplicate-group ID keyed); all members of a duplicate group in one partition",
+    "ratios": [0.70,0.15,0.15],
+    "seed": 42,
+    "stratify_by": "class (Attack_type)",
+    "known_train": "70% of known-class samples (group-level stratified)",
+    "known_val": "15% of known-class samples",
+    "known_test": "15% of known-class samples",
+    "unknown_train": "zero samples (withheld families excluded from training)",
+    "unknown_val": "15% of withheld-class samples",
+    "unknown_test": "15% of withheld-class samples",
+    "cross_partition_duplicate_overlap": "zero (enforced and reported)"
+  },
+  "evaluation": {
+    "positive_class": "UNKNOWN (withheld class)",
+    "krr": "FP / (FP + TN) over all known samples",
+    "far": "FN / (FN + TP) over all unknown samples",
+    "metric_suite": ["overall accuracy","known-class accuracy","macro precision/recall/F1","weighted F1","KRR","FAR","unknown precision/recall/F1","confusion matrix","per-class KRR & acceptance","AUROC","AUPRC"],
+    "threshold_independent_metrics": ["AUROC","AUPRC"],
+    "records_to_archive": ["tau value + derivation percentile + calibration population","confusion counts tn/fp/fn/tp (validation + test)","full metric suite (validation + test)","per-class metrics CSV","AUROC/AUPRC with operating points","feature set + input dimension","model config (N_known, prototypes/class, embedding dim, lambda_scale, lambda_compact, lr)","seed + split specification"]
+  },
+  "safety": {
+    "no_training": true,
+    "no_fitting": true,
+    "no_inference": true,
+    "no_split_generated": true,
+    "no_threshold_tuning_performed": true,
+    "no_source_code_modified": true,
+    "no_artifact_overwritten": true,
+    "dataset_untouched": true,
+    "ciciot23_artifacts_untouched": true,
+    "task5b_5p_artifacts_untouched": true,
+    "deliverable_types": ["markdown","json","csv"]
+  },
+  "stop_after_task_6c": true
+}

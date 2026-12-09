@@ -1,0 +1,75 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "phase6_data_provenance_and_read_only_attestation",
+  "task": "6G-X7 — Original Traffic Data Availability and Feature Recovery Feasibility Audit",
+  "audit_status": "COMPLETE — deliverables produced, stopped awaiting explicit user approval before any download or new experiment.",
+  "local_dataset": {
+    "path": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "dataset_name": "DNN-EdgeIIoT-dataset.csv (consolidated Edge-IIoTset2023 ML-ready CSV)",
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "hash_verified_before_and_after_audit": true,
+    "hash_unchanged": true,
+    "data_rows": 2219201,
+    "lines_including_header": 2219202,
+    "total_columns": 63,
+    "feature_columns": 61,
+    "label_columns": ["Attack_label", "Attack_type"],
+    "relationship_to_original_traffic": "Derived consolidated/encoded CSV; separate source from the individual attack/normal CSVs and PCAPs in the Edge-IIoTset2023 collection. Original capture material is NOT contained in this file."
+  },
+  "external_sources_researched_read_only": {
+    "github_repository": {
+      "name": "nickjeffrey/ensemble_learning",
+      "url": "https://github.com/nickjeffrey/ensemble_learning",
+      "license": "MIT",
+      "commits": 38,
+      "contents": ["Edge-IIoTset2023.ipynb", "Edge-IIoTset2023_dataset_preprocessing.md", "CIC_IOT_Dataset2023.ipynb", "CIC_IOT_Dataset2023_dataset_preprocessing.md", "README.md", "LICENSE"],
+      "raw_data_files_in_repository": false,
+      "research_method": "Public repository page read-only via WebFetch; no clone, no download."
+    },
+    "preprocessing_documentation": {
+      "url": "https://github.com/nickjeffrey/ensemble_learning/blob/main/Edge-IIoTset2023_dataset_preprocessing.md",
+      "content_used": "Dataset source (IEEE DataPort), file counts, sizes (aggregate), exact file names for attack/normal CSVs and PCAPs, location patterns.",
+      "research_method": "Read-only fetch; no modification."
+    },
+    "ieee_dataport": {
+      "url": "https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications",
+      "role": "Documented host of the original Edge-IIoTset2023 collection; NOT accessed; no download performed."
+    }
+  },
+  "new_files_written_by_this_audit": [
+    "repository_structure_audit.json",
+    "existing_csv_information_audit.json",
+    "pcap_feature_recovery_matrix.json",
+    "ransomware_data_availability.json",
+    "download_storage_estimates.json",
+    "scientific_recommendation.json",
+    "data_provenance.json",
+    "output_hashes.json",
+    "reports/task6g_original_traffic_data_feasibility_report.md"
+  ],
+  "new_files_directory": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/",
+  "reuse_of_verified_prior_artifacts": { "source": "Task 6G-X6 outputs under experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/", "items_reused": ["leakage classification (26 high / 6 moderate / 32 low risk)", "effect sizes and mutual information (Ransomware vs Normal)", "exact-vector overlap results", "candidate feature sets"], "modifications": "none — read-only reuse only" },
+  "restrictions_observed": {
+    "no_download": true,
+    "no_download_performed": true,
+    "no_modifications_to_existing_artifacts": true,
+    "no_training": true,
+    "no_inference": true,
+    "no_scaler_fitting": true,
+    "no_threshold_calibration": true,
+    "no_validation_test_unknown_access": true,
+    "no_x_iio_tid_access": true,
+    "no_partitioning": true,
+    "no_source_changes": true,
+    "no_checkpoint_load_or_eval": true,
+    "read_only": true
+  },
+  "task_5_and_6_artifacts_touched": false,
+  "hash_integrity": {
+    "dataset_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "dataset_hash_match_expected": true,
+    "deliverable_hashes_recorded_in": "output_hashes.json"
+  },
+  "download_safety": "No bytes were downloaded from IEEE DataPort or any external source. All external information above comes from read-only research of the public GitHub repository and its preprocessing documentation.",
+  "stopping_rule": "All deliverables produced and independently cross-checked. No download performed. No training, no partitioning, no scaler fitting, no threshold calibration, no test-set work. Task 6G-X7 complete; stopped awaiting explicit user approval before any download or new experiment."
+}

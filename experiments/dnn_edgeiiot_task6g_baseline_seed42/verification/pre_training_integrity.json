@@ -1,0 +1,83 @@
+{
+  "task": "Task 6G \u2014 pre-training integrity gate",
+  "generated_utc": "2026-12-06T15:07:25.294877+00:00",
+  "all_pass": true,
+  "n_passed": 14,
+  "n_failed": 0,
+  "total_checks": 14,
+  "checks": [
+    {
+      "name": "Task 6D.2 core artifact hashes match manifest",
+      "pass": true,
+      "detail": "27 artifacts verified; log-only mismatches (non-fatal): ['verification/remediation_run.log']"
+    },
+    {
+      "name": "Scaler feature order == [tcp.len, http.content_length, mqtt.hdrflags]",
+      "pass": true,
+      "detail": "got ['tcp.len', 'http.content_length', 'mqtt.hdrflags']"
+    },
+    {
+      "name": "Scaler n_samples_seen_ == 1,525,545 (known-train only)",
+      "pass": true,
+      "detail": "got 1525545"
+    },
+    {
+      "name": "Loaded joblib scaler: n_samples_seen_, feature_order, n_features_in_",
+      "pass": true,
+      "detail": "n_samples_seen_=1525545, n_features_in_=3, feature_names_in_=N/A"
+    },
+    {
+      "name": "known_train array shapes/dtypes/finiteness valid",
+      "pass": true,
+      "detail": "rows=1525545, labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    {
+      "name": "known_val array shapes/dtypes/finiteness valid",
+      "pass": true,
+      "detail": "rows=326901, labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    {
+      "name": "known_train rows == 1,525,545",
+      "pass": true,
+      "detail": "got 1,525,545"
+    },
+    {
+      "name": "known_val rows == 326,901",
+      "pass": true,
+      "detail": "got 326,901"
+    },
+    {
+      "name": "known_train labels: only 0..11, no unknown (12), no -1",
+      "pass": true,
+      "detail": "min=0, max=11, unique=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    {
+      "name": "known_train contains all 12 known classes (0..11)",
+      "pass": true,
+      "detail": "unique labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    {
+      "name": "No test array loaded by this script (known_test/unknown_test not opened)",
+      "pass": true,
+      "detail": "Only X_known_train, y_known_train, X_known_val, y_known_val are loaded"
+    },
+    {
+      "name": "Unknown validation (label 12) never passed to training path",
+      "pass": true,
+      "detail": "unknown_val arrays are not opened by this script or the training loop"
+    },
+    {
+      "name": "Model architecture matches Task 6F frozen contract",
+      "pass": true,
+      "detail": "input_dim=3, embed_dim=32, n_known=12, prototypes=36, unknown_index=12, prototype_shape=(36, 32)"
+    },
+    {
+      "name": "Prototype initialization interface enforces known-train-only labels",
+      "pass": true,
+      "detail": "_assert_known_train_only present and rejects unknown label 12"
+    }
+  ],
+  "artifact_source": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation",
+  "scaler_path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\scaler\\standard_scaler.joblib",
+  "scaler_metadata": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\scaler\\scaler_metadata.json"
+}

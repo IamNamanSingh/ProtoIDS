@@ -1,0 +1,54 @@
+{
+  "task": "6G-X20",
+  "role": "dataset_adaptation_specification",
+  "status": "read-only_protocol_specification",
+  "reference_architecture": "ProtoIDS v2-style: encoder 41->128->64->32 (BN/ReLU/Dropout 0.2), L2-normalized 32-D embedding, 3 L2 prototypes per known class, cosine distance d=1-z.p, class distance min over prototypes, logits=-16xD_c, loss CE + 0.1*compactness",
+  "input_dimension_rule": "input_dim = final leakage-safe predictor count after exclusions (dataset-specific; not assumed 41)",
+  "prototype_rule": "3 prototypes per known class; initialized from known-train embeddings (KMeans k=3 per class) per Task 5G current-init audit; empty-class random fallback",
+  "loss_rule": "cross-entropy + 0.1*compactness (reference); unknown class index 31 withheld from loss/loss-label validation",
+  "threshold_rule": "frozen threshold tau calibrated on known-val min-distance (90th percentile reference); never fit/tuned on test",
+  "metrics": {"KRR": "FP/(FP+TN) on known test samples", "FAR": "FN/(FN+TP) with unknown as positive on withheld-unknown test samples"},
+  "scaler_discipline": "StandardScaler fit on known-only train (n_samples_seen_ = known-train count); never refit on val/test/unknown",
+  "datasets": {
+    "X-IIoTID": {
+      "input_dim": 54,
+      "encoder_in": 54,
+      "encoder_out": 32,
+      "known_classes": 8,
+      "known_class_names": ["Normal", "RDOS", "Reconnaissance", "Lateral _movement", "Exfiltration", "Tampering", "C&C", "Exploitation"],
+      "withheld_unknown": "Weaponization",
+      "excluded_classes": ["crypto-ransomware"],
+      "unknown_class_index": 31,
+      "preprocessing": "categorical encoding (Protocol, Service) fit on known train; imputation fit on known train; standardization fit on known train; negative-value structural artifacts handled consistently per column",
+      "missingness_handling": "train-only imputation; columns with >=18% missingness flagged (impute train-only or drop decision at implementation)",
+      "split": "fixed stratified train/val/test with exact-duplicate-predictor-vector co-location; fixed seed; unknown present only in test",
+      "references": ["xiiotid_open_set_protocol.json", "xiiotid_cross_validation_protocol.json", "xiiotid_feature_quality_audit.csv"]
+    },
+    "UNSW-NB15": {
+      "input_dim": 34,
+      "encoder_in": 34,
+      "encoder_out": 32,
+      "known_classes": 8,
+      "known_class_names": ["Normal", "Generic", "Exploits", "Fuzzers", "Reconnaissance", "Analysis", "Backdoor", "Shellcode"],
+      "withheld_unknown": "DoS",
+      "excluded_classes": ["Worms"],
+      "unknown_class_index": 31,
+      "preprocessing": "categorical encoding (proto/service/state) fit on known train; standardization fit on known train; high-cardinality proto (133) handled with unseen-category policy",
+      "missingness_handling": "none required (0 missing in release parquet)",
+      "split": "official test closed; train cleaned (remove rows overlapping test, remove all DoS, dedupe exact); stratified val carve; unknown present only in test",
+      "references": ["unsw_open_set_protocol.json", "unsw_cross_validation_protocol.json", "unsw_overlap_investigation.json"],
+      "license_check_required": true,
+      "license_note": "mirror redistribution/re-use license not independently verified in read-only audit; confirm before non-read-only use"
+    },
+    "CICIoT23_reference": {
+      "input_dim": 41,
+      "known_classes": "per Task 5",
+      "withheld_unknown": "per Task 5",
+      "reference_val": {"KRR": 0.0856980174, "FAR": 0.0139883617, "gate": "PASS"},
+      "reference_test": {"KRR": 0.0861430116, "FAR": 0.0151014109},
+      "note": "reference only; CICIoT23 frozen; no access per standing instruction"
+    }
+  },
+  "stop_before_test_rule": "no threshold/prototype/model selection on test; test consumed exactly once per dataset",
+  "no_modification_rule": "this specification changes no source, no config, no dataset, and no historical artifact"
+}

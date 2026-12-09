@@ -1,0 +1,25 @@
+{
+  "task": "Task 6F",
+  "generated": "2026-12-05",
+  "provenance_sources": {
+    "protocol": "Task 6E verified protocol (3 features tcp.len/http.content_length/mqtt.hdrflags; 12 known classes 0-11; unknown Uploading index 12; MITM/Fingerprinting excluded -1; 36 prototypes (3/class); embedding dim 32; CE + 0.1*compactness; logits -16*D_c; scaler fit on known_train only n=1,525,545; seed 42)",
+    "data_contract": "Task 6D.2 corrected artifacts (read-only reference via config path constants only)",
+    "implementation": "New namespace src/protoids/dnn_edgeiiot (does not touch CICIoT23 src/protoids)"
+  },
+  "artifacts_created": [
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\implementation_manifest.json",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\implementation_integrity.json",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\test_results.json",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\synthetic_test_summary.md",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\configuration_snapshot.json",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\artifact_provenance.json",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\safety_audit.json",
+    "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\reports\\task6f_dnn_edgeiiot_implementation_report.md"
+  ],
+  "artifacts_touched": {
+    "real_training_checkpoint": "none created or loaded",
+    "test_arrays": "never opened (ACTIVE_PARTITIONS excludes known_test/unknown_test)",
+    "historical_task5_6a_6e_files": "none modified",
+    "ciciot23_code": "none modified"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "generated_at_utc": "2026-12-07T14:06:42.727809+00:00",
+  "idle_timeout_sec": 30.0,
+  "burst_gap_sec": 0.5,
+  "pcap_summaries": {
+    "Ransomware": {
+      "n_pkts": 11030,
+      "n_ip": 9986,
+      "n_tcp": 9691,
+      "n_udp": 100,
+      "n_nonip": 1044,
+      "n_flows": 825
+    },
+    "Backdoor": {
+      "n_pkts": 24914,
+      "n_ip": 24216,
+      "n_tcp": 24035,
+      "n_udp": 44,
+      "n_nonip": 698,
+      "n_flows": 1050
+    },
+    "Heart_Rate_Normal": {
+      "n_pkts": 170435,
+      "n_ip": 170161,
+      "n_tcp": 165006,
+      "n_udp": 5113,
+      "n_nonip": 274,
+      "n_flows": 10472
+    }
+  },
+  "total_flows": 12347,
+  "features": [
+    "flow_duration",
+    "fwd_packet_count",
+    "bwd_packet_count",
+    "fwd_byte_count",
+    "bwd_byte_count",
+    "pkt_len_mean",
+    "pkt_len_std",
+    "pkt_len_min",
+    "pkt_len_max",
+    "pkt_len_median",
+    "fwd_pkt_len_mean",
+    "bwd_pkt_len_mean",
+    "flow_iat_mean",
+    "flow_iat_std",
+    "fwd_iat_mean",
+    "bwd_iat_mean",
+    "tcp_syn_count",
+    "tcp_fin_count",
+    "tcp_rst_count",
+    "tcp_ack_count",
+    "tcp_psh_count",
+    "tcp_urg_count",
+    "syn_rate",
+    "fin_rate",
+    "rst_rate",
+    "bursts",
+    "burst_rate",
+    "periodicity",
+    "total_packets",
+    "total_bytes",
+    "fwd_bwd_pkt_ratio",
+    "fwd_bwd_byte_ratio",
+    "fwd_syn_count",
+    "fwd_fin_count",
+    "fwd_rst_count",
+    "bwd_syn_count",
+    "bwd_fin_count",
+    "bwd_rst_count",
+    "proto"
+  ]
+}

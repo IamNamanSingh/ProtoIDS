@@ -1,0 +1,53 @@
+{
+  "task": "Task 6F \u2014 synthetic test suite (Phase 8)",
+  "generated": "2026-12-05",
+  "runner": "python -m unittest discover",
+  "suite_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\tests\\dnn_edgeiiot",
+  "seed": 42,
+  "data_note": "Synthetic in-memory tensors only. No real DNN-EdgeIIoT arrays, checkpoints, or test-set files were loaded.",
+  "totals": {
+    "run": 79,
+    "passed": 79,
+    "failed": 0,
+    "errored": 0
+  },
+  "per_module": {
+    "test_model": {
+      "run": 21,
+      "passed": 21,
+      "failed": 0,
+      "errored": 0
+    },
+    "test_loss": {
+      "run": 11,
+      "passed": 11,
+      "failed": 0,
+      "errored": 0
+    },
+    "test_prototype_init": {
+      "run": 14,
+      "passed": 14,
+      "failed": 0,
+      "errored": 0
+    },
+    "test_dataset": {
+      "run": 18,
+      "passed": 18,
+      "failed": 0,
+      "errored": 0
+    },
+    "test_training": {
+      "run": 6,
+      "passed": 6,
+      "failed": 0,
+      "errored": 0
+    },
+    "test_checkpoint": {
+      "run": 9,
+      "passed": 9,
+      "failed": 0,
+      "errored": 0
+    }
+  },
+  "overall_pass": true
+}

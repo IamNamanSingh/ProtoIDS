@@ -1,0 +1,23 @@
+{
+  "task": "6G-X12",
+  "comparison_type": "Direct comparison of Source A (Navarra) and Source B (malware-traffic-analysis.net)",
+  "comparison_date_utc": "2026-12-07",
+  "overall_verdict": "CONDITIONAL CANDIDATE",
+  "verdict_rationale": "Source A (Universidad Pública de Navarra / IEEE DataPort mirror) is the only source with credible independent Ransomware PCAP-style traces, documented ransomware samples (70+), and sufficiently clear academic-use terms (CC BY 4.0). However, it is conditional because: (1) raw .pcap downloadability is unconfirmed (enumerated files are .txt and directory zips), (2) labels are at sample/directory level, not per-flow/packet, (3) all samples executed on ONE machine (capture-specific confounding), (4) IEEE DataPort login required, (5) no checksums, (6) very large files (up to 412 GB). Source B (malware-traffic-analysis.net) is reachable but documents NO ransomware PCAP captures, no labels, no capture environment — it offers nothing verifiable for this objective. Neither source is a clean VERIFIED ACQUISITION CANDIDATE; Source A is a CONDITIONAL CANDIDATE requiring explicit user approval and further verification before any acquisition.",
+  "number_of_documented_ransomware_captures_malware_traffic_analysis_net": 0,
+  "number_of_genuinely_independent_capture_sessions_established": 0,
+  "usable_pcaps_and_labels_documented": false,
+  "comparison_answers": {
+    "1_stronger_provenance": "Source A (Universidad Pública de Navarra) — institutional authors, IEEE Access paper, DOI 10.21227/qnyn-q136, IEEE DataPort mirror. Source B has no formal publication or documentation.",
+    "2_clearer_ransomware_labels": "Source A — directories named by ransomware strain, 70+ samples documented (sample/directory level, author-claimed). Source B documents no ransomware labels at all.",
+    "3_better_evidence_of_distinct_capture_sessions": "Source A — documents scenario variants (5GB versions 1-10, 10GB, NAT, W10, network speed), though all on one machine and session independence unclear. Source B documents no capture sessions.",
+    "4_clearer_pcap_availability": "Source A — IEEE DataPort lists 19 downloadable entries (though raw .pcap unconfirmed). Source B advertises no PCAP downloads on index pages.",
+    "5_more_defensible_licensing": "Source A — CC BY 4.0 explicitly stated. Source B license undocumented.",
+    "6_more_compatible_with_x9_set_a": "Source A (LOW compatibility) — if raw .pcap and per-sample flow association were confirmed, X9 Set A features could be computed; but labels are not per-flow and execution is single-machine. Source B is INCOMPATIBLE (nothing to extract from).",
+    "7_either_source_suitable_for_future_acquisition_request": "Source A is conditionally suitable — only if explicit user approval is obtained AND raw .pcap availability, per-flow label association, and single-machine confounding are verified first. Source B is not suitable."
+  },
+  "best_source": "Universidad Pública de Navarra ransomware repository (IEEE DataPort mirror, DOI 10.21227/qnyn-q136)",
+  "best_source_justification": "Only source with (a) genuine independent institutional provenance, (b) documented ransomware samples (70+ families since 2015), (c) PCAP-style traffic traces referenced, (d) clear CC BY 4.0 license. Conditional caveats must be resolved before acquisition.",
+  "recommendation": "Do not request acquisition of either source today. If the user approves a future focused verification of Source A, the next step would be to (1) confirm via IEEE DataPort whether raw .pcap files are individually downloadable, (2) confirm whether per-flow or per-packet ransomware labels can be established, and (3) assess whether single-machine execution invalidates independence claims. A positive outcome would still require explicit download approval — none is authorized now.",
+  "stop_after_task": true
+}

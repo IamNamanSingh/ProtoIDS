@@ -1,0 +1,64 @@
+{
+  "task": "6G-X21",
+  "title": "SHA-256 integrity hashes for X21 readiness-blocker-resolution deliverables",
+  "generated_at_utc": "2026-12-08T00:00:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum equivalent (Python hashlib, binary read)",
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). All 11 deliverables plus the resolution report were hashed after their final write; no deliverable or report was modified after hashing. No existing file was modified or deleted by this task. All work is read-only investigation and specification (no partition creation, training, inference, calibration, prototype initialization, feature extraction for model training, dataset merging/modification, source/config changes, CICIoT2023 access, commits/pushes). No imputer/scaler/encoder was fitted or persisted.",
+  "deliverables": [
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_missingness_investigation.json",
+      "sha256": "11cfb7e3054dcfbe75f0e988d6e3df0308646a69abc9efee62d647ea41f5547c"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_negative_value_investigation.json",
+      "sha256": "53f5e4bff9e3aa59dc7a0cbeca3e7e99328bee34b0fcb050b290018df448769a"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_duplicate_grouping_policy.json",
+      "sha256": "3b095420cf33eb1e5ae31f73bc54fa604f1acb5b6834e18333f9ecf5f21bca7d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_final_preprocessing_spec.json",
+      "sha256": "e06ed88b47618360eaaae3962a8572a02497820171447610ab97c40a2317f000"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_final_split_spec.json",
+      "sha256": "0312dd75ffff0c503e787113faed58b70466f2d2b0e7042c30138ff14a2c46a1"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_source_and_license_verification.json",
+      "sha256": "b5f593de279087f920fe5cbce843a64cd7f8844d015ea0cc8c243ae5ccc9c346"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_overlap_multiplicity_audit.json",
+      "sha256": "32f22e5a2634dc1b1cae773187d3394296f71ea7e9043ef6e396452dc5d55f38"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_duplicate_policy.json",
+      "sha256": "c8e32683a26e3c9b6e11b1a66064dcff58ccaa6fa2ba3cdf5641a3da545504f9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_final_open_set_protocol.json",
+      "sha256": "7e1a636d708e61b7bedba59a81adf9162e48be6ca69e0e3efb1723c7b983fa4d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/cross_dataset_final_compatibility.json",
+      "sha256": "78ae404bb8219bd930fe444cd0cdefdfea42d5bfae5f7063d6824d0f9790e7c5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/dataset_readiness_decision_matrix.csv",
+      "sha256": "69df22597493e85719f5077be7a7c2d342a797648753c379eaf30a1557a14928"
+    }
+  ],
+  "resolution_report": {
+    "path": "reports/task6g_x21_dataset_readiness_blocker_resolution.md",
+    "sha256": "f71642236d98a1564d5f33879cf3981a2f4b738c22a9533086f8055648e541bb"
+  },
+  "readiness_verdicts": {
+    "X-IIoTID": "READY WITH EXPLICIT LIMITATIONS",
+    "UNSW-NB15": "READY WITH EXPLICIT LIMITATIONS",
+    "CICIoT2023_reference": "READY FOR EXPERIMENT (Task 5 baseline, frozen; not part of X21 execution)"
+  },
+  "stop_condition": "STOP after X21 \u2014 await explicit user approval before any partition creation, training, inference, calibration, prototype initialization, or source/config modification."
+}

@@ -1,0 +1,41 @@
+{
+  "task": "6G-X13",
+  "source": "Universidad Pública de Navarra — IEEE DataPort (DOI 10.21227/qnyn-q136)",
+  "proposal_date_utc": "2026-12-07",
+  "verdict_conditional": "CONDITIONAL ACQUISITION",
+  "proposal_status": "Proposal only — does NOT authorize acquisition. No download performed or authorized.",
+  "acquisition_goal": "Bounded acquisition of a small, verifiable subset of Navarra ransomware trace files to assess raw PCAP/packet-level content and X9 Set A feasibility — NOT for immediate X9 validation",
+  "rationale_for_bounded_scope": "Full archive (>650 GB combined; largest single file 412.79 GB) exceeds 477 GB laptop storage. Individual file download is documented. Small example files and the W10 scenario (3.78 GB) are the only practically acquirable items.",
+  "exact_files_or_selection_criteria": [
+    "Example of DNS requests of one ransomware sample (1.08 KB)",
+    "Example of TCP connections of one ransomware sample (315 bytes)",
+    "Example of I/O operations file of one ransomware sample (34.47 MB)",
+    "output of 'tree' command of the full directory (38.51 KB)",
+    "Traces files for the 5G directory in Windows 10 scenario (3.78 GB) — ONLY if raw .pcap presence inside this zip can be confirmed without full download",
+    "Archive README.pdf (38.51 KB) if listed separately — to confirm field meanings and internal zip structure"
+  ],
+  "maximum_total_download_size": "40 GB (conservative ceiling; dominated by W10 scenario zip at 3.78 GB plus text files bundle)",
+  "maximum_individual_file_size": "8 GB (W10 scenario zip 3.78 GB with extraction headroom; excludes all files >8 GB)",
+  "minimum_distinct_ransomware_execution_sessions": "Cannot be determined from public evidence — all samples on one machine; proposal does not require multiple sessions for this bounded content review",
+  "minimum_provenance_requirements": [
+    "IEEE DataPort DOI 10.21227/qnyn-q136 landing page confirms institutional authors (UPNA), IEEE Access 2020, CC BY 4.0",
+    "File names and sizes match the public IEEE DataPort inventory",
+    "File checksums obtained at download time retained for integrity (upstream checksums not published)"
+  ],
+  "required_file_checksums": "SHA-256 computed locally at download time; retained as integrity record (no upstream checksums available to compare against)",
+  "required_license_and_attribution_confirmation": "CC BY 4.0 confirmed on IEEE DataPort page; attribution to Berrueta, Morató, Magaña, Izal (UPNA) required in any derived work",
+  "storage_budget": "40 GB download + ~80 GB extraction headroom = ~120 GB temporary disk (within 477 GB laptop capacity)",
+  "expected_extraction_strategy": "Download small zips individually; extract to temporary directory; inspect internal filenames/structure for .pcap/.pcapng; do NOT process packets or extract features",
+  "stop_conditions": [
+    "IEEE DataPort login required to download (not authorized — stop)",
+    "Any .zip internal contents reveal no .pcap/.pcapng (raw PCAP unconfirmed — stop X9 pursuit)",
+    "Download of any single file exceeds 8 GB (stop — exceeds bounded scope)",
+    "Total download exceeds 40 GB (stop — exceeds budget)",
+    "No per-file checksums available (integrity cannot be independently verified)",
+    "Any attempt to extract features, train, infer, calibrate, or evaluate (outside this task scope)",
+    "Any login, registration, or credential use (prohibited)"
+  ],
+  "acquisition_is_not_x9_validation": "True — this bounded acquisition is a content-review step only. X9 Set A validation requires packet-level data not confirmed available.",
+  "prerequisite_before_any_download": "Confirm via IEEE DataPort (with login, external to this task) that raw .pcap/.pcapng files are individually downloadable and contain packet-level fields",
+  "recommendation_if_raw_pcap_unconfirmed": "Stop pursuing this source for X9 Set A validation; recommend NOT SUITABLE"
+}

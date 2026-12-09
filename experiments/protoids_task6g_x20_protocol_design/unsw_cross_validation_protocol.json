@@ -1,0 +1,33 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X20",
+  "role": "cross_validation_protocol",
+  "status": "read-only_protocol_specification",
+  "group_aware_5fold_feasibility": {
+    "feasible": false,
+    "reason": "no native grouping key (no IP/port/timestamp/session/capture identifier in the parquet)",
+    "closest_approximation": "exact-duplicate-row co-location preserved by construction (train overlap-with-test removed before split)"
+  },
+  "recommended_split_strategy": "official test split preserved and closed; cleaned known-only train carved into stratified train/val with fixed RNG seed",
+  "split_procedure": {
+    "step1": "preserve official test (82,332 rows); closed; evaluate once",
+    "step2": "clean train: remove train rows whose exact content appears in test (48,549 rows -> 126,792 remain); remove ALL remaining DoS rows (8,319 -> 118,473 known-only train rows); dedupe exact within train -> train-unique",
+    "step3": "stratify remaining known classes (Normal minus overlap removal; Generic; Exploits; Fuzzers; Reconnaissance; Analysis; Backdoor; Shellcode) into train/val, e.g. 85/15, fixed seed",
+    "step4": "fit scaler/encoder/imputer on known train only; compute prototypes from known-train embeddings only; calibrate frozen threshold tau on known-val min-distance (90th percentile) only",
+    "step5": "evaluate once on test: known samples (78,243) for KRR + DoS unknown samples (4,089) for FAR",
+    "fixed_seed_required": true,
+    "document_split_assignments": true
+  },
+  "fold_count": "single fixed train/val from cleaned train (recommended); optional 5-fold stratified sensitivity on train-unique (descriptive only, withheld DoS excluded from every fold)",
+  "minimum_support": {
+    "smallest_known_class": "Shellcode (1,133 train)",
+    "at_5fold": ">= ~226 samples per class per fold -- adequate",
+    "excluded": "Worms (130 train / 44 test) below reliability floor -- excluded from both known and unknown roles"
+  },
+  "within_test_duplicates": "test contains 32,361 beyond-first exact duplicate rows; report both raw-test (82,332) and deduped-unique-test (49,971) metrics",
+  "discipline": [
+    "official test preserved; never used in scaling/prototype/threshold selection",
+    "zero DoS rows in train/scaler/prototype/val/threshold",
+    "stop before test set: finalize pipeline on val, then consume test exactly once"
+  ]
+}

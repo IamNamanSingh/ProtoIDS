@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-12-07T10:46:25.772713+00:00",
+  "note": "output_hashes.json excluded from its own manifest (self-reference cannot be stable)",
+  "hashes": {
+    "candidate_feature_sets.json": "e582f04428b0d9d4f6582c55e9c1ae2e0890216a2c4fe64270c901d158da062a",
+    "candidate_feature_statistics.json": "ba4a5f4a1b2ab4b89294b0b54a0c8e678c156130a435839b01b698312a08de65",
+    "data_provenance.json": "aa169550a7453b2fb6273c57eec4df86b470b98e32c69d87ec9358e5e5a245ef",
+    "feature_redundancy_results.json": "bc01b23a9175dcbcc934aff5b82b23bd23bcca565d061a6fcc468ddf394e486f",
+    "leakage_reassessment.json": "37bf405dca15cd3dbfd0b02698d55b5eaa41447b604cfea532a5dcb39877d9f3",
+    "ransomware_discrimination_results.json": "6aecfd7112d87b77ec56ef74019238921028a7209e620026d6fe90fdceabe6bf",
+    "diagnostics\\pass2_joint_statistics.json": "f3ecdbe5273190a0ac6d9b7e2789ca5b9b1350ce661c6f16d2c4d77698427bb7"
+  }
+}

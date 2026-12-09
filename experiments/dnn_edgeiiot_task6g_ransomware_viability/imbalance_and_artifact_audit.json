@@ -1,0 +1,143 @@
+{
+  "total_rows": 2219201,
+  "known_rows": 2179352,
+  "class_imbalance": {
+    "Backdoor": {
+      "count": 24862,
+      "share_of_known": 0.011408,
+      "share_of_total": 0.011203,
+      "imbalance_ratio_vs_normal": 0.015388,
+      "imbalance_ratio_vs_ransomware": 2.275698
+    },
+    "DDoS_HTTP": {
+      "count": 49911,
+      "share_of_known": 0.022902,
+      "share_of_total": 0.022491,
+      "imbalance_ratio_vs_normal": 0.030892,
+      "imbalance_ratio_vs_ransomware": 4.568513
+    },
+    "DDoS_ICMP": {
+      "count": 116436,
+      "share_of_known": 0.053427,
+      "share_of_total": 0.052468,
+      "imbalance_ratio_vs_normal": 0.072068,
+      "imbalance_ratio_vs_ransomware": 10.657757
+    },
+    "DDoS_TCP": {
+      "count": 50062,
+      "share_of_known": 0.022971,
+      "share_of_total": 0.022559,
+      "imbalance_ratio_vs_normal": 0.030986,
+      "imbalance_ratio_vs_ransomware": 4.582334
+    },
+    "DDoS_UDP": {
+      "count": 121568,
+      "share_of_known": 0.055782,
+      "share_of_total": 0.05478,
+      "imbalance_ratio_vs_normal": 0.075244,
+      "imbalance_ratio_vs_ransomware": 11.127506
+    },
+    "Normal": {
+      "count": 1615643,
+      "share_of_known": 0.741341,
+      "share_of_total": 0.728029,
+      "imbalance_ratio_vs_normal": 1.0,
+      "imbalance_ratio_vs_ransomware": 147.884943
+    },
+    "Password": {
+      "count": 50153,
+      "share_of_known": 0.023013,
+      "share_of_total": 0.0226,
+      "imbalance_ratio_vs_normal": 0.031042,
+      "imbalance_ratio_vs_ransomware": 4.590664
+    },
+    "Port_Scanning": {
+      "count": 22564,
+      "share_of_known": 0.010354,
+      "share_of_total": 0.010168,
+      "imbalance_ratio_vs_normal": 0.013966,
+      "imbalance_ratio_vs_ransomware": 2.065355
+    },
+    "Ransomware": {
+      "count": 10925,
+      "share_of_known": 0.005013,
+      "share_of_total": 0.004923,
+      "imbalance_ratio_vs_normal": 0.006762,
+      "imbalance_ratio_vs_ransomware": 1.0
+    },
+    "SQL_injection": {
+      "count": 51203,
+      "share_of_known": 0.023495,
+      "share_of_total": 0.023073,
+      "imbalance_ratio_vs_normal": 0.031692,
+      "imbalance_ratio_vs_ransomware": 4.686773
+    },
+    "Vulnerability_scanner": {
+      "count": 50110,
+      "share_of_known": 0.022993,
+      "share_of_total": 0.02258,
+      "imbalance_ratio_vs_normal": 0.031016,
+      "imbalance_ratio_vs_ransomware": 4.586728
+    },
+    "XSS": {
+      "count": 15915,
+      "share_of_known": 0.007303,
+      "share_of_total": 0.007172,
+      "imbalance_ratio_vs_normal": 0.009851,
+      "imbalance_ratio_vs_ransomware": 1.456751
+    }
+  },
+  "ransomware_concentration": {
+    "ransomware_total_rows": 10925,
+    "ransomware_shared_by_other_class": {
+      "Backdoor": 10921,
+      "Uploading": 10860,
+      "Normal": 10348,
+      "DDoS_HTTP": 7094,
+      "Vulnerability_scanner": 6559,
+      "SQL_injection": 6524,
+      "XSS": 6504,
+      "Password": 6049,
+      "Port_Scanning": 2392,
+      "Fingerprinting": 2392,
+      "DDoS_TCP": 1806,
+      "MITM": 1234,
+      "DDoS_ICMP": 1234,
+      "DDoS_UDP": 1234
+    },
+    "ransomware_vs_normal_shared_rows": 10348,
+    "ransomware_vs_normal_shared_pct": 94.72
+  },
+  "leakage_check": {
+    "tcp.len": {
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics"
+      ]
+    },
+    "tcp.flags": {
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics"
+      ]
+    },
+    "icmp.checksum": {
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics"
+      ]
+    },
+    "tcp.connection.syn": {
+      "leakage_risk": "none",
+      "notes": [
+        "Genuine TCP/ICMP protocol measurement; no identifier, timestamp, flow ID, or collection-order proxy characteristics"
+      ]
+    }
+  },
+  "ransomware_limitation_assessment": {
+    "max_cohens_d_vs_normal": 0.0958,
+    "exact_vector_overlap_with_normal_pct": 94.72,
+    "weird_separation_is_genuine_limitation": true,
+    "explanation": "Ransomware shows negligible Cohen's d (max 0.0958) vs Normal on all four features individually, and exact-vector overlap with Normal of 94.72%. This is a genuine feature-set limitation, not an artifact of class imbalance (Ransomware has 10,925 samples \u2014 sufficient for statistical power). Additional features beyond the proposed four are needed for Ransomware separation."
+  }
+}

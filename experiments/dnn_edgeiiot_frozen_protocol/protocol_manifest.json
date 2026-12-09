@@ -1,0 +1,189 @@
+{
+  "task": "Task 6C — DNN-EdgeIIoT Frozen Open-Set Experimental Protocol",
+  "status": "COMPLETE (design and verification only)",
+  "date_completed": "2026-12-06",
+  "dataset": {
+    "path": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "rows": 2219201,
+    "columns": 63,
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "label_column": "Attack_type",
+    "label_supervisory_column": "Attack_label",
+    "unknown_samples_exist": false,
+    "unknown_manufacturing": "class_withholding"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "title": "Final feature selection",
+      "deliverable": "final_feature_selection.csv",
+      "status": "FROZEN",
+      "summary": "Verified 8 Strategy-A features against actual data; 5 near-constant zero (>88%) removed; final defensible set = 3 features (tcp.len, http.content_length, mqtt.hdrflags); input_dim = 3; smaller set preferred over forcing eight"
+    },
+    {
+      "phase": 2,
+      "title": "Known / unknown class protocols",
+      "deliverable": "known_unknown_class_protocol.csv",
+      "status": "FROZEN",
+      "summary": "Protocol A: N_known=13 (Normal + 12 attacks), Uploading withheld as single unknown, unknown_class_index=13, total=14. Protocol B: N_known=8, five families withheld, unknown_class_index=8, total=13. MITM & Fingerprinting excluded (too small). Seed 42, 70/15/15."
+    },
+    {
+      "phase": 3,
+      "title": "Duplicate grouping specification",
+      "deliverable": "duplicate_grouping_specification.md",
+      "status": "FROZEN",
+      "summary": "Deterministic hash of retained features only; no deletion; zero cross-partition duplicate-group overlap; conflicting-label duplicates flagged not relabeled"
+    },
+    {
+      "phase": 4,
+      "title": "Split specification",
+      "deliverable": "split_specification.md",
+      "status": "FROZEN",
+      "summary": "Group-aware stratified 70/15/15 of known-class samples; seed 42; unknown train-excluded, val/test only; no partition files generated"
+    },
+    {
+      "phase": 5,
+      "title": "Preprocessing specification",
+      "deliverable": "preprocessing_specification.md",
+      "status": "FROZEN",
+      "summary": "StandardScaler fit on known-train only; n_samples_seen_ guard; unknown excluded from fit; no categorical encoding; no imputation"
+    },
+    {
+      "phase": 6,
+      "title": "Model configuration",
+      "deliverable": "model_configuration.json",
+      "status": "FROZEN",
+      "summary": "input_dim=3, N_known=13, unknown index=13, prototypes/class=3 (39 total), embedding 32, encoder 3→128→64→32, Adam lr=0.001, λ_scale=16, λ_compact=0.1, τ recalibrated (90th percentile known-val), CICIoT2023 τ NOT reused"
+    },
+    {
+      "phase": 6b,
+      "title": "Evaluation specification",
+      "deliverable": "evaluation_specification.md",
+      "status": "FROZEN",
+      "summary": "UNKNOWN positive class; KRR=FP/(FP+TN), FAR=FN/(FN+TP); accuracy not primary; cross-dataset comparison descriptive only; records-to-archive list"
+    },
+    {
+      "phase": 7,
+      "title": "Leakage prevention checklist",
+      "deliverable": "leakage_prevention_checklist.md",
+      "status": "FROZEN",
+      "summary": "Pre-registered phase-gated leakage controls across data, features, unknowns, splitting, fitting, calibration, evaluation"
+    },
+    {
+      "phase": 8,
+      "title": "Manifest + main report",
+      "deliverable": "protocol_manifest.json + reports/task6c_dnn_edgeiiot_frozen_protocol.md",
+      "status": "FROZEN",
+      "summary": "This manifest and the consolidated report with exec summary, all phases, fact/decision/assumption split, BLOCKED items, PASS/FAIL verification table"
+    }
+  ],
+  "frozen_decisions": {
+    "feature_set": ["tcp.len","http.content_length","mqtt.hdrflags"],
+    "input_dim": 3,
+    "primary_protocol": "Protocol A",
+    "n_known_protocol_a": 13,
+    "unknown_class_index_protocol_a": 13,
+    "total_model_classes_protocol_a": 14,
+    "n_known_protocol_b": 8,
+    "unknown_class_index_protocol_b": 8,
+    "total_model_classes_protocol_b": 13,
+    "withheld_protocol_a": ["Uploading"],
+    "withheld_protocol_b": ["Uploading","Backdoor","Port_Scanning","XSS","Ransomware"],
+    "excluded_classes": ["MITM","Fingerprinting"],
+    "split_ratios": [0.70,0.15,0.15],
+    "split_seed": 42,
+    "prototypes_per_class": 3,
+    "embedding_dim": 32,
+    "optimizer": "Adam lr=0.001",
+    "threshold_method": "90th percentile of known-validation min distances",
+    "ciciot23_tau_reusable": false,
+    "accuracy_primary_criterion": false
+  },
+  "blocked_items": [
+    "Additional feature columns beyond the 3 retained (input_dim could be larger but requires verifying more columns — BLOCKED pending evidence)",
+    "MITM / Fingerprinting included in any protocol (too few samples for reliable prototype learning or per-family FAR — BLOCKED by exclusion rule)",
+    "Time-aware splitting (frame.time parseability/continuity unverified — BLOCKED pending verification)",
+    "Conflicting-label duplicate audit (read-only data-quality check not yet performed — BLOCKED pending execution)",
+    "num_prototypes_per_class, learning rate, lambda_compact, threshold percentile final values (require a training experiment — BLOCKED pending training approval)",
+    "Strategy B / Strategy C feature sets (depend on verifying schema/mismatch columns http.request.method, dns.qry.name.len — BLOCKED pending content verification)",
+    "Any training, fitting, splitting, threshold tuning, or inference (Task 6C is design-only — STOP after Phase 8)"
+  ],
+  "fact_vs_decision_vs_assumption": {
+    "verified_facts": [
+      "Dataset isolated bitwise-identically; SHA-256 1d3ef6c7…46cb5; 2,219,201 rows × 63 columns",
+      "15 Attack_type classes; Normal 1,615,643 (72.80%); MITM 1,214 and Fingerprinting 1,001 too small",
+      "Attack_label == 0 ⟺ Attack_type == Normal exactly; 0 consistency mismatches",
+      "0 missing / 0 infinite values in canonical form",
+      "5 of 8 Strategy-A features near-constant zero (>88%): udp.time_delta 99.9%, dns.qry.qu 99.9%, dns.retransmission 99.9%, mqtt.len 88.8%, mbtcp.len ~100%",
+      "tcp.len genuine variation (0–65,228, mean 121, 70.4% zero); http.content_length sparse HTTP-presence (98% zero); mqtt.hdrflags discrete MQTT types (85% zero, {0,16,32,48,224})",
+      "819 within-chunk + ≥807 cross-chunk duplicates (lower bound)",
+      "CICIoT2023 τ = 0.01360210180282595 is CICIoT2023-specific and not transferable",
+      "Corrected KRR = FP/(FP+TN), FAR = FN/(FN+TP) verified in test_open_set_metrics.py"
+    ],
+    "evidence_based_decisions": [
+      "3-feature final set (input_dim=3) rather than forcing 8",
+      "Protocol A primary / Protocol B stress test with frozen withheld families",
+      "Group-aware stratified 70/15/15 split, seed 42",
+      "StandardScaler fit on known-train only with n_samples_seen_ guard",
+      "UNKNOWN as positive class; KRR/FAR primary metrics",
+      "Threshold recalibrated on DNN-EdgeIIoT known-validation"
+    ],
+    "assumptions_requiring_testing": [
+      "3 features suffice for prototype discrimination across 13 known classes (representation capacity unknown until training)",
+      "epoch_limit=100, batch=256, scheduler patience appropriate for DNN-EdgeIIoT",
+      "90th-percentile τ yields acceptable val KRR/FAR (must be measured)",
+      "No conflicting-label duplicates (audit pending)",
+      "frame.time usable for time-aware splitting (unverified)"
+    ]
+  },
+  "safety_verification": {
+    "no_training_performed": true,
+    "no_fitting_performed": true,
+    "no_inference_performed": true,
+    "no_splits_generated": true,
+    "no_threshold_tuning_performed": true,
+    "no_source_code_modified": true,
+    "no_artifact_overwritten": true,
+    "dataset_sha256_unchanged": true,
+    "ciciot23_artifacts_untouched": true,
+    "task5b_5p_artifacts_untouched": true,
+    "deliverable_types": ["markdown","json","csv"],
+    "stop_after_task_6c": true,
+    "do_not_begin_task_6d_without_approval": true
+  },
+  "source_of_truth": [
+    "experiments/dnn_edgeiiot_initial_audit/dataset_schema_report.json",
+    "experiments/dnn_edgeiiot_initial_audit/class_distribution_label.csv",
+    "experiments/dnn_edgeiiot_initial_audit/class_distribution_type.csv",
+    "experiments/dnn_edgeiiot_initial_audit/feature_statistics.csv",
+    "experiments/dnn_edgeiiot_initial_audit/compatibility_assessment.md",
+    "experiments/dnn_edgeiiot_initial_audit/verification_manifest.json",
+    "reports/task6a_dnn_edgeiiot_initial_audit.md",
+    "experiments/dnn_edgeiiot_protocol_design/feature_inventory.csv",
+    "experiments/dnn_edgeiiot_protocol_design/duplicate_handling_strategy.md",
+    "experiments/dnn_edgeiiot_protocol_design/open_set_protocols.md",
+    "experiments/dnn_edgeiiot_protocol_design/split_and_leakage_prevention.md",
+    "experiments/dnn_edgeiiot_protocol_design/protoids_adaptation_design.md",
+    "experiments/dnn_edgeiiot_protocol_design/evaluation_protocol.md",
+    "experiments/dnn_edgeiiot_protocol_design/design_manifest.json",
+    "reports/task6b_dnn_edgeiiot_protocol_design.md",
+    "src/protoids/test_open_set_metrics.py",
+    "src/protoids/encoder.py",
+    "src/protoids/prototype_layer.py",
+    "src/protoids/protoids_model.py",
+    "src/protoids/training.py",
+    "src/preprocessing/edgeiiot_preprocessing.py"
+  ],
+  "deliverables": [
+    "experiments/dnn_edgeiiot_frozen_protocol/final_feature_selection.csv",
+    "experiments/dnn_edgeiiot_frozen_protocol/known_unknown_class_protocol.csv",
+    "experiments/dnn_edgeiiot_frozen_protocol/duplicate_grouping_specification.md",
+    "experiments/dnn_edgeiiot_frozen_protocol/split_specification.md",
+    "experiments/dnn_edgeiiot_frozen_protocol/preprocessing_specification.md",
+    "experiments/dnn_edgeiiot_frozen_protocol/model_configuration.json",
+    "experiments/dnn_edgeiiot_frozen_protocol/evaluation_specification.md",
+    "experiments/dnn_edgeiiot_frozen_protocol/leakage_prevention_checklist.md",
+    "experiments/dnn_edgeiiot_frozen_protocol/protocol_manifest.json",
+    "reports/task6c_dnn_edgeiiot_frozen_protocol.md"
+  ]
+}

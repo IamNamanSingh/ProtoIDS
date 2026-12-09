@@ -1,0 +1,88 @@
+{
+  "task": "6G-X16",
+  "section": "1 — Original Dataset Provenance Audit",
+  "audit_date_utc": "2026-12-07T23:05:00Z",
+  "auditor": "Claude Code (Task 6G-X16), strictly read-only",
+  "dataset": {
+    "name": "Edge-IIoTset2023 / DNN-EdgeIIoT",
+    "authoritative_source": "IEEE DataPort, DOI 10.21227/mbc1-1h68; cited IEEE Access paper ieeexplore.ieee.org/document/9751703",
+    "investigated_mirror": "Kaggle mirror mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot (CC BY-NC-SA 4.0), investigated under Task 6G-X8 Step 1b",
+    "documented_collection": "51 files; ~1.5 GB compressed / ~12 GB uncompressed (aggregate figures only; per-file sizes undocumented read-only)",
+    "license_note": "Kaggle mirror CC BY-NC-SA 4.0 differs from IEEE CC BY 4.0; public availability is not assumed to imply permission to download or use data",
+    "authenticity_against_ieee_original": "NOT ESTABLISHED — no upstream checksums published by Kaggle or IEEE DataPort; local SHA-256 establishes file integrity only"
+  },
+  "consolidated_csv": {
+    "path": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "status": "isolated bitwise-identical copy; never modified by this task (hash re-verified preflight)",
+    "rows": 2219201,
+    "columns": 63,
+    "size_bytes": 1217413981,
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "schema": "61 feature columns + Attack_label (binary 0/1) + Attack_type (15 classes); 11 object columns including frame.time, ip.src_host, ip.dst_host, arp.*, tcp.options/payload, mqtt.*",
+    "attack_type_distribution": {
+      "Normal": 1615643,
+      "DDoS_UDP": 121568,
+      "DDoS_ICMP": 116436,
+      "SQL_injection": 51203,
+      "Password": 50153,
+      "Vulnerability_scanner": 50110,
+      "DDoS_TCP": 50062,
+      "DDoS_HTTP": 49911,
+      "Uploading": 37634,
+      "Backdoor": 24862,
+      "Port_Scanning": 22564,
+      "XSS": 15915,
+      "Ransomware": 10925,
+      "MITM": 1214,
+      "Fingerprinting": 1001
+    },
+    "label_granularity": "row-level (Attack_label / Attack_type per CSV row); ransomware rows 10,925 == X8 Ransomware_attack.csv rows 10,925; backdoor rows 24,862 == X8 Backdoor_attack.csv rows 24,862",
+    "protoids_compatibility_reuse": "Task 6A: 35 identifier/leakage columns, 33 constant/near-constant features, <=12 informative non-leakage features vs 41 required for ProtoIDS — NOT directly compatible with the ProtoIDS schema"
+  },
+  "x8_authorized_subset": {
+    "task": "6G-X8 Stage 1 (previously authorized, individual per-file download from Kaggle mirror; full archive NOT downloaded)",
+    "files": 6,
+    "location": "datasets/DNN-EdgeIIoT-original-pcap-stage1/Edge-IIoTset dataset/",
+    "license": "CC BY-NC-SA 4.0 (Kaggle mirror)",
+    "total_extracted_bytes": 100427883,
+    "integrity_status": "ALL_SIX_VERIFIED_AGAINST_DOWNLOAD_MANIFEST_SHA256_AND_SIZE",
+    "upstream_checksums": "none published by Kaggle or IEEE DataPort; local SHA-256 establishes integrity only, not authenticity against IEEE DataPort original",
+    "files": {
+      "Ransomware_attack.csv": "7,592,169 bytes, 10,925 rows, Attack_label=1, Attack_type=Ransomware",
+      "Ransomware attack.pcap": "2,842,688 bytes, 11,030 packets, 2021-12-02 15:02:08Z -> 2021-12-03 23:24:38Z (~32.4 h span, ~30.1 h max inter-packet gap = capture discontinuity)",
+      "Backdoor_attack.csv": "17,889,603 bytes, 24,862 rows, Attack_label=1, Attack_type=Backdoor",
+      "Backdoor_attack.pcap": "6,694,092 bytes, 24,914 packets, 2021-12-05 16:58:23Z -> 20:07:01Z (~3.15 h)",
+      "Heart_Rate.csv": "52,569,102 bytes, 165,319 rows, Attack_label=0, Attack_type=Normal",
+      "Heart_Rate.pcap": "12,840,229 bytes, 170,435 packets, 2021-12-28 01:39:40Z -> 02:10:17Z (~30.6 min)"
+    }
+  },
+  "original_file_inventory_researched_read_only": {
+    "ransomware_pair": ["Ransomware_attack.csv", "Ransomware attack.pcap"],
+    "backdoor_pair": ["Backdoor_attack.csv", "Backdoor_attack.pcap"],
+    "normal_sensors_documented": ["Distance", "Flame_Sensor", "Heart_Rate", "IR_Receiver", "Modbus", "phValue", "Soil_Moisture", "Sound_Sensor", "Temperature_and_Humidity", "Water_Level"],
+    "normal_sensors_locally_available_X8": ["Heart_Rate only"],
+    "normal_pcap_filenames_undocumented_read_only": ["phValue", "Sound_Sensor", "Temperature_and_Humidity", "Water_Level — exact PCAP filenames not IEEE-documented; mirror-inferred only"],
+    "other_attacks_documented": ["DDoS (HTTP/ICMP/TCP SYN/UDP Flood)", "MITM (ARP spoofing + DNS)", "OS Fingerprinting", "Password", "Port Scanning", "SQL injection", "Uploading", "Vulnerability scanner", "XSS"]
+  },
+  "timestamp_binding": {
+    "csv_frame_time": "time-of-day only (00:00:01 -> 23:59:59 per X8 Stage 1-B), not a capture-window timestamp",
+    "pcap_capture_windows": {
+      "Ransomware": "2021-12-02 15:02:08Z -> 2021-12-03 23:24:38Z (~32.4 h span; max gap 108,365.69 s ~30.1 h = discontinuity; traffic not continuous)",
+      "Backdoor": "2021-12-05 16:58:23Z -> 20:07:01Z (~3.15 h, continuous within window)",
+      "Heart_Rate": "2021-12-28 01:39:40Z -> 02:10:17Z same day (~30.6 min, max gap 80.98 s, continuous)"
+    },
+    "implication": "CSV rows cannot be bound 1:1 to PCAP packets by time"
+  },
+  "provenance_verdict": "ORIGINAL_DATASET_PARTIALLY_PROVENABLE — X8 six files inventoried and hash-verified locally; consolidated CSV hash-verified; no upstream checksums exist; per-file authenticity vs IEEE DataPort original not established; labels available only at capture/file level in original artifacts; no packet-level or flow-level labels exist in any X8 artifact",
+  "restrictions_observed": [
+    "no downloads in this task",
+    "no login to IEEE DataPort / Kaggle; no credentials used",
+    "no packet/flow feature extraction by X16 (existing X8/X9 results cited read-only only)",
+    "no flow dataset reconstruction",
+    "no modifications to original CSVs/PCAPs/consolidated CSV",
+    "no source/report/config/checkpoint changes",
+    "no X-IIoTID access",
+    "no existing file deleted or overwritten"
+  ],
+  "files_modified_by_this_section": []
+}

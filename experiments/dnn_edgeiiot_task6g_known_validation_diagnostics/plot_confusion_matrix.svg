@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="704">
+<text x="322" y="30" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Confusion matrix (known validation)</text>
+<rect x="70" y="70" width="42" height="42" fill="rgb(253,193,133)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="96.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">1113</text>
+<rect x="112" y="70" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="133.0" y="96.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">40</text>
+<rect x="154" y="70" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="70" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="96.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">17</text>
+<rect x="238" y="70" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="70" width="42" height="42" fill="rgb(252,192,132)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="96.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">2278</text>
+<rect x="322" y="70" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="70" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="70" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="70" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="96.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">274</text>
+<rect x="490" y="70" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="511.0" y="96.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">7</text>
+<rect x="532" y="70" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="112" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">135</text>
+<rect x="112" y="112" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="133.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">595</text>
+<rect x="154" y="112" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="112" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">5</text>
+<rect x="238" y="112" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="112" width="42" height="42" fill="rgb(247,187,127)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">6703</text>
+<rect x="322" y="112" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="112" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="112" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="112" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">8</text>
+<rect x="490" y="112" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="511.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">4</text>
+<rect x="532" y="112" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="553.0" y="138.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">37</text>
+<rect x="70" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="112" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="238" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="154" width="42" height="42" fill="rgb(236,176,116)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="180.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">17465</text>
+<rect x="322" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="490" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="532" y="154" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="112" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="196" width="42" height="42" fill="rgb(250,190,130)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="222.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">4381</text>
+<rect x="238" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="196" width="42" height="42" fill="rgb(251,191,131)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="222.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">3128</text>
+<rect x="322" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="490" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="532" y="196" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="112" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="238" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="238" width="42" height="42" fill="rgb(235,175,115)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="264.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">18235</text>
+<rect x="322" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="490" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="532" y="238" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="280" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="306.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">494</text>
+<rect x="112" y="280" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="133.0" y="306.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">111</text>
+<rect x="154" y="280" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="280" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="306.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">279</text>
+<rect x="238" y="280" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="280" width="42" height="42" fill="rgb(0,0,0)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="306.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="white">241143</text>
+<rect x="322" y="280" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="280" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="280" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="280" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="306.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">241</text>
+<rect x="490" y="280" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="511.0" y="306.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">78</text>
+<rect x="532" y="280" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="322" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="348.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">308</text>
+<rect x="112" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="322" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="348.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">178</text>
+<rect x="238" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="322" width="42" height="42" fill="rgb(248,188,128)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="348.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">6506</text>
+<rect x="322" y="322" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="343.0" y="348.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">367</text>
+<rect x="364" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="490" y="322" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="511.0" y="348.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">164</text>
+<rect x="532" y="322" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="112" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="238" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="364" width="42" height="42" fill="rgb(251,191,131)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="390.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">3385</text>
+<rect x="322" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="490" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="532" y="364" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="406" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="432.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">84</text>
+<rect x="112" y="406" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="133.0" y="432.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">1</text>
+<rect x="154" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="238" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="406" width="42" height="42" fill="rgb(253,193,133)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="432.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">949</text>
+<rect x="322" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="406" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="432.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">604</text>
+<rect x="490" y="406" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="511.0" y="432.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">1</text>
+<rect x="532" y="406" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="448" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="474.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">409</text>
+<rect x="112" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="238" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="448" width="42" height="42" fill="rgb(248,188,128)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="474.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">6479</text>
+<rect x="322" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="448" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="474.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">792</text>
+<rect x="490" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="532" y="448" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="70" y="490" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="91.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">76</text>
+<rect x="112" y="490" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="133.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">41</text>
+<rect x="154" y="490" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="490" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">69</text>
+<rect x="238" y="490" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="490" width="42" height="42" fill="rgb(253,193,133)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">1270</text>
+<rect x="322" y="490" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="343.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">8</text>
+<rect x="364" y="490" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="490" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="490" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">4</text>
+<rect x="490" y="490" width="42" height="42" fill="rgb(248,188,128)" stroke="black" stroke-width="0.5"/>
+<text x="511.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">6005</text>
+<rect x="532" y="490" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="553.0" y="516.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">43</text>
+<rect x="70" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="112" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="154" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="196" y="532" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="217.0" y="558.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">198</text>
+<rect x="238" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="280" y="532" width="42" height="42" fill="rgb(252,192,132)" stroke="black" stroke-width="0.5"/>
+<text x="301.0" y="558.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">2021</text>
+<rect x="322" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="364" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="406" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="448" y="532" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="469.0" y="558.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">1</text>
+<rect x="490" y="532" width="42" height="42" fill="rgb(255,195,135)" stroke="black" stroke-width="0.5"/>
+<rect x="532" y="532" width="42" height="42" fill="rgb(254,194,134)" stroke="black" stroke-width="0.5"/>
+<text x="553.0" y="558.0" font-family="sans-serif" font-size="10" text-anchor="middle" fill="black">167</text>
+<text x="91.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 91.0,596)">Backdoor</text>
+<text x="62" y="95.0" font-family="sans-serif" font-size="10" text-anchor="end">Backdoor</text>
+<text x="133.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 133.0,596)">DDoS_HTTP</text>
+<text x="62" y="137.0" font-family="sans-serif" font-size="10" text-anchor="end">DDoS_HTTP</text>
+<text x="175.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 175.0,596)">DDoS_ICMP</text>
+<text x="62" y="179.0" font-family="sans-serif" font-size="10" text-anchor="end">DDoS_ICMP</text>
+<text x="217.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 217.0,596)">DDoS_TCP</text>
+<text x="62" y="221.0" font-family="sans-serif" font-size="10" text-anchor="end">DDoS_TCP</text>
+<text x="259.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 259.0,596)">DDoS_UDP</text>
+<text x="62" y="263.0" font-family="sans-serif" font-size="10" text-anchor="end">DDoS_UDP</text>
+<text x="301.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 301.0,596)">Normal</text>
+<text x="62" y="305.0" font-family="sans-serif" font-size="10" text-anchor="end">Normal</text>
+<text x="343.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 343.0,596)">Password</text>
+<text x="62" y="347.0" font-family="sans-serif" font-size="10" text-anchor="end">Password</text>
+<text x="385.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 385.0,596)">Port_Scanning</text>
+<text x="62" y="389.0" font-family="sans-serif" font-size="10" text-anchor="end">Port_Scanning</text>
+<text x="427.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 427.0,596)">Ransomware</text>
+<text x="62" y="431.0" font-family="sans-serif" font-size="10" text-anchor="end">Ransomware</text>
+<text x="469.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 469.0,596)">SQL_injection</text>
+<text x="62" y="473.0" font-family="sans-serif" font-size="10" text-anchor="end">SQL_injection</text>
+<text x="511.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 511.0,596)">Vulnerability_scanner</text>
+<text x="62" y="515.0" font-family="sans-serif" font-size="10" text-anchor="end">Vulnerability_scanner</text>
+<text x="553.0" y="596" font-family="sans-serif" font-size="10" text-anchor="middle" transform="rotate(-45 553.0,596)">XSS</text>
+<text x="62" y="557.0" font-family="sans-serif" font-size="10" text-anchor="end">XSS</text>
+<text x="70" y="35" font-family="sans-serif" font-size="12" font-weight="bold">True</text>
+<text x="544" y="729" font-family="sans-serif" font-size="12" font-weight="bold">Pred</text>
+</svg>

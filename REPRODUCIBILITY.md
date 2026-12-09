@@ -1,6 +1,6 @@
 # Reproducibility — ProtoIDS
 
-**Environment, dependencies, and safe execution instructions.** Authoritative setup reference for continuing development on `protoids-next`.
+**Environment, dependencies, and safe execution instructions.** Authoritative setup reference for continuing development on `protoids-x24-handoff` (Task 6G-X24 handoff publication branch).
 
 ---
 

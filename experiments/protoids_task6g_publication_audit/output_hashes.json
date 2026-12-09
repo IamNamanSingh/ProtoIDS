@@ -1,0 +1,42 @@
+{
+  "task": "6G-X18",
+  "title": "SHA-256 integrity hashes for Task 6G-X18 deliverables",
+  "generated_at_utc": "2026-12-08T00:30:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). The X18 audit report hash was added after its final write. No deliverable was modified after hashing. No existing file was modified or deleted by this task.",
+  "deliverables": [
+    {
+      "path": "experiments/protoids_task6g_publication_audit/claim_correction_log.csv",
+      "sha256": "4d1783ee5e3f786ff6f5f0adfc0e7eab45ca88bada53626505c0dfbe2f8afbd8"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/metric_verification.csv",
+      "sha256": "30dfa98a7de08d9960c311f7ba202154e50124300e45f81049afc5ba1fa97673"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/citation_audit.csv",
+      "sha256": "ed3a19b7b515b1c88abc9bb672573d52364a573b7bd2dbc8d4406e0eb014dc49"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/figure_table_consistency.csv",
+      "sha256": "c2250f245295b5f7d142e6ed8335a4eed239a69597e400ccc71ec036685f7ee3"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/document_integrity.json",
+      "sha256": "4285de88bf3e8a1e272df9a1eb2f8a02026acb0a61425c92528f81104490a89a"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/preservation_audit.json",
+      "sha256": "fe044ccf9b217b4f9708bd7710537ef983ef0cfb6aa48ccd2bc0dbe9a86f8c0b"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/publication_readiness_checklist.csv",
+      "sha256": "5969491f254a829f55e374473585847f7c693b44caaa01ce0140f1c1ec598ede"
+    },
+    {
+      "path": "reports/task6g_x18_final_capstone_report_publication_audit.md",
+      "sha256": "398e3aad6f6f7335ada6ab11ca09087332cb1ecfd760c7f10bc95bb70c07f677"
+    }
+  ]
+}

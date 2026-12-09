@@ -1,0 +1,2273 @@
+{
+  "publication": "Task 6G-X24 collaborator handoff",
+  "repository": "https://github.com/IamNamanSingh/ProtoIDS.git",
+  "branch": "protoids-x24-handoff",
+  "generated_at_utc": "2026-12-09T00:00:00Z",
+  "published_file_count": 439,
+  "published_files": [
+    {
+      "path": "COLLABORATOR_HANDOFF.md",
+      "size_bytes": 10155,
+      "sha256": "f7602196b8571f3ff5666d034b6f3159e7d6563d3f05f805a0499dbc7f335356"
+    },
+    {
+      "path": "DATASET_PROVENANCE_AND_LICENSE_STATUS.md",
+      "size_bytes": 9664,
+      "sha256": "ad9e2cb54e31ed14ba395b112a03ba26ca1052077d7ba589dabb4008a2beb190"
+    },
+    {
+      "path": "DNN_EDGEIIOT_DEBUGGING_GUIDE.md",
+      "size_bytes": 16750,
+      "sha256": "4c8a917ed3783178f9d9455a1cda9f63d86663b31257f62c3db00978146d5293"
+    },
+    {
+      "path": "NEXT_STEPS_FOR_COLLABORATOR.md",
+      "size_bytes": 8082,
+      "sha256": "23f6c4a09ca22c08da7c7d21e1a28b188a7203bce921af6d1d5e21b8ad4688d6"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 10615,
+      "sha256": "60864f0bb47a6a2c56e0ad8f0bd294f47254f62330893e38e4c3ca317b045d07"
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "size_bytes": 4730,
+      "sha256": "aa0f54343d504e16427c469e394a58fa820936a0f4ce5e2893ba05c35dcd250a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_collaborator_handoff/LIMITATIONS_AND_KNOWN_FAILURES.md",
+      "size_bytes": 7897,
+      "sha256": "7da0ff386b0834f509d97f3ff8d689d50bd78a5970eb19d34ef6cb76410f66e8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_collaborator_handoff/README.md",
+      "size_bytes": 6153,
+      "sha256": "c1c42d7729cc32cd6dd95453e7c6b398ba70e2256059c932c62e1492b97ecb29"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_frozen_protocol/final_feature_selection.csv",
+      "size_bytes": 4155,
+      "sha256": "7b8d3eee1aeae26329fa33a55fdf02940393eb15b79ae88f9b969e7f8b38c879"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_frozen_protocol/known_unknown_class_protocol.csv",
+      "size_bytes": 2877,
+      "sha256": "4b3701f90a0faafdce32b3c818526eaf54692a721f841aa88cf9759cfba45ed3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_grouping_provenance/hash_column_inventory.csv",
+      "size_bytes": 3368,
+      "sha256": "9c638ba5f45f437ff6b62c2061937a59e08442ad6fde09955dda38605777d032"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_grouping_resolution/class_group_coverage.csv",
+      "size_bytes": 726,
+      "sha256": "8eddeb4a0ab6e65f15e087adf0afb01d4acf2a69793dcc30b6cadafe8be7b51c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_grouping_resolution/grouping_strategy_comparison.csv",
+      "size_bytes": 1200,
+      "sha256": "234ee6c7daeedba7cedb35f6d0e06d2e1f8ea9d894c08e3cc0269ff66bfcb130"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_grouping_resolution/mixed_label_group_audit.csv",
+      "size_bytes": 960,
+      "sha256": "b85403c977ef8683e1acbb5572ed4a0d828add7d5bd4563409a0ff1b8ce3f290"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_initial_audit/class_distribution_label.csv",
+      "size_bytes": 41,
+      "sha256": "4fec14a7ff628007111cc9dc94cf1cd9639a843ce46eb60082de2416cca47878"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_initial_audit/class_distribution_type.csv",
+      "size_bytes": 284,
+      "sha256": "a8930ebfdcdcc91260595c755451b561c22e9c12753b4e93165a657fe865eb2d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_initial_audit/feature_statistics.csv",
+      "size_bytes": 25630,
+      "sha256": "65ea07d38fcc208e9c1ec5e5bd9053f57798af6bbb8788a2fb3dcb279cdd802d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/feature_inventory.csv",
+      "size_bytes": 19603,
+      "sha256": "0399d63d73422b68d6c717e5a89ef60d9ed18194b44c0d4500cf7f9b7812f852"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_verification/_phase1_attack_type_counts.csv",
+      "size_bytes": 430,
+      "sha256": "84c29f375dbe0de0b81da28863ae66e56048addbd72a32c07673b1be7b215ee0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_verification/_phase2_feature_summary.csv",
+      "size_bytes": 1790,
+      "sha256": "034675a44a7b03b9a0a02f6f40df868788984bbae3b0311561775608c7708292"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_verification/_phase2_presence_by_class.csv",
+      "size_bytes": 528,
+      "sha256": "21c95fcc4014510b015aac729aa1ddc2ae7d59f62ab34aee9eb125d2365718c0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_verification/feature_distribution_summary.csv",
+      "size_bytes": 1045,
+      "sha256": "4cc027c2a658545238d1cd39932b0bec964551dfb4a9a7435946e1e3c36b4a9e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_verification/feature_suitability_audit.csv",
+      "size_bytes": 3862,
+      "sha256": "db11a32d13b77464938f4121837cd528f363cc8aa4bbb070633dfefbccbb717f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_verification/verified_class_taxonomy.csv",
+      "size_bytes": 3308,
+      "sha256": "d45b7b5c9a13e93cc1810f80017c40a9f58f62c3298b1f2e93684808739e457a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/experiment_metadata.json",
+      "size_bytes": 2030,
+      "sha256": "a4ee7d1a187ae010df6b2666b6ca6fd3c825af30c04d35ae1bacddbe11265457"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/manifests/class_encoding.json",
+      "size_bytes": 862,
+      "sha256": "0d2a243aa9e1e2ac2f7b9f6149f0e526f3fbcb93309089f1d9eb038ce0e425c4"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/manifests/label_encoding.csv",
+      "size_bytes": 341,
+      "sha256": "67f83e8033aa056eacc7c2c46ed5f7eeb6aab81e850869fe74f4cb3411092831"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/run_task6d_partitioning.log",
+      "size_bytes": 3864,
+      "sha256": "1e1ca91092330a27037918841cc1187b18182b3836c96d2b5efd81eccedfe487"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/run_task6d_partitioning.py",
+      "size_bytes": 23755,
+      "sha256": "412fd1d93bee49ab54761fa4d7f3fa3dab3123918c2ed041e72cf152329e472d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/run_task6d_preprocessing.log",
+      "size_bytes": 2768,
+      "sha256": "4651c93aa81364c8a69ab8b30fd6f9e6250b3103bbe0f1a172da5145acd0ec06"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/run_task6d_preprocessing.py",
+      "size_bytes": 16199,
+      "sha256": "6e795e35512cfe115281e646661bf63dec704a123e657aa0f5a44c34b1ad6e1a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/splits/class_partition_counts.csv",
+      "size_bytes": 1534,
+      "sha256": "f6b7f7f5be1694456d7f49b4a8bba3bb5d515b556ab177bde33839bb6b611c9d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/splits/group_partition_manifest.csv",
+      "size_bytes": 203419083,
+      "sha256": "82afcd4fd55ae99f9ef3e0ad835294e5e44e9e9c1d14bc20bca657d6b70684ec"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/splits/row_partition_manifest.csv",
+      "size_bytes": 224651488,
+      "sha256": "cbd63b6f5d9afa41858e229e06db40e389158efa2be571fea792082cf1ed12a0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/task6d_lib.py",
+      "size_bytes": 6043,
+      "sha256": "8e6085a7ea76cabd6c542d47f183cb4fadc13f7895dddcd5611ddd10ba2a8189"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/verification/data_leakage_checks.json",
+      "size_bytes": 937,
+      "sha256": "cf9774a256d80b7dc71eac8a6155d516a4fedac251e68764ab6c42f7edc126a6"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/verification/integrity_report.json",
+      "size_bytes": 949,
+      "sha256": "3bbfc1abc5f981f09274d7a886b7f779fce6e2f7968cd7ef42b7521d4f525e31"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/verification/partition_pass2.json",
+      "size_bytes": 6082,
+      "sha256": "ec847fcafeb8a388b23e952fc112dfd4f23ff531fafd1847fa7b67d0f25e3174"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/verification/reproducibility_report.json",
+      "size_bytes": 6296,
+      "sha256": "9c7a6bb2ac19122425aa100d741a06b2b773944cfb6dafd704108afcda18a2a2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_results.json",
+      "size_bytes": 22964,
+      "sha256": "4536279fc22e69215ca949e2b5473904f59fe17f454ef7f174bbfd29199128f1"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_run.log",
+      "size_bytes": 21250,
+      "sha256": "465596b10c73d68c2f86e2024652a866737b840b66e42a03d865c99e728658bf"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_run2.stdout",
+      "size_bytes": 5520,
+      "sha256": "d7b30bd580086d04988b86df1fd385a0608f9b638bbcb458a87aa0078beb4cdb"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_run3.stdout",
+      "size_bytes": 6084,
+      "sha256": "f8fda9d83de9c452fe630f8aa8516178a008137805d8da22a34805a238951ad0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_run4.stdout",
+      "size_bytes": 6087,
+      "sha256": "aaf5f9344aae07772deae067ff55e33c7738e26144fa45788ab8bb4e863d3200"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_stdout.log",
+      "size_bytes": 1597,
+      "sha256": "a55442e868f2599315d6959d311bd4179781e6d3ae6c065802d93e51fe420129"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/audit_task6d1.py",
+      "size_bytes": 38065,
+      "sha256": "412d9e72eaa6cf51bfc6d3b830049a6b1b4f8bc9b16a8d5c9664f106b321319a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/class_partition_reconciliation.csv",
+      "size_bytes": 807,
+      "sha256": "2c6e3c242cf9205f9f9aa316af2541c57cce89656ee1d731e70ab39e9788e5e5"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/duplicate_group_integrity_audit.json",
+      "size_bytes": 3044,
+      "sha256": "d8b869d07739e6074a26ac5383449eed17117547b7f0a67fa1cfdb29bfe7865e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/feature_array_audit.json",
+      "size_bytes": 3383,
+      "sha256": "2e92914073b8a35e5f404b6761fcd6d2b9ca9563b965723a60db984cbeee0a63"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/final_audit_manifest.json",
+      "size_bytes": 9258,
+      "sha256": "8f523471afe24bd12a173e117e82862a020555b8e3bfcf515c74bfdd216c81ba"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/implementation_safety_audit.md",
+      "size_bytes": 1919,
+      "sha256": "9d9fd3f6d8a6d8fa6d9a7b6dd6af18f9684e2b4812a549bc840e1443a4f96e61"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/label_encoding_audit.json",
+      "size_bytes": 1952,
+      "sha256": "ed0885c837c52ceb19add5bf0735f26ffa7e893aa4b71097eba6b4616f91eb11"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/partition_accounting_audit.csv",
+      "size_bytes": 331,
+      "sha256": "7f85610d7912dbde4e54832fc16ebf54836533a74ba04bd8e099b11786e30ef2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/scaler_independent_verification.json",
+      "size_bytes": 2319,
+      "sha256": "d935ba17eb2021d71282c7ad792f0198bc4ca9a5b4473dc6618ee91e91360013"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d1_independent_audit/source_integrity_audit.json",
+      "size_bytes": 342,
+      "sha256": "61f7df0d58a936d4c11a53f884524b527d6fb30a2cf8a5e80c7bcf49f59a38cc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/manifests/artifact_hashes.json",
+      "size_bytes": 5012,
+      "sha256": "d455d2571104d5c542b30fd4dad65494bdda3278cb8e3f563395992eae4e2e2a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/manifests/experiment_metadata.json",
+      "size_bytes": 5027,
+      "sha256": "97a90b6975456ad3d21f51eb90e1ad42d4a13a382644c7b2b9ecb91c4a1d2418"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/manifests/original_artifacts_baseline.json",
+      "size_bytes": 6239,
+      "sha256": "2505184bccd94eff5cbe27eb4f226b7c47c04e6f42e2a96e4c69964dd57a5549"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/scripts/compare_original_vs_corrected.py",
+      "size_bytes": 5121,
+      "sha256": "30d1952b204ef68a2b49ca6c0dd910615021b772e974eb1dc5aadea7bc15d787"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/scripts/remediate_scaler.py",
+      "size_bytes": 17826,
+      "sha256": "6f20ee838d038be5de5e585f3f64653037694ad45ec953e4b50e5ce580ad654a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/scripts/root_cause_reproduction.py",
+      "size_bytes": 11690,
+      "sha256": "4da40941df9c16d1acb599219f28b86b31b2369e53e18b63c224033af8eddc27"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/scripts/verify_corrected_artifacts.py",
+      "size_bytes": 15520,
+      "sha256": "9ff491ce6368242141d741dae301b7bb9cb8be13ef591c696a1b514058336fa8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/scripts/verify_training_input.py",
+      "size_bytes": 8998,
+      "sha256": "247ab5fad77174f5fb1094b6a58c156649b1702a6b33414f58cf732dd2f3b734"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/corrected_artifact_verification.json",
+      "size_bytes": 9638,
+      "sha256": "3fba6540b5c32ab81fc0f12a52074312b42f026404d58b666f4f05015e44e74b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/data_leakage_checks.json",
+      "size_bytes": 390,
+      "sha256": "bd85811d42740d157f85b4ab71eec4db8270939ea5a20e669dd8299518e95310"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/independent_scaler_statistics.json",
+      "size_bytes": 1051,
+      "sha256": "db0e570b8fde3ce85ddc777424ea2eafe91357cd9954b1e5f3d75757615babfa"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/original_vs_corrected_comparison.json",
+      "size_bytes": 9867,
+      "sha256": "56f74cd479fed1ffee5a22576feb4e3e379f3476d8e9a3ed3ae16178d5512ed6"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/remediation_run.log",
+      "size_bytes": 1844,
+      "sha256": "a4819b8cc9fa02c26233245217c5eb1375bebcfb01537ebdb98d72b47b7452c0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/root_cause_investigation.md",
+      "size_bytes": 2971,
+      "sha256": "50597e1ba9e2bec622f6c6ea140f1022c55314ac5bc7a27aec980c261226777e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/root_cause_reproduction.json",
+      "size_bytes": 1117,
+      "sha256": "d7da5360b2ee4dae7d4fa1c45d013f4e89c92624f27bd1df95ebea19fafc0c38"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/root_cause_reproduction.log",
+      "size_bytes": 1682,
+      "sha256": "c29daef0f37704da0b2a101c53401758e1628c09c9d0cb478973d95383cc2b65"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/training_input_verification.json",
+      "size_bytes": 2185,
+      "sha256": "7c276fdac0b95b132a8db18a78a12aa519282f558b6ece1a4d7a6439e0b6c612"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/training_input_verification.md",
+      "size_bytes": 667,
+      "sha256": "a595c7ccb2e890984f85aa2d37ef04b2a33fb1f25204c08bfd36b8bc594d3fef"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/verification/verification_run.log",
+      "size_bytes": 6174,
+      "sha256": "e09bcd47d84dbba28b6104b60bb14f3db2f1afd590373e5072502ac2777b618c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/architecture_compatibility_audit.md",
+      "size_bytes": 6906,
+      "sha256": "10186596d4291b813626aec384aa4932d8f62895d545ec259007c8ffe487b4a4"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/artifact_integrity.json",
+      "size_bytes": 11576,
+      "sha256": "3be102d8108fca2b649fed60f728aff0471fc2be767f537967bb0d174c7e19d4"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/audit_manifest.json",
+      "size_bytes": 5935,
+      "sha256": "169f721331b51eda9beef518e61b06f4ce1a9f45e0ae77f37da191534df9ba6b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/model_input_contract.json",
+      "size_bytes": 3616,
+      "sha256": "0c60e91ad529f9a8e182467d0a0b17c60be6536d08211705ec661519eba2b796"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/open_set_evaluation_design.md",
+      "size_bytes": 4614,
+      "sha256": "04d3da4dbc9805fe60a6160d1e2e1ddd0b1a992cb8d077158330203cdba5399e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/partition_accounting.json",
+      "size_bytes": 5636,
+      "sha256": "9b256b0bf87ee3bea5270b200fe80e44493f2105d56596c768f0026ba75075d9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/prototype_initialization_design.md",
+      "size_bytes": 3605,
+      "sha256": "2948428c6fce1fa08161b1edcd9c610a202437d00fd44cf9b03a47dbccbf498d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/risk_register.csv",
+      "size_bytes": 6738,
+      "sha256": "23a376727fbc7fb14f8189afdbfcda74fb43612ffda3568f616f6aebf2bb752b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/task6f_implementation_blueprint.md",
+      "size_bytes": 9042,
+      "sha256": "cdfcefb62c916be1418abd8aacafa8a7f23c173dfb9147ea3df77fb954cb59f9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/training_protocol_design.md",
+      "size_bytes": 5998,
+      "sha256": "7d33a9c8898bb52e44cf8ddd7fb600e9fe89c240e2a564f7df887e713a3ea51e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/artifact_provenance.json",
+      "size_bytes": 2015,
+      "sha256": "d3432fd20430201ed24ebd4bbd5fb1c35c03ce8b0bf83502711476f70e7786fa"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/configuration_snapshot.json",
+      "size_bytes": 4071,
+      "sha256": "5de8a314459e2670366af84e5b7d8a1bb0c4d5ef3d5f66cf70e70fa1bf47dbfd"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/implementation_integrity.json",
+      "size_bytes": 2521,
+      "sha256": "a30a9ae78481f75b1ba2cd2799f2e84f228d10dc0430834bdfc6fc058b6a5503"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/implementation_manifest.json",
+      "size_bytes": 3513,
+      "sha256": "88bcff73bed1a36a332051fcaa6a7d4d8bd86c95cc462a07a9839b214622f9aa"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/safety_audit.json",
+      "size_bytes": 3452,
+      "sha256": "f6f174dac0135277428fa776c115ac9b894ccaee08427bc5d97f27a32b1c42d0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/synthetic_test_summary.md",
+      "size_bytes": 3761,
+      "sha256": "389400d8199b3f605749f910cc89e9f5684ddc852ffda30d7d5f84fea273e704"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6f_implementation/test_results.json",
+      "size_bytes": 1179,
+      "sha256": "caec7f008e87bd2fb4463641841626d33473b9a24cb867312c14d174de5c8730"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/logs/training_log.txt",
+      "size_bytes": 6345,
+      "sha256": "87146b65bc2eb2c8e48c4f911c0a3342ae6c8cbca60fd092ff6aae648bd18d8d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/logs/training_stdout.log",
+      "size_bytes": 6529,
+      "sha256": "d6bb8b0e6d29b324a3cc26260fe48ad82d2495062e5a5808d16f72d5eb727f9e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/logs/training_stdout2.log",
+      "size_bytes": 4249,
+      "sha256": "4754d9bb0539fad81e20a89a851a950f6c5514e865c9aa97ad3bdf9c5c362860"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/prototype_init/initial_prototypes.npy",
+      "size_bytes": 4736,
+      "sha256": "6e24612f4705dd6175eff32bb530543dde20d533d9d6b3adf585fc6b16f132cf"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/prototype_init/prototype_init_metadata.json",
+      "size_bytes": 684,
+      "sha256": "7d434459874b6eec12a55d7cb9a23fe97ef941977ed61eadb35bf4033676a8fe"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/scripts/post_training_verification.py",
+      "size_bytes": 16993,
+      "sha256": "09751fe1f98d77d23b0cc58557ddb4f8197e301d3b0c50dbd875376a21bcb5e3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/scripts/pre_training_integrity.py",
+      "size_bytes": 16949,
+      "sha256": "9c43cfad971b8be3688cb112f188b07b1174dece70e9fc47ea4f9c9ec6ca7119"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/scripts/test_progress_reports.py",
+      "size_bytes": 13236,
+      "sha256": "ea002e1d410927b78f615eb56929526dfabd5a53345b6c2a66650808a73aa036"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/scripts/test_training_reliability.py",
+      "size_bytes": 14460,
+      "sha256": "526fdce85c25ddcac89d6cfc734d2f1dbb700115aeff947f802144d88122ca4c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/scripts/train_baseline.py",
+      "size_bytes": 16530,
+      "sha256": "c7e066bff6429c033db68b471bdcbd0c489805b2240f30dad97a3e77c3886b51"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42/verification/pre_training_integrity.json",
+      "size_bytes": 3237,
+      "sha256": "540d3d3f94a7130b6afa767b761557119910b9577b9766431e935616aff9745b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/logs/training_log.txt",
+      "size_bytes": 5331,
+      "sha256": "f2bc2b27a9ddc2f086df952ad837bce2c8d341bb51432c908d7e85c281d7ca57"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_010_report.md",
+      "size_bytes": 739,
+      "sha256": "e8844495980da1b681c2e982a2dccc39245394f0f483f97c95bb94fa88203a4e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_020_report.md",
+      "size_bytes": 740,
+      "sha256": "6ccb8b26be2d155570cd88a8b34d6e46d03d5054cf5130a4bca792e632634ae5"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_030_report.md",
+      "size_bytes": 740,
+      "sha256": "527762cb5e4b5c200fd0edf6a0423a2fffd3daa8f57b44d579dce28d5bf006d9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_040_report.md",
+      "size_bytes": 740,
+      "sha256": "fcfd5671133fffb05ad627adfa3407642a88be76db818cdceedbbc04afe2ef90"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_050_report.md",
+      "size_bytes": 740,
+      "sha256": "c21afe05c3e51e36c62d6e734506ae1ecf2dfc0a284871938d3c4326e40fa33f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_060_report.md",
+      "size_bytes": 740,
+      "sha256": "f87e1a981d9643b10496e9394c3e59c78fc5adac0a3ea53fcddd6fc9a95b559d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_070_report.md",
+      "size_bytes": 740,
+      "sha256": "8b0322843114d4b3e95009559aee395b6782b68cd0cf32ffbfa8bf144edfeefc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_080_report.md",
+      "size_bytes": 740,
+      "sha256": "ef2553eae23b37a812b48a7a50f98ef3443c6e43a8288da7b7b9958b0e95346b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_090_report.md",
+      "size_bytes": 740,
+      "sha256": "28a63ed86ae1320ecd5475fae6266458f790d3c5403ae6e065a5d882891d1203"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/epoch_100_report.md",
+      "size_bytes": 744,
+      "sha256": "25860544f42767a23089a30273ef69b30b684761f6d8ad3b5ba289a099f2619d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/progress_reports/training_progress_summary.md",
+      "size_bytes": 1720,
+      "sha256": "76045266426b92173d850da2742d447f1edb643094fe3d6f04d8f4fc66f2a33c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/prototype_init/initial_prototypes.npy",
+      "size_bytes": 4736,
+      "sha256": "65789de374b827804c6e3b9be331aefb5188b8556016257b81abcb946508a3fc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/prototype_init/prototype_init_metadata.json",
+      "size_bytes": 684,
+      "sha256": "350511f42254982a77d9f7df7fd8f7961399b8e5e32b7039b22f9323becf0001"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/verification/output_hashes.json",
+      "size_bytes": 578,
+      "sha256": "347f20ec70ff72a86f9feac5e6ca8ea42f1bd5df080b1b06b8d820acb6cae0ec"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_baseline_seed42_rerun01/verification/training_run.json",
+      "size_bytes": 1735,
+      "sha256": "67bcc543e6af9307ee1d80534ec6049bf2f010f6dbd42b194767a2848591b5ac"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/analysis_metadata.json",
+      "size_bytes": 4906,
+      "sha256": "1c9a93788f4129713867ff132e0b4348a5147fc8459d727255569a3cf0925ccb"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/candidate_dataset_inventory.csv",
+      "size_bytes": 7934,
+      "sha256": "4bc80f31ebbb4f6cb0647c7f76d0e59e00b312473225065d2f953c8b9e93e0f8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/external_validation_protocol.json",
+      "size_bytes": 5150,
+      "sha256": "b62dbc683d95aba77395bc987d2abaff77680260344883628cf22b87e2452e2c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/independence_classification.csv",
+      "size_bytes": 2388,
+      "sha256": "dbe8c39ce884e90fb49a1b9202593dc193e888bd8d9023c2db87aa5f83eed52a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/license_and_access_matrix.csv",
+      "size_bytes": 2445,
+      "sha256": "49eaf064b82c05e7f29c6c7380e9af16d3897964943707970bf85dc2067c76fe"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/output_hashes.json",
+      "size_bytes": 2272,
+      "sha256": "33583eadd395846ca27fb3874588e5ffdb050e8ccb0337c02a0b6250fbca87e3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/pcap_compatibility_matrix.csv",
+      "size_bytes": 3553,
+      "sha256": "9085782b3d54ec0a4f126408e899bc345ec967a1eb8b9d3f4fca2c548d16a53e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/ranked_candidate_assessment.json",
+      "size_bytes": 9612,
+      "sha256": "704bba25c0e3dbcc8d519dff236958fd1cd036941f6a8d1a52ab56d812ca91cc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_capture_discovery/search_provenance.json",
+      "size_bytes": 4323,
+      "sha256": "fae4aa10b446d3eb0cd9349944d94aeee1c2f98af7bba49ff4853cd7d0fc07bc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/analysis_metadata.json",
+      "size_bytes": 5830,
+      "sha256": "a3d65e810373e3d914e866aa66834145a8df600e4eff2b7ef8f74bb282750f4c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/comparative_recommendation.json",
+      "size_bytes": 3887,
+      "sha256": "2d564404602980dc55451cc7daa65ade7272057f8dda89e588b564ff030398b7"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/license_and_access_verification.csv",
+      "size_bytes": 1298,
+      "sha256": "6dc8132dbc18407d4b68880455c4df4a0614a23dc568241b9105902619156008"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/malware_traffic_analysis_capture_inventory.csv",
+      "size_bytes": 2649,
+      "sha256": "d4198b97fb189004e264cdc136cef684df107ad29d3035ec07ce0a4d4af8c96f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/output_hashes.json",
+      "size_bytes": 2252,
+      "sha256": "a24c1dd0b392267de9ee687b6f6f6149d74e69f4cdc335cc5b9f65f9ffc2175e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/pcap_compatibility_assessment.csv",
+      "size_bytes": 1866,
+      "sha256": "6ca126ba02c32adb19958e960858281f36cf5566f871278ea2b3f955ded9f6c9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/source_evidence_register.csv",
+      "size_bytes": 4838,
+      "sha256": "7ffc98819268d747eb82f6547edc23c85f20e507d6246b4a76d13e1fa715d71b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/source_independence_assessment.csv",
+      "size_bytes": 1241,
+      "sha256": "50f17bfd227b339c51c74d0929c5b3cc11e5e262b0fe24d5689a82189b422f5a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_external_source_verification/unavarra_source_audit.json",
+      "size_bytes": 7148,
+      "sha256": "c13f54554da881922fa0a0fed6eeafafa05f406fd8e0677cf15f2f40adba7d1e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_feature_redesign/data_provenance.json",
+      "size_bytes": 591,
+      "sha256": "3110b583d59aff91751db63561e959e821b6fc2b2801e193f88eedc605a627ef"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_feature_redesign/feature_audit_results.json",
+      "size_bytes": 361163,
+      "sha256": "0c7f8d3001cf314886d24d2354c0c718bf5b31f81c610b01d86f5905c35b4c74"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_feature_redesign/fig_cohens_d.svg",
+      "size_bytes": 3817,
+      "sha256": "3a6b9b0ea8de48f85f59fb64f2111e332bbcfc451e8c7320b83adbc01d210c77"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_feature_redesign/fig_mi_ranking.svg",
+      "size_bytes": 5669,
+      "sha256": "766010758985396bcfb5f99d6b3114a3ffd81baa56a275ae4e0ce97b6c02574f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_feature_redesign/fig_variance_ranking.svg",
+      "size_bytes": 7235,
+      "sha256": "7c801f0efc5ae2dad05969ee720daebeca6d02b4f0dff9dc5d86104ac1abac17"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_feature_redesign/output_hashes.json",
+      "size_bytes": 362,
+      "sha256": "7eaa2bdf709f3fe31b0b4e16a48b8455770b36773305893335be504213b606c2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/analysis_metadata.json",
+      "size_bytes": 5090,
+      "sha256": "7b1f9d4d7925791e3cba8c8e423475d5f393c22c9f788e1d15dbf9df25f6f89d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/capture_independence_assessment.csv",
+      "size_bytes": 2752,
+      "sha256": "e030159c52710b53127017eddf1f060debd67907d7646b38b8df8ba463831c14"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/capture_inventory.csv",
+      "size_bytes": 20392,
+      "sha256": "be199dd71093bf34aa25b29335d2a49248e70c68d255e38b3f0d8f684284e35c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/output_hashes.json",
+      "size_bytes": 807,
+      "sha256": "f9faac63bbbb3d00cf91eb944342a4a95081ab67aec8f6ebcc432a5d60d65552"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/source_access_assessment.json",
+      "size_bytes": 6297,
+      "sha256": "141be0db8766f555216010f6cc5e3a510ad53e9106da1780e23304eed3913f7c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/source_provenance_matrix.csv",
+      "size_bytes": 3522,
+      "sha256": "2b168b85f09b9931b98878d55d4151733d80abb47396b748d415c612edf026e5"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/validation_protocol_design.json",
+      "size_bytes": 7687,
+      "sha256": "7f6471b9b1c4897a6b5c6095cb0ad34fb13f86040039acc1293c418adb75e741"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/class_distance_statistics.json",
+      "size_bytes": 2487,
+      "sha256": "933d2a1b885b21379a96c92026b5902d1ab635712964159269c08dbaaa7e0e12"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/confusion_matrix.csv",
+      "size_bytes": 3622,
+      "sha256": "7cda74439f46e1ed6e480eb0769648fc0c4be73495a75b73f9103f1cbabaeac7"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/data_provenance.json",
+      "size_bytes": 958,
+      "sha256": "2f3f5e17552f6e1440590772144c6cf42d9434cb9c1dfb69b79256fa756433bf"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/diagnostic_metrics.json",
+      "size_bytes": 21538,
+      "sha256": "19c35aeda47be2cccab54770e26bc8bb0f6cdb30ec06340e46a2b6e1757cd7ea"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/output_hashes.json",
+      "size_bytes": 662,
+      "sha256": "979398705f28f10c0d27f415a0e2b9a7f2c9a40d86643b6689e10e694b13138e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/per_class_metrics.csv",
+      "size_bytes": 764,
+      "sha256": "07935cd110fe4cd5c5a8bf8a365562a6c9c823b06b6964bdb2fc4714d6dffc33"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_active_prototypes.svg",
+      "size_bytes": 4645,
+      "sha256": "63311cf06d4138ab523db86bb6e7de8849e69896b66f24220bbc485dbc16d3a9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_confusion_matrix.svg",
+      "size_bytes": 23949,
+      "sha256": "45a7288672b890e0fd8a6e24bd62dce46e099bd93d4c61602c422220cb64ec2d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_f1_by_class.svg",
+      "size_bytes": 4612,
+      "sha256": "12f6dbf9493e98e270d121372df0402bab8128621e7172ab584cc390d5a01b62"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_margin_hist.svg",
+      "size_bytes": 5038,
+      "sha256": "38983743e3fed1afa2666e99dc3a1ef38c442bc7429c397717bfd3e28a5f5858"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_nearest_distance_hist.svg",
+      "size_bytes": 5015,
+      "sha256": "f6ad810b1e5ece28a373a4bad09e98fc805ffa1d8b69ac420ba5edad97e63d30"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_precision_by_class.svg",
+      "size_bytes": 4617,
+      "sha256": "67e54b7dc7bea3fe6df496b7eb7b06c07650a0052fa6f3a29b9136465a09df11"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_prototype_assignments.svg",
+      "size_bytes": 11521,
+      "sha256": "44257932a8fea5736d2e738cf1c2ba31965b86b2ea808ecd32f7283597aef730"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/plot_recall_by_class.svg",
+      "size_bytes": 4610,
+      "sha256": "25dcc8eb18a79b7e915c5e28d83f892d977241b6150acd66a8b447276f145780"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/prototype_stats.csv",
+      "size_bytes": 760,
+      "sha256": "30e8492b41cd0707ca0a25c0f1d1307178928e9b7f3568a94519065158c3c5f7"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/bounded_acquisition_proposal.json",
+      "size_bytes": 3932,
+      "sha256": "54aa952bc42131d5cd23aa520d5b76ad6ffb6e4170a274e80b6da860687ef492"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/collection_environment_assessment.csv",
+      "size_bytes": 1803,
+      "sha256": "15df14b5b58099b6c2d6685ed5d16fb5d081c7399d3a4c05f40b3c5d4870034d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/dataset_metadata_audit.json",
+      "size_bytes": 3181,
+      "sha256": "399b4d087e09ab29a69c5d2226d979fce6e94e4c4a4e9f3002903aa0cc8b1095"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/evidence_register.csv",
+      "size_bytes": 7455,
+      "sha256": "bdec688d19d87bb60af2f4feca1d8b99e6bb9a57c4e5ab0b50f6fe0ea6ea7cca"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/file_access_and_size_assessment.csv",
+      "size_bytes": 4872,
+      "sha256": "5b0c79233f70ae1979e2da161bbcc01fc52b897445b3415a8d6666d0fb18f8cc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/license_scope_assessment.json",
+      "size_bytes": 1958,
+      "sha256": "29796c4e9cf5610866768923c6e0abb0b04f8c520cd4f59046ad1421b3633df3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/output_hashes.json",
+      "size_bytes": 2890,
+      "sha256": "c28673e1a3bf6168101093000df338def7c25fdfe4e2ef26525f005eb0eb339d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/pcap_file_inventory.csv",
+      "size_bytes": 4563,
+      "sha256": "72214ee2c07e33e29742db011fb5640b2b25dcde0a6f0f388a7da35a02f4ec95"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/protoids_compatibility_assessment.json",
+      "size_bytes": 3841,
+      "sha256": "dde486c325aab846a3b7c2ebc07fab4aa4f1b83bb588d8e01c179f24ffca2b1f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/sample_capture_mapping_assessment.csv",
+      "size_bytes": 2568,
+      "sha256": "fc49ba4ec95b2450afa28a6dd991adc4b8ee93116b09f28ca76496759f9b8ae3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_navarra_acquisition_feasibility/session_independence_assessment.csv",
+      "size_bytes": 1818,
+      "sha256": "f63a29ad8eef2d16db91a3e705f55259339160220c1ca43d8acc596f1d873126"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/data_provenance.json",
+      "size_bytes": 4466,
+      "sha256": "420d0109957423422409eb26f3596100a9535b990eea27906013b71a2e251f31"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/download_storage_estimates.json",
+      "size_bytes": 5138,
+      "sha256": "4448fa5674b8e29e66bc73a63cef97e305522f14f4fe846cb8e7357ff85139eb"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/existing_csv_information_audit.json",
+      "size_bytes": 4986,
+      "sha256": "1252714d54ed7b5742a5a0c04fcf5113f3e3e2b5aa447b4a1aaa1bdf30f74b40"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/output_hashes.json",
+      "size_bytes": 2404,
+      "sha256": "7a88decca5e00defbb76a23a9f87c14083a1bf68141ee5e2d21d1c3c92af80ef"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/pcap_feature_recovery_matrix.json",
+      "size_bytes": 9344,
+      "sha256": "6b17e9a34840b5104943e08ca74e7231bed2d5cc4a57e12d6bb6db7146203e93"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/ransomware_data_availability.json",
+      "size_bytes": 5016,
+      "sha256": "9746e8677031d93f8062937e1e1b50e3b2985fab9948d46772379d51b0d3cb98"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/repository_structure_audit.json",
+      "size_bytes": 5004,
+      "sha256": "0df78cf1e4cf16e3638591466e2253ef3d6f1de2a1a8eb0f866a9a1296c55dd7"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_original_data_feasibility/scientific_recommendation.json",
+      "size_bytes": 6852,
+      "sha256": "f54a8d7ff9b5ac4dec80d2d3648137c98a70e94e9ad3356526a8f015b5b2e570"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/flow_extraction.py",
+      "size_bytes": 12277,
+      "sha256": "d5853f5459b09190470af0e1a6147d09bc163e86fdd208341043a67089d0f4b1"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/flow_extraction_meta.json",
+      "size_bytes": 1528,
+      "sha256": "cb477c5e541c06af60b479dbd252e8df8f773a6645022756a8872a0b3af7fbdc"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/output_hashes.json",
+      "size_bytes": 999,
+      "sha256": "7459d0e2f9462cd5d494ed5b64aad580c86691fd11a2efeb743d2e081a80d813"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/separability_analysis.py",
+      "size_bytes": 9721,
+      "sha256": "6e529d73c20ae767d9ccbc472d0237dab22299ac92cbad77a35f98c77c4ca1c3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/separability_results.csv",
+      "size_bytes": 4821,
+      "sha256": "7ed1754ec12c6caa4ad7a483653364c5299e9d21722734cb2b321e1dca114b1b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/separability_summary.json",
+      "size_bytes": 3605,
+      "sha256": "0dc318bff0b22377f92841fa89761f3d0a58b5544a145c1494b2f550b6c6469b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage1/stage1_flows.csv",
+      "size_bytes": 3876977,
+      "sha256": "eb153134b57b8f4d9f17eae27a2f95463ead7886cc8e72ff2081185fb238e715"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/analysis_metadata.json",
+      "size_bytes": 4876,
+      "sha256": "66d7f354f8d6e197ec1f5fa18842afa0bc90921fff0aa292c8b96fd52f2fd8ff"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/cohens_d_plot_setA.png",
+      "size_bytes": 51563,
+      "sha256": "9a0295f715307a365d87581329fae2a2df56c3881b571a5197f88e1b7d306355"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/cohens_d_plot_setB.png",
+      "size_bytes": 53511,
+      "sha256": "9f5bde78af87fc50e402c728037b4ea9fd3bac4d7ae68ce9e9bac352766fbbb0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/correlation_results.csv",
+      "size_bytes": 3799,
+      "sha256": "3fc3d7e7ec96ee01812d064b084b418f2f9807d6e7e49797be5598394a9ea87f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/distribution_summaries.json",
+      "size_bytes": 28982,
+      "sha256": "e61213fcbc9bdd3178589c02069b5a739adf3d21f61fcda76ad4227aadb1c69b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/feature_dictionary.csv",
+      "size_bytes": 9931,
+      "sha256": "82099fbaa056bea579a2622a55a4d7aad96b725e406cec4affb0d2f5b8add633"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/feature_engineering.py",
+      "size_bytes": 15542,
+      "sha256": "ab27045194570cbcfa74f8b0298f0ab1cf679320e324e1087b76c0b2b6449044"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/feature_leakage_audit.csv",
+      "size_bytes": 5533,
+      "sha256": "109b297b1642869a0d23db67b3288fd2db39fccdaae951faf17d4b3f2da303cb"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/feature_set_definitions.json",
+      "size_bytes": 6823,
+      "sha256": "2f9b02f8a1e87555a91172e7ac2f28693e4a8cea2cd1e0f3a92304b08067ed2b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/independent_reproduction.py",
+      "size_bytes": 12655,
+      "sha256": "dec84d3305480c7ddf7d9fdae737eb898450566d9fd7735838f198f452b653e1"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/independent_stage1_reproduction.json",
+      "size_bytes": 27799,
+      "sha256": "b241f2e424c6dff8abe308b9124eb9fbf288ab13a3b8fbdaa6bb5415415c497e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/output_hashes.json",
+      "size_bytes": 1520,
+      "sha256": "95c1179084e73923278e8272de62de662b511a5e8a4fefc2d0e3baa4f188487c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/overlap_plot_setA.png",
+      "size_bytes": 49654,
+      "sha256": "d986517c90d153e20fe8a97216dcf9b715870fce599d7ddd60fd56f841b4bc86"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/overlap_plot_setB.png",
+      "size_bytes": 53957,
+      "sha256": "9b0b5bd2d618480149a58eb34e5039c5c8b30a58ad93a446daed2e1e48912a93"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/segment_drift_summary.csv",
+      "size_bytes": 10489,
+      "sha256": "57a0e95b1e1498e7c7c521564b2e2387bbd43ab6dfd5f5f45098df4270c2f23e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/segment_stability_results.csv",
+      "size_bytes": 49281,
+      "sha256": "7e090e434cac770ae68db624b6b0491a4fa0ccee9c2b73dda1fec7d67dd4fcca"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/separability_audit.py",
+      "size_bytes": 18811,
+      "sha256": "47becaeee8c26bd735006631add97e12954aff0faaf25bdf26bea88be1917aa8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/separability_results.csv",
+      "size_bytes": 16166,
+      "sha256": "425794e1fab992760757e4f2fca40b213e8693d1cfa82656324e23b50b8f8b41"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/separability_summary.json",
+      "size_bytes": 15914,
+      "sha256": "332e94aac0570db68cc6f7426f99f7a466bb3e99feb4c3f425126bf177477988"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/stage2_feature_matrix.csv",
+      "size_bytes": 4457649,
+      "sha256": "d483edd297ceef12cb87313cbcb15ca1d484b7a44415c2b30e9a36f625cce097"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_pcap_stage2/write_metadata_and_hashes.py",
+      "size_bytes": 5416,
+      "sha256": "8db6bd8f80bf29a12a1b49b8417006ebb391c05991367d188031f6439eef6e3a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/candidate_feature_sets.json",
+      "size_bytes": 5735,
+      "sha256": "e582f04428b0d9d4f6582c55e9c1ae2e0890216a2c4fe64270c901d158da062a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/candidate_feature_statistics.json",
+      "size_bytes": 258445,
+      "sha256": "ba4a5f4a1b2ab4b89294b0b54a0c8e678c156130a435839b01b698312a08de65"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/data_provenance.json",
+      "size_bytes": 2993,
+      "sha256": "aa169550a7453b2fb6273c57eec4df86b470b98e32c69d87ec9358e5e5a245ef"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/diagnostics/pass2_joint_statistics.json",
+      "size_bytes": 30398,
+      "sha256": "f3ecdbe5273190a0ac6d9b7e2789ca5b9b1350ce661c6f16d2c4d77698427bb7"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/feature_redundancy_results.json",
+      "size_bytes": 20167,
+      "sha256": "bc01b23a9175dcbcc934aff5b82b23bd23bcca565d061a6fcc468ddf394e486f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/leakage_reassessment.json",
+      "size_bytes": 26552,
+      "sha256": "37bf405dca15cd3dbfd0b02698d55b5eaa41447b604cfea532a5dcb39877d9f3"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/output_hashes.json",
+      "size_bytes": 930,
+      "sha256": "94168b9008364fc524ca193349c34d48b6a6498f059f8068b933fc2c903efc40"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_feature_discovery/ransomware_discrimination_results.json",
+      "size_bytes": 7160,
+      "sha256": "6aecfd7112d87b77ec56ef74019238921028a7209e620026d6fe90fdceabe6bf"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/data_provenance.json",
+      "size_bytes": 785,
+      "sha256": "f282f6438ba038d0f84229674b0d629eb5fb59b6b2572a4b4eeea141334ccd93"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/feature_contribution_analysis.json",
+      "size_bytes": 4774,
+      "sha256": "ad528de01ec8143ae1441a2403021d3b45445fe763d038a369319f2fe687ef29"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/imbalance_and_artifact_audit.json",
+      "size_bytes": 4752,
+      "sha256": "de467a3f591b1b9a4adc7ee63573f21860af23d62f50d2ad71bd5a0d845a9583"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/joint_separability_results.json",
+      "size_bytes": 3515,
+      "sha256": "f192876d7e5463f9eb1f7a13c387d7f25c76ab6eced2e10941141460c36865a8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/output_hashes.json",
+      "size_bytes": 825,
+      "sha256": "18c50b74dcc54d1a62b5c47e93ac8a95b666a5442c39911387fed5757b873cd4"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/protocol_viability_verdict.json",
+      "size_bytes": 4303,
+      "sha256": "6e741f1781a500235a721babab36e6fcfea964351ffe701a2801a5f9d26a24c6"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_ransomware_viability/ransomware_distribution_analysis.json",
+      "size_bytes": 56685,
+      "sha256": "37f1928228ed22e2f7608629ab270f407b40068e2944ae8bf4a37fff70ee851d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/data_provenance.json",
+      "size_bytes": 1347,
+      "sha256": "946ea6802f409807eb760193f39c14e8652067130ace68c46e79f6d44068830f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/investigation_results.json",
+      "size_bytes": 44375,
+      "sha256": "6fb0be8ce3d65e40df1bf94efed3331ebb302b3d2917198be503b869cf9195cb"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/output_hashes.json",
+      "size_bytes": 877,
+      "sha256": "4139aeaf67b12e2184a873f50550e2fc2baac5d4ec5e238264dec07689238382"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/plot_f1_per_class.svg",
+      "size_bytes": 4429,
+      "sha256": "1888fecbeebcbd4c195b4c84c40d805335b8ae01c514b54f843759d9376c22e0"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/plot_train_support.svg",
+      "size_bytes": 4440,
+      "sha256": "7110e8f755f37166651272714ece03412d73d7bcf7560f273c11aa4e28e49da6"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/plot_val_support.svg",
+      "size_bytes": 4430,
+      "sha256": "688d8d936622b6afa54bf7214a3e23b2b9391635c6c1bedbd8ce8d21f9e61bb9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_set_b_validation/dataset_provenance_and_class_inventory.json",
+      "size_bytes": 4665,
+      "sha256": "8b9de6efe22102d1d66a66efabc4ab16cdf1247c09cde7174f06a2ea2987198b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_set_b_validation/feature_redundancy_analysis.json",
+      "size_bytes": 4086,
+      "sha256": "dad137c130635eae3872c4f9a8118742629c393e2999e8f24329045640f48c0f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_set_b_validation/leakage_revalidation.json",
+      "size_bytes": 3317,
+      "sha256": "eb27ec165369212615283c8133b23804e372b5879dcb72ae96b6b17b1c63590e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_set_b_validation/output_hashes.json",
+      "size_bytes": 609,
+      "sha256": "3d6a083e999fe68896d4301b6af933e127bc4403384936993d21715fca6afe94"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_set_b_validation/protocol_reconciliation.json",
+      "size_bytes": 3722,
+      "sha256": "3e1580d1fb1002f53e38fd031e39bdc8d3bd0f40ee498bb757ce9d17f37c0b09"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_set_b_validation/set_b_feature_validation.json",
+      "size_bytes": 16549,
+      "sha256": "ad62ea2d2116ed38f7c8200876959602d8ff4d58abcdd1b0fadb601c9621dea4"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/backdoor_dataset_assessment.csv",
+      "size_bytes": 4140,
+      "sha256": "27db33e33b6d0501cf72aa9f046eb8cf49c99742daeabeb74aae02da1fbb0da2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/candidate_dataset_inventory.csv",
+      "size_bytes": 9906,
+      "sha256": "6772d4ac072441a456ef40422b89c951a00df2f0fd935859f0ea6e299122c063"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/candidate_weighted_scores.json",
+      "size_bytes": 14924,
+      "sha256": "82faca75f407142909c1f88d36ae01adc306f0e9beb4385be16da5de43764190"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/collection_provenance_assessment.csv",
+      "size_bytes": 9038,
+      "sha256": "5c2d4357868083007d9fe304583070bc5a373c1e1fb5665c953d984c885b7f35"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/evidence_register.csv",
+      "size_bytes": 7751,
+      "sha256": "7172b8d25869c860b87d0b1f3ed5732674072e7bcbaec69b044e1cffc718c1d5"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/general_intrusion_dataset_assessment.csv",
+      "size_bytes": 5119,
+      "sha256": "38c2c5433e3a7875bcb0140e18ba090fd10f116c07ebdf84780c3407dd438788"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/label_reliability_assessment.csv",
+      "size_bytes": 7255,
+      "sha256": "c0445334a2eacbbe65d8ea0c385bd6b89057b872cae41a2b20bb414a20fcb25f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/license_and_access_assessment.csv",
+      "size_bytes": 5489,
+      "sha256": "6a20f4c3caafa41f754503c6be425f79f05882af4125d1613ffd9785b561223c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/packet_format_assessment.csv",
+      "size_bytes": 7748,
+      "sha256": "f832373a8bff2f8e6a6accbfe46fe590d32c282fd5158e4f49a68ba30be3a8ac"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/ransomware_dataset_assessment.csv",
+      "size_bytes": 3509,
+      "sha256": "ee00d665ba46acde7dd29c301e716a021f8bc90497f8aa4aa18a1e2dd5054e45"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/research_metadata.json",
+      "size_bytes": 3527,
+      "sha256": "691bf05393179eba1c2737ab969124583cc9c4a640c2d5a9b06dda5a3a65664a"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/session_independence_assessment.csv",
+      "size_bytes": 6223,
+      "sha256": "f0246635f6ab83e46ba939b2eb72dc087050d6cd77c5d456118276591888e010"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/storage_feasibility_assessment.csv",
+      "size_bytes": 6480,
+      "sha256": "b7641fa29098bd39857dfac306b05a53e2420c5fe5ad2aa446f77166af34158d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_task_x14_dataset_viability/x9_feature_compatibility_assessment.csv",
+      "size_bytes": 5512,
+      "sha256": "4431bf52017fa4f8db49dbfcc719f47e03f5aa9a483abcdfc5bdedc32b77c92d"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/backdoor_capture_inventory.csv",
+      "size_bytes": 9298,
+      "sha256": "cc95a0530a28620df66a7e9f2b81c5687d794b91f565041d0630790bc1544631"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/backdoor_flow_label_verification.csv",
+      "size_bytes": 5090,
+      "sha256": "6db0c9e7fc4b335c4494fe462377227c3acceb33d278503a7fbc11e364c9baa8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/bounded_acquisition_manifest.csv",
+      "size_bytes": 4018,
+      "sha256": "7548505e96b6ce69b704a901704e5e466f3496b4a0e7bf34d62ddabf55ed787e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/candidate_capture_selection.csv",
+      "size_bytes": 9396,
+      "sha256": "14770cd7e5b9107611d2e7755fb738370216133ae7917744267284d161e0e223"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/capture_independence_assessment.csv",
+      "size_bytes": 7807,
+      "sha256": "3808f9cffea5ba397cf1989dd2b2b1aa6c2ccfda38ede01f0cd7026335942ae8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/evidence_register.csv",
+      "size_bytes": 6430,
+      "sha256": "47deb052a93e7dacfedcc4e49e3d40e50084835bf8022fbf891b4e2413905867"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/license_and_provenance_assessment.json",
+      "size_bytes": 3488,
+      "sha256": "3243d38d98874ac7319fca79b39a95662d0cec3318e027ec39c91edcd943ae23"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/output_hashes.json",
+      "size_bytes": 3536,
+      "sha256": "687d50bcdeb47f7bb34727a919584c59df02e3fcf84e070d9b30893e38fa10eb"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/pcap_flow_pairing_assessment.csv",
+      "size_bytes": 9033,
+      "sha256": "be255f217a3fd56ccfcde952b546fcf83d1d55985ebddf25447d32f931e6e82c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/ransomware_capture_inventory.csv",
+      "size_bytes": 17011,
+      "sha256": "09faa99e27dda2595eeda48c1ad4bb411d411bef06d863badda37c257b7fe5b2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/ransomware_flow_label_verification.csv",
+      "size_bytes": 7889,
+      "sha256": "9e638faab210f39ddff7e261628065ee01845a2a7d5d3ce8d2a67502ff0923f2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/repository_cleanup_audit.json",
+      "size_bytes": 11520,
+      "sha256": "5cbae9983f108512c321a41714dfec4a4e2c93f638c9ca1450e9cf313b2cff4c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/research_metadata.json",
+      "size_bytes": 5506,
+      "sha256": "99fbbafc04d614d2293bfffae4cd6b42d059778f752a432bf192b408cc61a98c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/x9_set_a_compatibility.csv",
+      "size_bytes": 4471,
+      "sha256": "c6f3dd9663b0ccc3731a5c22e462d27b86207273845d1329ec1f755b0a72f6b9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/attack_scenario_label_assessment.csv",
+      "size_bytes": 2496,
+      "sha256": "5b0e6a4803e9ddf7527a48371b2b08d416e8d76453ef4772eebdfe31dbdc2b33"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/capture_session_independence.csv",
+      "size_bytes": 2536,
+      "sha256": "4a6334f50b75e35d1ed9ccc1c6ee0771afca3b313939ce94e3a3f05c5398810f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/evidence_register.csv",
+      "size_bytes": 5190,
+      "sha256": "be1e2521747a88bc0fcd5181e36669c5a639fea09fdd9f421af4b1fd5ee98d7b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/flow_label_reconstruction_feasibility.json",
+      "size_bytes": 4812,
+      "sha256": "2a761b4e52f7108ac8a198ad02bdef3d3696034a7534ddd15e6e8d02731203c6"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/normal_background_traffic_assessment.csv",
+      "size_bytes": 1409,
+      "sha256": "634adfd56181e7a6407eb4955e9ea0928e76a20ac057f957e81f450376a38d9c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/original_dataset_provenance_audit.json",
+      "size_bytes": 6095,
+      "sha256": "4116a64546648ef05e16bd71aa0e497f10cacf32f9514041b580299ad875c2ba"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/output_hashes.json",
+      "size_bytes": 3143,
+      "sha256": "2615b4acc5b96ea0a2e63ab261367f201655775f0fe2b4e3507665a9567740f8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/pcap_csv_mapping_feasibility.csv",
+      "size_bytes": 2954,
+      "sha256": "fbe107e76db3256b25bd9acf708ac6ea755820e35718bcb1395a2fb819c00555"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/research_metadata.json",
+      "size_bytes": 5104,
+      "sha256": "e9a9263430ea02cdfe0d61dafc5d65426ec2710260db54082b5dad8992630658"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/validation_design_feasibility.csv",
+      "size_bytes": 3629,
+      "sha256": "da3e0c136c478512752633be1c3393276e813f2e135ba7069e2fd8ff5d285284"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/x8_six_file_integrity_audit.csv",
+      "size_bytes": 2775,
+      "sha256": "ff3237342bbc0d830feb5229d749014884d982cb5f33b93a7a903e5cf9cd81e9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/x9_set_a_reproducibility_assessment.csv",
+      "size_bytes": 2525,
+      "sha256": "786650d58ca3c64c307962c0c4e43c0e4de7a478e913b14624a91e95e8619d76"
+    },
+    {
+      "path": "experiments/experiment_log.json",
+      "size_bytes": 45964,
+      "sha256": "760913aaf7f889a9e58501b67ad0e471b463f532b355cf71f1c48dc371e5ddd7"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/citation_audit.csv",
+      "size_bytes": 3732,
+      "sha256": "ed3a19b7b515b1c88abc9bb672573d52364a573b7bd2dbc8d4406e0eb014dc49"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/claim_correction_log.csv",
+      "size_bytes": 2865,
+      "sha256": "4d1783ee5e3f786ff6f5f0adfc0e7eab45ca88bada53626505c0dfbe2f8afbd8"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/document_integrity.json",
+      "size_bytes": 4356,
+      "sha256": "4285de88bf3e8a1e272df9a1eb2f8a02026acb0a61425c92528f81104490a89a"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/figure_table_consistency.csv",
+      "size_bytes": 2338,
+      "sha256": "c2250f245295b5f7d142e6ed8335a4eed239a69597e400ccc71ec036685f7ee3"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/metric_verification.csv",
+      "size_bytes": 2295,
+      "sha256": "30dfa98a7de08d9960c311f7ba202154e50124300e45f81049afc5ba1fa97673"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/output_hashes.json",
+      "size_bytes": 1947,
+      "sha256": "91159be9110415607d8a2fa677deef6a84236fde063a2de1a72ab3227fb86b6f"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/preservation_audit.json",
+      "size_bytes": 3009,
+      "sha256": "fe044ccf9b217b4f9708bd7710537ef983ef0cfb6aa48ccd2bc0dbe9a86f8c0b"
+    },
+    {
+      "path": "experiments/protoids_task6g_publication_audit/publication_readiness_checklist.csv",
+      "size_bytes": 2327,
+      "sha256": "5969491f254a829f55e374473585847f7c693b44caaa01ce0140f1c1ec598ede"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/analysis_metadata.json",
+      "size_bytes": 4561,
+      "sha256": "8575815911595f117d7902b7061b5851e7e41091d3d17070bc5016064050f6dd"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/ciciot2023_result_verification.csv",
+      "size_bytes": 3461,
+      "sha256": "1bbc6f1b5e9bb6b7885e0480bff2fb0c84f74d36f9df030f98d92ddf708c01ed"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/dataset_comparability_assessment.csv",
+      "size_bytes": 1927,
+      "sha256": "8324ad69b331338c9bfb5355553e789418def4e34e4ca04f29dd06b33afeba38"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/dnn_edgeiiot_result_verification.csv",
+      "size_bytes": 4653,
+      "sha256": "ee5ec7aaf9b773343f9b821f3ce8c650be7b75365247715c4aeaafde16ad9ac2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/evidence_register.csv",
+      "size_bytes": 6798,
+      "sha256": "3acfc600a9d5afff6be88bc5adcdc82fa08fa9f186c2b986247d2241039a153f"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/experiment_strategy_comparison.csv",
+      "size_bytes": 2108,
+      "sha256": "243e8eb7e7882440cc8a0511e941981191b5f07001c51db48c64b8b638b08a46"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/final_report_claim_audit.csv",
+      "size_bytes": 3170,
+      "sha256": "30d01df4f5d2f9650ebd7e13b31e4fd8a65c61dc5465f8e29aee5feff03fa9b7"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/methodology_and_leakage_audit.csv",
+      "size_bytes": 3623,
+      "sha256": "50fc50768e28cfd6d753efb164f166ffd1f44dcb9e56a831a8a5f794185c4c06"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/metric_consistency_audit.csv",
+      "size_bytes": 2055,
+      "sha256": "c931e3f7a1120153d05fdff8076ed19197a43d11b9d880afc485b1fe3ec763a0"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/output_hashes.json",
+      "size_bytes": 3326,
+      "sha256": "afd641a920b00151a4b7220921ef628581f4a803cc0b748e790479d76f91754d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/preservation_and_integrity_audit.json",
+      "size_bytes": 1905,
+      "sha256": "d96df1b95f1ac7c8950e924989e3ea79c08c902e87281d660f2312570c4d6227"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/recommended_final_roadmap.json",
+      "size_bytes": 3997,
+      "sha256": "5819d4c385bc4ff76ae782f27fd0ab923ab5d109b02b0838e62db6e4523668d9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/research_contribution_assessment.csv",
+      "size_bytes": 2481,
+      "sha256": "a546f7b905bccd85c2bf81db22907bb827d666be4c2be41f197bb696988b36e5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/scientific_evidence_matrix.csv",
+      "size_bytes": 10710,
+      "sha256": "5c89859f7820e9887eabdf83889c2e5be66914532cd7bb552e315d776531e4b5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/acquisition_metadata.json",
+      "size_bytes": 4716,
+      "sha256": "37ff162547d1ea99827e702929e6eedf08328368c5be5660b25dda45aa7d87b3"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/class_distribution.csv",
+      "size_bytes": 4648,
+      "sha256": "86ac7c467e813d873d457a4e31e541031161b342a1b633f2de4f5014c20c0796"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/cross_dataset_compatibility.csv",
+      "size_bytes": 2441,
+      "sha256": "48f4aa3bf5806ca68308ece8d47d06ee611f438412d7f990feeca2be762db188"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/cross_validation_feasibility.csv",
+      "size_bytes": 1165,
+      "sha256": "ed27337f1548bacc0a99b182954eef74b204095e5baa086df0b0f00fd69ca6a2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_candidate_comparison.csv",
+      "size_bytes": 1592,
+      "sha256": "a08019357cbd3a1f3734df99ce7ff060efd1ab1768058e88aa84423e3f3d56e2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_initial_audit.csv",
+      "size_bytes": 1489,
+      "sha256": "dde35436afe097117e9c11644080ce1d2bd2ba69475afad3a5b30252b7affb6d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_license_and_provenance.csv",
+      "size_bytes": 1730,
+      "sha256": "1bac90359d79e43eb14886cb02e56b79ef6fdf7c1ba721079185d822659d78e3"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_source_verification.csv",
+      "size_bytes": 2262,
+      "sha256": "2c2876c02cf2af4226e945b51e2927da464ac2fff32386f5bcad6f60043f9cf6"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/download_inventory.csv",
+      "size_bytes": 845,
+      "sha256": "757114407c31a35fda61d91522a67b650c38d9d83074b633597c8ca035122740"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/extracted_file_inventory.csv",
+      "size_bytes": 2558,
+      "sha256": "defe592c711f42a56efd5f2b05e9c3896ddc34ca0b4527b53aa9d6fbbc8f214a"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/feature_quality_audit.csv",
+      "size_bytes": 13973,
+      "sha256": "d5722870cc16cce17f313e93b4396909dad384aac091efc28500647280b60b10"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/leakage_risk_assessment.csv",
+      "size_bytes": 3309,
+      "sha256": "592ba851b358aaddaed4681fdbd2262d4cefe9566dfb2c222816f352369ac1f4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/output_hashes.json",
+      "size_bytes": 3750,
+      "sha256": "43248af93534376da8d375e79804354ce2d20a323c03bed43ec440b3d0dc178d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/preservation_audit.json",
+      "size_bytes": 3653,
+      "sha256": "e064377d328ae8d2483e14db0263954ad19075c258b481a9ed1daf3c4ec6d748"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/protoids_adaptation_requirements.csv",
+      "size_bytes": 3934,
+      "sha256": "fee7afa6a79a7fe5658e3902e7d23d0aa013386878ad6ff3555a21c9bcf36c96"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/x19_download_one.py",
+      "size_bytes": 1232,
+      "sha256": "4d92c569a508d0de2a61333e14e1143e6b1394c6b7b812e8362490f3da67e9df"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/cross_dataset_feature_compatibility.csv",
+      "size_bytes": 2413,
+      "sha256": "793f1fd6edbeb6252fb88598225f9470395b098089a9a17c3a79b30d52e44f2d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/cross_dataset_generalisation_protocol.json",
+      "size_bytes": 2512,
+      "sha256": "7cfce6d80a187cb841f32d8f9a2d37551f87d87ae655daaef59952ffdc162fac"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/output_hashes.json",
+      "size_bytes": 4471,
+      "sha256": "2c44f67e9362fc6d7e617fee363ccdf024aa26184c0b41f74de7eb73b0fbe567"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/protocol_decision_matrix.csv",
+      "size_bytes": 2876,
+      "sha256": "82e206053a8492299dd5327fa02958d8366d5a5a21e9d8865c6a14d2616cc82f"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/protoids_dataset_adaptation_specification.json",
+      "size_bytes": 3972,
+      "sha256": "52355e17c78f2ff1ba387cbd985cade312ae8aaa521401de05efdea8b16ad2e9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_class_distribution.csv",
+      "size_bytes": 1716,
+      "sha256": "ecc1d423a2b4f1dac31643830361b7467116037c2eee04abdcfdb26c4f387aa7"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_cross_validation_protocol.json",
+      "size_bytes": 2367,
+      "sha256": "9452275bc334a1d8d329ab305fdeda82ca9f01a54dd10234ff96c062e58cb4c4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_feature_quality_audit.csv",
+      "size_bytes": 3674,
+      "sha256": "143b0246dab24768953d41f5fe5ab41ba9de3aabab9ee7f0dc6de494e4af27e8"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_open_set_protocol.json",
+      "size_bytes": 3531,
+      "sha256": "9f2ffec77d6327176cdbae8f5420b7c469c806fc1ea61dfadc899c30db8499f9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_overlap_investigation.json",
+      "size_bytes": 3638,
+      "sha256": "a518704ffe6a80c3b68bec164592bd96701486f39460a8338dba6f9300f78ac2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_schema_and_label_audit.json",
+      "size_bytes": 6705,
+      "sha256": "1e923599d721dde2ca33624f424b64390606b81b183ca99977876326c4d860f5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_class_distribution.csv",
+      "size_bytes": 2375,
+      "sha256": "437a90eba7a92603ff526cea8b37ab7135039281f0ce462d5cdee16cc721d214"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_cross_validation_protocol.json",
+      "size_bytes": 2392,
+      "sha256": "63618f30dff994b8633faea0c29e76cc708ce87cb53bc68486028975400661b0"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_feature_quality_audit.csv",
+      "size_bytes": 7655,
+      "sha256": "080d3f9493d102229d90f5dde268d5e35fa9762d8e0ccd52701b90f70d5e5b5a"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_group_and_leakage_audit.json",
+      "size_bytes": 3935,
+      "sha256": "018508c8e0d070a03c0605cf504ec1e3d9d59f1915570b9984aebfbce2349b44"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_open_set_protocol.json",
+      "size_bytes": 3743,
+      "sha256": "554f67b20c16fe8c1bba4abe367cc49e3469ab64467d7fcd52843465cffa589b"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_schema_and_label_audit.json",
+      "size_bytes": 15257,
+      "sha256": "ba2f1676b5063ae4f2d5061d1963770716d3832d7aea58946113368592104bdd"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/cross_dataset_final_compatibility.json",
+      "size_bytes": 3489,
+      "sha256": "78ae404bb8219bd930fe444cd0cdefdfea42d5bfae5f7063d6824d0f9790e7c5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/dataset_readiness_decision_matrix.csv",
+      "size_bytes": 3789,
+      "sha256": "69df22597493e85719f5077be7a7c2d342a797648753c379eaf30a1557a14928"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/output_hashes.json",
+      "size_bytes": 3883,
+      "sha256": "1c3b43bc655dab8b78aa775705b44c6570600242e1326d9ff8e9a5e2a8c20528"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_duplicate_policy.json",
+      "size_bytes": 3064,
+      "sha256": "c8e32683a26e3c9b6e11b1a66064dcff58ccaa6fa2ba3cdf5641a3da545504f9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_final_open_set_protocol.json",
+      "size_bytes": 3882,
+      "sha256": "7e1a636d708e61b7bedba59a81adf9162e48be6ca69e0e3efb1723c7b983fa4d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/unsw_source_and_license_verification.json",
+      "size_bytes": 4296,
+      "sha256": "b5f593de279087f920fe5cbce843a64cd7f8844d015ea0cc8c243ae5ccc9c346"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_duplicate_grouping_policy.json",
+      "size_bytes": 3815,
+      "sha256": "3b095420cf33eb1e5ae31f73bc54fa604f1acb5b6834e18333f9ecf5f21bca7d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_final_preprocessing_spec.json",
+      "size_bytes": 4016,
+      "sha256": "e06ed88b47618360eaaae3962a8572a02497820171447610ab97c40a2317f000"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_final_split_spec.json",
+      "size_bytes": 3475,
+      "sha256": "0312dd75ffff0c503e787113faed58b70466f2d2b0e7042c30138ff14a2c46a1"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_missingness_investigation.json",
+      "size_bytes": 5591,
+      "sha256": "11cfb7e3054dcfbe75f0e988d6e3df0308646a69abc9efee62d647ea41f5547c"
+    },
+    {
+      "path": "experiments/protoids_task6g_x21_readiness_blocker_resolution/xiiotid_negative_value_investigation.json",
+      "size_bytes": 4016,
+      "sha256": "53f5e4bff9e3aa59dc7a0cbeca3e7e99328bee34b0fcb050b290018df448769a"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/final_dataset_clearance_matrix.csv",
+      "size_bytes": 1529,
+      "sha256": "fba2798c99c19bec15efe92f66464960c7f219828034dffd27a5641efe40c2a4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/output_hashes.json",
+      "size_bytes": 3888,
+      "sha256": "12ed58d002fd690f325080ceb82c73378011a5b68a28408f6ff74796d1b48d0e"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_authoritative_download_inventory.csv",
+      "size_bytes": 1038,
+      "sha256": "a94359613ad4a815b327d837980b4fa7e8c4cd36a1e83e2c3d11574f0eca2563"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_authoritative_source_verification.json",
+      "size_bytes": 3177,
+      "sha256": "a5902f33cab7f6292bf78e73c9f8309ecc8e51e7a3ceb96457cf934d1e2cc849"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_authoritative_vs_mirror_comparison.json",
+      "size_bytes": 1995,
+      "sha256": "2ddadfd461d2e3eaf455d9209d15e123fb12246026b6ac67ebe566f2bd3392da"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_final_experiment_protocol.json",
+      "size_bytes": 3208,
+      "sha256": "1ae464adc8d99ebb0087e168a614bf098c9151bfa7c8dc38e85216206f46b0fc"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_final_overlap_policy.json",
+      "size_bytes": 2545,
+      "sha256": "d775568f9231c4bf8d2dda1de8395bb8dbb005b7b23c072eeb2695cc28725e76"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_duplicate_group_distribution.csv",
+      "size_bytes": 3166,
+      "sha256": "b267e6305fe050eb6e8e1350615919fc740bc545bf93ee8c047720a49ce7aa2e"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_final_experiment_protocol.json",
+      "size_bytes": 3004,
+      "sha256": "73cb9caa9ebe514dbc0278389c3e07ea3a1856a608b5e21403450fd52223d7d4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_final_preprocessing_protocol.json",
+      "size_bytes": 4736,
+      "sha256": "228121d2a9483c7fc1ca2666b817d695f0cd80fa1343fc17a48ea0c21cfc2ab1"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_provenance_and_license.json",
+      "size_bytes": 2900,
+      "sha256": "05cb6d2d686eaddfbfece884386dc6d6964bb7f8d61dd1a9921ca20a13b08ece"
+    },
+    {
+      "path": "reports/ProtoIDS_Final_Artifact_Provenance.json",
+      "size_bytes": 7547,
+      "sha256": "936bada0f03a2064cc04620c38d18b19bced723f08fbf67530353bbdc1b1dad4"
+    },
+    {
+      "path": "reports/ProtoIDS_Final_Executive_Summary.md",
+      "size_bytes": 3880,
+      "sha256": "09bf1cc5fe0ea80dafdac0430b061617a1456b26fdfe376e265fc2169921634b"
+    },
+    {
+      "path": "reports/ProtoIDS_Final_Experimental_Consolidation.md",
+      "size_bytes": 13677,
+      "sha256": "203296a1289225c930e5f14c97cb241800fe59fc4b10e272dd872cdf3ab3e342"
+    },
+    {
+      "path": "reports/ProtoIDS_Final_Experimental_Ledger.csv",
+      "size_bytes": 2318,
+      "sha256": "6fdc00746d09574ed478da3eec5dc6b71ae02d9e1e20e87906ccfb73a1adef3e"
+    },
+    {
+      "path": "reports/figures/final_experimental_consolidation/fig1_krr_comparison.svg",
+      "size_bytes": 3787,
+      "sha256": "1a2a6e3f1fcfe01bf9a86cc500040baec8b61c8cdc5816fd964ae53b4cbed6cf"
+    },
+    {
+      "path": "reports/figures/final_experimental_consolidation/fig2_far_preservation.svg",
+      "size_bytes": 3761,
+      "sha256": "d26b9ef47ae8dbde6ecc33e148bc9aefe7ee78f7f47aaf589a832f3d96cd44a1"
+    },
+    {
+      "path": "reports/figures/final_experimental_consolidation/fig3_confusion_counts.svg",
+      "size_bytes": 4728,
+      "sha256": "b14ea60e46c17704e08e3bfc2bffdf5ced6871da04376e712baf5e4c039cad0d"
+    },
+    {
+      "path": "reports/task4_unknown_count_forensic_report.md",
+      "size_bytes": 12138,
+      "sha256": "ef2a23944657f5423442ff4031187f9d65263ba2cc6e60c3078b9e1cbc68c13b"
+    },
+    {
+      "path": "reports/task5a_readiness_audit_report.md",
+      "size_bytes": 18991,
+      "sha256": "d51b74867b4e9fefb0ad60599d10fe73163c75eebb6c4404b8bf67b4e08469b2"
+    },
+    {
+      "path": "reports/task5b1_dependency_compatibility_report.md",
+      "size_bytes": 12852,
+      "sha256": "5940927864b824edb8f7f2e84fa04ad89a012dda26a4c62afd2be71b7106c483"
+    },
+    {
+      "path": "reports/task5b1_installed_dependencies.txt",
+      "size_bytes": 752,
+      "sha256": "f7f2f7cb17ea41f3a11df103471062dbab42b639479a23154b86481c09a6fe11"
+    },
+    {
+      "path": "reports/task5b_reconstruction_report.md",
+      "size_bytes": 8140,
+      "sha256": "9edcca041235acfc0f5c48747ffe8784e218fb74beca54dbbcb53113898eb6e7"
+    },
+    {
+      "path": "reports/task5d1_training_pipeline_audit.md",
+      "size_bytes": 16239,
+      "sha256": "ab836104491062f02155aa76a6497714d8799e158c54a3d99749af323c67944b"
+    },
+    {
+      "path": "reports/task5d3_final_artifact_verification.md",
+      "size_bytes": 8924,
+      "sha256": "9cb421be90a6160d55fea6749e73fd7375bc0e842caf8219df929f67fa51757b"
+    },
+    {
+      "path": "reports/task5d4_post_evaluation_metrics_audit.md",
+      "size_bytes": 6604,
+      "sha256": "2a94a939f87b2074cad613acccde6bb1732f43b5e2898b53a85d4fc688272beb"
+    },
+    {
+      "path": "reports/task5e_phase0_artifact_inventory.md",
+      "size_bytes": 9274,
+      "sha256": "608315d1fc647ea477537433305bcacc971327c59be0076af6afe2786cddeb2e"
+    },
+    {
+      "path": "reports/task5e_phase1_threshold_forensics.md",
+      "size_bytes": 8389,
+      "sha256": "db453fa31a3973f1d19c83232698557f1769c5eda22e4e9d255862db93611ab0"
+    },
+    {
+      "path": "reports/task5e_phase2_class_mapping_and_prototype_audit.md",
+      "size_bytes": 15951,
+      "sha256": "2007a9782676cca6437eb53ab98210dc5fffe0c6b8edb9e3e7c11b4395041e70"
+    },
+    {
+      "path": "reports/task5e_phase3_prototype_distance_attribution.md",
+      "size_bytes": 19479,
+      "sha256": "28a0811d59ef9a8cc1d8aae893d3d689db3982d837aba6fbfcc117dc3e430a22"
+    },
+    {
+      "path": "reports/task5f_prototype_utilization_report.md",
+      "size_bytes": 40990,
+      "sha256": "891f1dc4e621192e0f2b475285fd425bcf1f9ecf89f8a1920fa466cf49323261"
+    },
+    {
+      "path": "reports/task5g_experimental_design_report.md",
+      "size_bytes": 14752,
+      "sha256": "58bd046e4d07a6db97162d57427400948cbb5e73b0a2b87c9ed1a6dbb6eab2c5"
+    },
+    {
+      "path": "reports/task5h_candidate_a_report.md",
+      "size_bytes": 17622,
+      "sha256": "754cd21c6ff4263ad4ec87f3288a51cbd278466ce4b33182d6d858f2012a2f12"
+    },
+    {
+      "path": "reports/task5i_far_forensics_report.md",
+      "size_bytes": 26584,
+      "sha256": "4ae71fbb56361ac888da012095a91da38886fd39e50d9db93453db869926db88"
+    },
+    {
+      "path": "reports/task5j_global_prototype_attribution_report.md",
+      "size_bytes": 29190,
+      "sha256": "5a4c3ae747732510ac1375552f8b6abf598fec9f216c99a92bd0329925aa590a"
+    },
+    {
+      "path": "reports/task5k_prototype_movement_control_design_audit.md",
+      "size_bytes": 41661,
+      "sha256": "6db7b8dd822343098b7d95f3df766843225d277b0f27a549ec63d927c1e7a74e"
+    },
+    {
+      "path": "reports/task5l_training_only_movement_controls_report.md",
+      "size_bytes": 18580,
+      "sha256": "47424bc0bdc7042293fcc3c23acd8fd3120aef1b194aa76d67b0aa0cb5f96b31"
+    },
+    {
+      "path": "reports/task5m_frozen_validation_evaluation_report.md",
+      "size_bytes": 8895,
+      "sha256": "6950a14cfa2e7f077a83e4cd1011e732e2cd53f09e37dd3eac8bffd4d778c590"
+    },
+    {
+      "path": "reports/task5n_final_test_evaluation_report.md",
+      "size_bytes": 10461,
+      "sha256": "1e5324458dcabb1d9c07e9dc122f0e1060003fb71d2f47201e8987f2082d958b"
+    },
+    {
+      "path": "reports/task6a_dnn_edgeiiot_initial_audit.md",
+      "size_bytes": 15259,
+      "sha256": "1da813f81f9a11dbdc8532c3b8cebbf24e539e2cf68832bf115cd6a314244efc"
+    },
+    {
+      "path": "reports/task6b_dnn_edgeiiot_protocol_design.md",
+      "size_bytes": 17303,
+      "sha256": "ff118d3656a45da7cdcc97cf2f30d47439a940967813d6339fafa5fac6e825d2"
+    },
+    {
+      "path": "reports/task6c1_dnn_edgeiiot_protocol_verification.md",
+      "size_bytes": 23404,
+      "sha256": "dddc73c02b57ef47efa933f4ba02532e12137f7503a2cb96ada2164b603ff2f6"
+    },
+    {
+      "path": "reports/task6c2_dnn_edgeiiot_grouping_resolution.md",
+      "size_bytes": 15021,
+      "sha256": "9042e8b7cd59046391aa0ed775311148d81d6fa80aa671f188ab82247475f5f8"
+    },
+    {
+      "path": "reports/task6c3_dnn_edgeiiot_hash_provenance_verification.md",
+      "size_bytes": 9736,
+      "sha256": "5653c36b0e424dd44878c72f983c097594e82222f7fbe9992d3ea3164b86670e"
+    },
+    {
+      "path": "reports/task6c_dnn_edgeiiot_frozen_protocol.md",
+      "size_bytes": 22156,
+      "sha256": "89428bce72eb81a9c93799efb945fa9a3003da7611fe46579db35280c6c1bcee"
+    },
+    {
+      "path": "reports/task6d1_independent_partition_preprocessing_audit.md",
+      "size_bytes": 17954,
+      "sha256": "406f2c76ed28ec1dafb81e3c5fe6f90116df0867fe0c93c9248dd3d97861ca5f"
+    },
+    {
+      "path": "reports/task6d2_scaler_remediation_report.md",
+      "size_bytes": 7631,
+      "sha256": "3da2a5228d1b5ae8c92138bff63d9c44cc33971f22f659a032bbd97e604b2fc1"
+    },
+    {
+      "path": "reports/task6d_dnn_edgeiiot_partitioning_preprocessing_report.md",
+      "size_bytes": 11288,
+      "sha256": "70649b4ac7e2c1a1e56594c62de832cfc5796f9237d45ae21b2a8040b5da2969"
+    },
+    {
+      "path": "reports/task6e_dnn_edgeiiot_model_readiness_audit.md",
+      "size_bytes": 17548,
+      "sha256": "de494e2d82a4c482077291222e4819b0fd28d46390ebcdf5854e508f75e80082"
+    },
+    {
+      "path": "reports/task6f_dnn_edgeiiot_implementation_report.md",
+      "size_bytes": 10231,
+      "sha256": "474449924b909dcc6969b554e75bf6fabc2091b50d5b267c5a01378c8e3577dd"
+    },
+    {
+      "path": "reports/task6g_class_collapse_root_cause_report.md",
+      "size_bytes": 18577,
+      "sha256": "85d6a76910e79917f333dd41aab7a3866d1c1998c0519e61a60950cef19481cf"
+    },
+    {
+      "path": "reports/task6g_dnn_edgeiiot_baseline_training_report.md",
+      "size_bytes": 9858,
+      "sha256": "124fc537443cca128c16720bae8f9efb50a72b0112154ff7938c155f510a691a"
+    },
+    {
+      "path": "reports/task6g_external_independent_attack_capture_discovery_report.md",
+      "size_bytes": 21042,
+      "sha256": "e77f11485785dac17e6aa1fcd305ac483eaaffe30647e473a15c1ae6b153636d"
+    },
+    {
+      "path": "reports/task6g_external_source_verification_report.md",
+      "size_bytes": 17907,
+      "sha256": "8947fa44d19315bb6f3e66381727bbf81fff9adff190aa686302758e12286eda"
+    },
+    {
+      "path": "reports/task6g_feature_pipeline_redesign_report.md",
+      "size_bytes": 21291,
+      "sha256": "79b594bd932080c57129f18cedd8eada0b7eb69e4000aea148d5cd53451770ea"
+    },
+    {
+      "path": "reports/task6g_fresh_training_preflight_report.md",
+      "size_bytes": 11250,
+      "sha256": "73d9c1e04eac04e928db9b62d5bf94ea26c0e65d40844101c98eae5851db2ca9"
+    },
+    {
+      "path": "reports/task6g_independent_capture_feasibility_report.md",
+      "size_bytes": 21227,
+      "sha256": "970ce8135446d4f19c42720df5cc300ac49a8e889058158b25672e1dc6af3e29"
+    },
+    {
+      "path": "reports/task6g_independent_training_audit.md",
+      "size_bytes": 19840,
+      "sha256": "f7506b7acb6f15cc619d08b9c7c964825a4fda0e532ae59a78bb09301d84eb7f"
+    },
+    {
+      "path": "reports/task6g_known_validation_diagnostic_report.md",
+      "size_bytes": 19372,
+      "sha256": "e41b0fce2f32bc4625ddc1fcbd8218d6a5586f37266524908a6e79e154101a67"
+    },
+    {
+      "path": "reports/task6g_navarra_acquisition_feasibility_report.md",
+      "size_bytes": 25510,
+      "sha256": "597ba15887eb4f6e8c9bf04189ce0ec760e47b0dc86c3282acd660a68ddc972c"
+    },
+    {
+      "path": "reports/task6g_original_traffic_data_feasibility_report.md",
+      "size_bytes": 14218,
+      "sha256": "5fbb56a8f4a7e2c4d279c4cf4b1a11cbeb5f2e6261e90754689fe31d72aa33cf"
+    },
+    {
+      "path": "reports/task6g_pcap_stage1_report.md",
+      "size_bytes": 17379,
+      "sha256": "27779b815eb48cbeb9175b77da1f0b394040f75ba7655a98b8f996162dfbd5af"
+    },
+    {
+      "path": "reports/task6g_pcap_stage1_source_access_audit.md",
+      "size_bytes": 20067,
+      "sha256": "73352803df55c71459c1ab32630dc83b9052d5372092cb83d4c3425d1a9ad160"
+    },
+    {
+      "path": "reports/task6g_pcap_stage2_feature_engineering_report.md",
+      "size_bytes": 16504,
+      "sha256": "51200c3c2886140ef0d78c4ba5a6760149a1b65db12014cc52f432f6d12918c3"
+    },
+    {
+      "path": "reports/task6g_progress_reporting_implementation_report.md",
+      "size_bytes": 14559,
+      "sha256": "ea84d4649cb94a2453b6b4c4fad58641d922d0adab72933fc9aef7b647da2c9d"
+    },
+    {
+      "path": "reports/task6g_ransomware_feature_discovery_report.md",
+      "size_bytes": 15846,
+      "sha256": "6f0df391cb3a6871256494ea4d74106be1837c47d02813e05cdc463cdaf4c0ad"
+    },
+    {
+      "path": "reports/task6g_ransomware_viability_audit.md",
+      "size_bytes": 9921,
+      "sha256": "225261ac4c8a8dd91cd827caeb1d36dfdd1781b36c7d774fba8ff7c426cc509f"
+    },
+    {
+      "path": "reports/task6g_reliability_remediation_report.md",
+      "size_bytes": 10727,
+      "sha256": "b3a192d1a644fa9b2c25a0a23e742288f5ccafd9e6a76a5a075744b231a8fc01"
+    },
+    {
+      "path": "reports/task6g_set_b_validation_and_protocol_reconciliation.md",
+      "size_bytes": 24976,
+      "sha256": "47673934a43cef3e78d8773eef39821c9e03f190125ea59001c9cadaeecc5e00"
+    },
+    {
+      "path": "reports/task6g_x14_independent_dataset_viability_report.md",
+      "size_bytes": 27163,
+      "sha256": "5e2b18e110c3e8f0726a3db9092b26633f236e73692a4d9ed946c53830680ad6"
+    },
+    {
+      "path": "reports/task6g_x15_stratosphere_capture_and_label_verification_report.md",
+      "size_bytes": 16114,
+      "sha256": "09cdd69415bd57a7d2a048108591f7672f24904e7f49e62ae2a193f2a0e75326"
+    },
+    {
+      "path": "reports/task6g_x16_dnn_edgeiiot_label_provenance_feasibility_report.md",
+      "size_bytes": 19487,
+      "sha256": "35d45118281e7196cfef7a4735c577ca7e2ca1cb8cc71d084c496d6781dac7fa"
+    },
+    {
+      "path": "reports/task6g_x17_protoids_scientific_readiness_and_final_strategy_report.md",
+      "size_bytes": 24532,
+      "sha256": "1e77e1d86fbee41207fdc6e1adf02e7c7b4fdb5802008497058847eb54df0ccd"
+    },
+    {
+      "path": "reports/task6g_x18_final_capstone_report_publication_audit.md",
+      "size_bytes": 10305,
+      "sha256": "398e3aad6f6f7335ada6ab11ca09087332cb1ecfd760c7f10bc95bb70c07f677"
+    },
+    {
+      "path": "reports/task6g_x19_additional_dataset_discovery_and_acquisition_report.md",
+      "size_bytes": 12185,
+      "sha256": "2cf3d083e2d8e9ce4a58d1132b465fbf600363c0a9e8033650189b9c2e242d29"
+    },
+    {
+      "path": "reports/task6g_x20_dataset_protocol_design_report.md",
+      "size_bytes": 13581,
+      "sha256": "d4c55a312443a17458d27921d0d75635186a054a9ab740a931d42580f892bdb2"
+    },
+    {
+      "path": "reports/task6g_x21_dataset_readiness_blocker_resolution.md",
+      "size_bytes": 13823,
+      "sha256": "f71642236d98a1564d5f33879cf3981a2f4b738c22a9533086f8055648e541bb"
+    },
+    {
+      "path": "reports/task6g_x22_final_dataset_clearance_report.md",
+      "size_bytes": 10805,
+      "sha256": "dbacfc9fa7b7596e225152635877eb260935602a5f8deaf9cd69e7c97f90fbd6"
+    },
+    {
+      "path": "reports/task6g_x9_closure_audit.md",
+      "size_bytes": 8976,
+      "sha256": "47e07d25f6b01dc8948d23e6b2949dd67493831667d6cbda9ed969d89f6464c1"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/__init__.py",
+      "size_bytes": 2456,
+      "sha256": "62b83b0ed3ed966acdadea3dea72fe2a197d1ca991b1ab1d986ad386cfbe411a"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/checkpoint.py",
+      "size_bytes": 17793,
+      "sha256": "dcc5fe369f037ee7cbaf8b15756c80e2adc558808f906067152770442029b424"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/config.py",
+      "size_bytes": 4279,
+      "sha256": "0b0d0d2e2353819e1941fe6d8881c322909773e243bd18c9348080966a3d2afb"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/dataset.py",
+      "size_bytes": 11650,
+      "sha256": "fcb1f32a0d1cabff2445edc5f31ae6843c6dd0fb6bdb8f7916a23d4d14890fcd"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/loss.py",
+      "size_bytes": 6692,
+      "sha256": "841a986ca83202fffbfa6148e12fe9be48e99932b55965e6178164b719e2310d"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/model.py",
+      "size_bytes": 16036,
+      "sha256": "2d0b499eb7a9af7d8ae1ad1a21d9e8803c1c0a93a731ce34b185f438b0476db2"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/progress_report.py",
+      "size_bytes": 8392,
+      "sha256": "1ea914ab217fc6c14c2f492a8ae34d718753a944afd8b5899c6e705823928907"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/prototype_init.py",
+      "size_bytes": 10370,
+      "sha256": "b5e58a3d80e7e4d843d266a6035d662651aaa470751e1faf5e3380bd94a90dc0"
+    },
+    {
+      "path": "src/protoids/dnn_edgeiiot/train.py",
+      "size_bytes": 13254,
+      "sha256": "dfdad825ca1f416d02ca8aa9f6ac6a26b8d67637b2678b387715a82922f99f36"
+    },
+    {
+      "path": "tests/dnn_edgeiiot/test_checkpoint.py",
+      "size_bytes": 8699,
+      "sha256": "577620f10a0eb2ef3865e9ecc53ff96d9179bccd5d3d0097a2177badd1e4c880"
+    },
+    {
+      "path": "tests/dnn_edgeiiot/test_dataset.py",
+      "size_bytes": 8066,
+      "sha256": "5baafb964cef636c07e06a0acf2a90be95262d185f09a97ba8f9c3d8ebfa8bb5"
+    },
+    {
+      "path": "tests/dnn_edgeiiot/test_loss.py",
+      "size_bytes": 6472,
+      "sha256": "d701ad555c09be3af8d2f12ee265dcf22ac6120bc6a3681a1a77cbf05e451a42"
+    },
+    {
+      "path": "tests/dnn_edgeiiot/test_model.py",
+      "size_bytes": 6108,
+      "sha256": "205ba7d59537a75d95ff8391e97cfc7515f24e591ad09889d80325a9abb381b1"
+    },
+    {
+      "path": "tests/dnn_edgeiiot/test_prototype_init.py",
+      "size_bytes": 7389,
+      "sha256": "3638fef152423444606e10424b25eb2fb912d644540adb67c59c9901588f6c86"
+    },
+    {
+      "path": "tests/dnn_edgeiiot/test_training.py",
+      "size_bytes": 4031,
+      "sha256": "e0e3bf8915a096a3dde76f10bba8d8360030e5827377eb1ed617b8f7b8c2169e"
+    }
+  ],
+  "excluded_paths": [
+    {
+      "path": "experiments/reproducibility_2026_12_05/",
+      "size_bytes": null,
+      "size_bytes_approx": 3200000000,
+      "reason": "Task 5B processed artifacts (memmaps, arrays, results) ~3.2 GB; intentionally not in git; reproducible per Task 5B report"
+    },
+    {
+      "path": "datasets/",
+      "size_bytes": null,
+      "size_bytes_approx": 1500000000,
+      "reason": "Raw PCAPs/parquet (~1.5 GB); dataset acquisition not part of X24; redistribution license unresolved for X-IIoTID"
+    },
+    {
+      "path": ".venv_repro/",
+      "size_bytes": null,
+      "size_bytes_approx": 1203423178,
+      "reason": "Python virtual environment; never committed",
+      "file_count_approx": 38302
+    },
+    {
+      "path": "**/*.pth",
+      "size_bytes": null,
+      "size_bytes_approx": null,
+      "reason": "Model checkpoints (e.g. best_model.pth ~175 KB, epoch-0 partial preserved locally); not part of publication"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d/processed/",
+      "size_bytes": null,
+      "size_bytes_approx": 46106095,
+      "reason": "Preprocessed arrays/scalers from Task 6D; intermediate build artifacts",
+      "file_count_approx": 11
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6d2_scaler_remediation/**/{processed,scaler}/**",
+      "size_bytes": null,
+      "size_bytes_approx": null,
+      "reason": "Task 6D.2 processed arrays and scaler intermediates; JSON verification artifacts published instead"
+    },
+    {
+      "path": "**/row_manifests/**",
+      "size_bytes": null,
+      "size_bytes_approx": null,
+      "reason": "Large row-level manifests; not required for handoff"
+    },
+    {
+      "path": "**/__pycache__/*.pyc",
+      "size_bytes": null,
+      "size_bytes_approx": null,
+      "reason": "Python bytecode cache"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_root_cause/**/*.png (three large, ~22 MB each)",
+      "size_bytes": null,
+      "size_bytes_approx": 66000000,
+      "reason": "Large interim root-cause PNGs; SVG equivalents not staged either; excluded as unnecessary large binaries"
+    },
+    {
+      "path": "*.zip",
+      "size_bytes": null,
+      "size_bytes_approx": null,
+      "reason": "Packaged archives; redistribution not cleared"
+    }
+  ],
+  "notes": [
+    "No training checkpoints, venv, raw datasets, large CSV dumps, or __pycache__ staged.",
+    "CSVs staged are small metadata/metrics/protocol deliverables only (git add -f required due to global *.csv ignore).",
+    "SHA-256 computed over working-tree file contents at staging time."
+  ]
+}

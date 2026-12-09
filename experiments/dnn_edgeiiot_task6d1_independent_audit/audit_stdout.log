@@ -1,0 +1,19 @@
+[2026-12-06 18:18:30] === PHASE 1: source and artifact integrity === (+0s)
+[2026-12-06 18:18:32] dataset SHA-256: 1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7 (1.4s) (+1s)
+[2026-12-06 18:18:33] expected artifacts present: True (32/32) (+3s)
+[2026-12-06 18:18:33] loading frozen taxonomy independently (+3s)
+[2026-12-06 18:18:33] known: ['Backdoor', 'DDoS_HTTP', 'DDoS_ICMP', 'DDoS_TCP', 'DDoS_UDP', 'Normal', 'Password', 'Port_Scanning', 'Ransomware', 'SQL_injection', 'Vulnerability_scanner', 'XSS'] (+3s)
+[2026-12-06 18:18:33] excluded: ['Fingerprinting', 'MITM'], Uploading -> 12 (+3s)
+[2026-12-06 18:18:36] manifest rows: 2,219,201; dense 0..N-1: True (+6s)
+[2026-12-06 18:18:36] === PHASES 2/4/5: independent CSV pass (labels + features) === (+6s)
+[2026-12-06 18:18:39]   500,000 rows processed  (2s) (+9s)
+[2026-12-06 18:18:42]   1,000,000 rows processed  (6s) (+12s)
+[2026-12-06 18:18:45]   1,500,000 rows processed  (9s) (+15s)
+[2026-12-06 18:18:50]   2,000,000 rows processed  (13s) (+19s)
+[2026-12-06 18:18:53] single CSV pass complete: 2,219,201 rows  (16.6s) (+23s)
+[2026-12-06 18:18:55] === PHASE 2: partition accounting === (+24s)
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d1_independent_audit\audit_task6d1.py", line 327, in <module>
+    uploading_in_train = int((part_code == 0) & (man_attack == "Uploading")).sum()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: only length-1 arrays can be converted to Python scalars

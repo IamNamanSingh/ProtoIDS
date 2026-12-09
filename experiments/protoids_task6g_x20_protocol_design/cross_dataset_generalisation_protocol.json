@@ -1,0 +1,31 @@
+{
+  "task": "6G-X20",
+  "role": "cross_dataset_generalisation_protocol",
+  "status": "read-only_protocol_specification",
+  "datasets": ["X-IIoTID", "UNSW-NB15"],
+  "reference_baseline": "CICIoT23 Task 5 results: val KRR 0.0856980174 / val FAR 0.0139883617 (gate PASS); test KRR 0.0861430116 / FAR 0.0151014109",
+  "direct_transfer_verdict": "NOT DEFENSIBLE",
+  "justification": [
+    "feature sets differ (59 vs 34 predictors; only a small network-flow subset semantically overlaps; units/definitions not identical) -> no shared encoder input space",
+    "domains differ (industrial IIoT host telemetry + flows vs enterprise network flows) -> domain shift cannot be separated from model quality",
+    "label taxonomies differ (IIoT vs UNSW attack categories) -> no 1:1 class mapping; withheld-unknown classes differ (Weaponization vs DoS)",
+    "encoder/prototypes/threshold are dataset-specific inputs; cross-dataset evaluation would conflate architecture, preprocessing, preprocessing-fit data, and domain"
+  ],
+  "defensible_alternative": "independent per-dataset ProtoIDS evaluation, then descriptive side-by-side comparison only (hypothesis-generating, not a controlled generalisation claim)",
+  "protocol": {
+    "step1": "run X-IIoTID experiment per xiiotid_*_protocol.json on X-IIoTID only (own encoder, own prototypes, own frozen threshold from own val)",
+    "step2": "run UNSW-NB15 experiment per unsw_*_protocol.json on UNSW-NB15 only (own encoder, own prototypes, own frozen threshold from own val)",
+    "step3": "report each dataset's val gate (KRR < 0.100000, FAR <= frozen 0.0139884) and locked-test KRR/FAR independently",
+    "step4": "descriptive side-by-side table of KRR/FAR patterns across X-IIoTID / UNSW-NB15 / CICIoT23-reference; no claim of cross-dataset generalisation; no statistical test of transfer",
+    "step5": "any future cross-dataset work (fine-tuning, feature harmonisation, shared encoder) requires fresh approval and a new task"
+  },
+  "guardrails": [
+    "separate experiments, separate encoders, separate prototypes, separate thresholds per dataset",
+    "no shared prototypes across datasets",
+    "no merging/dedupe across datasets",
+    "no cross-dataset prototype reuse",
+    "no CICIoT23 access (frozen; per standing instruction)",
+    "no model selection using another dataset's results"
+  ],
+  "read_only_note": "this is a protocol specification only; no training, inference, partition creation, calibration, prototype initialization, or source/config changes"
+}

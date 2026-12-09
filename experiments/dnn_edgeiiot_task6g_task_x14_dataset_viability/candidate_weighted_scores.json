@@ -1,0 +1,260 @@
+{
+  "task": "6G-X14",
+  "description": "Weighted candidate scores for independent dataset alternatives (X9 Set A validation): ransomware + backdoor traffic captures",
+  "computed_at_utc": "2026-12-07T23:10:00+00:00",
+  "scoring_model": {
+    "dimensions": [
+      { "name": "raw_packet_availability", "weight": 0.20, "scale": "0-100, evidence-confirmed raw PCAP/per-capture packet capture" },
+      { "name": "label_reliability", "weight": 0.20, "scale": "0-100, per-flow family labels confirmed vs derived/unknown" },
+      { "name": "session_independence", "weight": 0.20, "scale": "0-100, S1 distinct sessions to S4 same session" },
+      { "name": "collection_provenance", "weight": 0.15, "scale": "0-100, institutional + peer-reviewed documentation" },
+      { "name": "x9_feature_compatibility", "weight": 0.15, "scale": "0-100, X9 Set A 31 PCAP features computable" },
+      { "name": "access_storage_feasibility", "weight": 0.10, "scale": "0-100, no-login download; fits 477 GB laptop disk" }
+    ],
+    "decision_gates": {
+      ">= 80": "STRONG CANDIDATE FOUND",
+      "60 - 79": "CONDITIONAL CANDIDATE FOUND",
+      "40 - 59": "WEAK / NOT DEFENSIBLE WITHOUT REMEDIATION",
+      "< 40": "NO DEFENSIBLE CANDIDATE",
+      "INCOMPATIBLE dimension": "REJECTED regardless of score (no packet data / no target classes / prohibited access)"
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAN-02",
+      "candidate_name": "Stratosphere MCF Ransomware Captures (Cerber, Cryptowall, Locky, NotPetya, WannaCry)",
+      "category": "ransomware",
+      "dimension_scores": {
+        "raw_packet_availability": 100,
+        "label_reliability": 80,
+        "session_independence": 100,
+        "collection_provenance": 95,
+        "x9_feature_compatibility": 90,
+        "access_storage_feasibility": 100
+      },
+      "weighted_score": 93.75,
+      "verdict": "STRONG CANDIDATE FOUND",
+      "confidence": "HIGH",
+      "conditions": [ "Per-capture flow-label verification required for ransomware subset (capture IDs 176-299); flow labels documented only for CTU-13 subset (42-54)", "Selective per-capture download only (do not download unquantified full bundle)" ],
+      "evidence": "Direct MCF page folder inspection; capture_win13.pcap / 2016-01-12-capture_win7.pcap confirmed; biargus/binetflow per capture; MD5/SHA256 per row on datasets.html; direct HTTP no login"
+    },
+    {
+      "candidate_id": "CAN-03",
+      "candidate_name": "Stratosphere MCF Backdoor/RAT Captures (Gh0st RAT, LuminosityLink, NanoCore, NjRAT, RemoteAdmin Ammyy)",
+      "category": "backdoor",
+      "dimension_scores": {
+        "raw_packet_availability": 100,
+        "label_reliability": 80,
+        "session_independence": 100,
+        "collection_provenance": 95,
+        "x9_feature_compatibility": 90,
+        "access_storage_feasibility": 100
+      },
+      "weighted_score": 93.75,
+      "verdict": "STRONG CANDIDATE FOUND",
+      "confidence": "HIGH",
+      "conditions": [ "Per-capture flow-label verification required for backdoor/RAT subset", "Selective per-capture download only" ],
+      "evidence": "Direct MCF page folder inspection; Gh0st RAT 151-1: 2016-01-12-capture_win7.pcap 6.4M confirmed; biargus/binetflow per capture; MD5/SHA256 per row on datasets.html; direct HTTP no login"
+    },
+    {
+      "candidate_id": "CAN-04",
+      "candidate_name": "Android Mischief Dataset (8 Android RATs)",
+      "category": "backdoor",
+      "dimension_scores": {
+        "raw_packet_availability": 100,
+        "label_reliability": 50,
+        "session_independence": 70,
+        "collection_provenance": 85,
+        "x9_feature_compatibility": 60,
+        "access_storage_feasibility": 95
+      },
+      "weighted_score": 75.25,
+      "verdict": "CONDITIONAL CANDIDATE FOUND",
+      "confidence": "HIGH",
+      "conditions": [ "Labels are per-action (timestamped logs + screenshots), not flow-level — flow labels must be derived from packet-to-action traceability", "8 independent RAT executions but shared collection environment (one phone/emulator + attacker VM) — E3-like session independence", "Zip download protected by password 'infected' (not a login barrier)" ],
+      "evidence": "Stratosphere Insider page; Mendeley Data DOI 10.17632/xbx2j63xfd.2 (V2, 2021); CC BY 4.0; one pcap per RAT = whole-infection traffic"
+    },
+    {
+      "candidate_id": "CAN-01",
+      "candidate_name": "Universidad Pública de Navarra Ransomware Repository (IEEE DataPort)",
+      "category": "ransomware",
+      "dimension_scores": {
+        "raw_packet_availability": 30,
+        "label_reliability": 30,
+        "session_independence": 10,
+        "collection_provenance": 50,
+        "x9_feature_compatibility": 20,
+        "access_storage_feasibility": 0
+      },
+      "weighted_score": 24.50,
+      "verdict": "NO DEFENSIBLE CANDIDATE (NOT DEFENSIBLE for X9 validation)",
+      "confidence": "HIGH",
+      "conditions": [ "Raw PCAP unconfirmed — format field claims .pcap but no .pcap/.pcapng/.cap filename enumerated; only .txt summaries and .zip archives published", "Labels at sample/directory level only; per-flow family labels not confirmed", "All collection on one machine in one environment (single common environment E3 / same session S4)", "IEEE DataPort login required — explicitly prohibited by task rules; total >650 GB, largest unit 412.79 GB, exceeds 477 GB disk" ],
+      "evidence": "IEEE DataPort page listing (DOI 10.21227/qnyn-q136); 19 enumerated files/units; X13 acquisition feasibility report"
+    },
+    {
+      "candidate_id": "CAN-05",
+      "candidate_name": "CTU-13 Dataset (botnet captures)",
+      "category": "general_intrusion",
+      "dimension_scores": {
+        "raw_packet_availability": 40,
+        "label_reliability": 80,
+        "session_independence": 70,
+        "collection_provenance": 90,
+        "x9_feature_compatibility": 20,
+        "access_storage_feasibility": 90
+      },
+      "weighted_score": 63.50,
+      "verdict": "REJECTED (botnet/C&C classes only; not ransomware or backdoor; complete PCAP withheld for privacy)",
+      "confidence": "MEDIUM",
+      "conditions": [ "Classes are Botnet/C&C/Normal/Background — no ransomware or backdoor class", "Complete PCAP (all traffic) explicitly withheld for privacy; only botnet-only pcap distributed" ],
+      "evidence": "STRATOSPHERE IPS CTU-13 page; Computers & Security 2014 DOI 10.1016/j.cose.2014.05.011; flow labels documented via biargus/binetflow"
+    },
+    {
+      "candidate_id": "CAN-06",
+      "candidate_name": "IoT-23 Dataset (IoT botnets + one Trojan)",
+      "category": "general_intrusion",
+      "dimension_scores": {
+        "raw_packet_availability": 80,
+        "label_reliability": 70,
+        "session_independence": 70,
+        "collection_provenance": 85,
+        "x9_feature_compatibility": 30,
+        "access_storage_feasibility": 60
+      },
+      "weighted_score": 67.25,
+      "verdict": "REJECTED (IoT botnets; no ransomware class; one Trojan scenario only; full PCAP only in ~21 GB package)",
+      "confidence": "HIGH",
+      "conditions": [ "No ransomware class; backdoor represented by one Trojan scenario (42-1) only — insufficient for backdoor class validation", "Raw PCAP only in ~21 GB full package; small package excludes pcaps" ],
+      "evidence": "STRATOSPHERE IPS page; Zenodo DOI 10.5281/zenodo.4743746; Zeek conn.log.labeled flow labels"
+    },
+    {
+      "candidate_id": "CAN-07",
+      "candidate_name": "CIC-IDS2017 (UNB)",
+      "category": "general_intrusion",
+      "dimension_scores": {
+        "raw_packet_availability": 80,
+        "label_reliability": 75,
+        "session_independence": 50,
+        "collection_provenance": 80,
+        "x9_feature_compatibility": 20,
+        "access_storage_feasibility": 70
+      },
+      "weighted_score": 63.00,
+      "verdict": "REJECTED (no ransomware or backdoor attack classes despite PCAP availability)",
+      "confidence": "MEDIUM",
+      "conditions": [ "Attack taxonomy: Brute Force, DoS, Heartbleed, Web Attack, Infiltration, Botnet, Port Scan, DDoS — no ransomware, no backdoor", "Session independence (5 daily captures) not explicitly documented" ],
+      "evidence": "UNB/CIC page; ICISSP 2018 paper; ~55 GB total PCAPs; CICFlowMeter flow labels"
+    },
+    {
+      "candidate_id": "CAN-08",
+      "candidate_name": "UNSW-NB15 (IXIA-generated)",
+      "category": "general_intrusion",
+      "dimension_scores": {
+        "raw_packet_availability": 60,
+        "label_reliability": 40,
+        "session_independence": 30,
+        "collection_provenance": 30,
+        "x9_feature_compatibility": 30,
+        "access_storage_feasibility": 20
+      },
+      "weighted_score": 37.00,
+      "verdict": "REJECTED (attack families not confirmed as ransomware/backdoor; ~100 GB raw PCAP; CC BY-NC-SA)",
+      "confidence": "LOW",
+      "conditions": [ "Attack taxonomy not documented as ransomware/backdoor in public summary", "Raw PCAP ~100 GB exceeds practical laptop headroom; CC BY-NC-SA restricts reuse", "Session independence and provenance not documented" ],
+      "evidence": "Suricata public data sets listing; UNSW project page"
+    },
+    {
+      "candidate_id": "CAN-09",
+      "candidate_name": "913 Malicious Network Traffic PCAPs (IEEE DataPort, IoT)",
+      "category": "general_intrusion",
+      "dimension_scores": {
+        "raw_packet_availability": 40,
+        "label_reliability": 20,
+        "session_independence": 30,
+        "collection_provenance": 25,
+        "x9_feature_compatibility": 20,
+        "access_storage_feasibility": 0
+      },
+      "weighted_score": 24.75,
+      "verdict": "REJECTED (IoT-focused; malware families unspecified; login required; raw PCAP status not explicitly confirmed)",
+      "confidence": "MEDIUM",
+      "conditions": [ "IEEE DataPort login required — prohibited by task rules", "Malware families not specified; binary classification referenced only", "Raw PCAP status not explicitly confirmed in file inventory" ],
+      "evidence": "IEEE DataPort listing DOI 10.21227/pda3-zy88; 3 ZIPs ≈125 MB total"
+    },
+    {
+      "candidate_id": "CAN-10",
+      "candidate_name": "RansomSet (Cuckoo Sandbox API-call counts)",
+      "category": "ransomware",
+      "dimension_scores": {
+        "raw_packet_availability": 10,
+        "label_reliability": 10,
+        "session_independence": 10,
+        "collection_provenance": 20,
+        "x9_feature_compatibility": 0,
+        "access_storage_feasibility": 10
+      },
+      "weighted_score": 10.00,
+      "verdict": "REJECTED (INCOMPATIBLE — no network/PCAP data; system-call CSV only)",
+      "confidence": "MEDIUM",
+      "conditions": [ "INCOMPATIBLE: no packet lengths, timestamps, TCP flags, or bidirectional flows — X9 Set A features cannot be computed", "Single Windows 7 VM via Cuckoo Sandbox (same session S4)" ],
+      "evidence": "GitHub gabrielolivs/RansomSet README; Cuckoo Sandbox behavioral analysis"
+    },
+    {
+      "candidate_id": "CAN-11",
+      "candidate_name": "Ransomware Dataset 2024 (Air University, Zenodo)",
+      "category": "ransomware",
+      "dimension_scores": {
+        "raw_packet_availability": 5,
+        "label_reliability": 15,
+        "session_independence": 5,
+        "collection_provenance": 50,
+        "x9_feature_compatibility": 0,
+        "access_storage_feasibility": 90
+      },
+      "weighted_score": 21.50,
+      "verdict": "REJECTED (INCOMPATIBLE — CSV feature table only; no network packets)",
+      "confidence": "HIGH",
+      "conditions": [ "INCOMPATIBLE: no network/PCAP data — malware sample feature table, not traffic captures", "Binary malicious/benign labels only; not flow labels" ],
+      "evidence": "Zenodo DOI 10.5281/zenodo.13890887; 20.7 MB single CSV; CC BY 4.0"
+    },
+    {
+      "candidate_id": "CAN-12",
+      "candidate_name": "Ransomware Dataset (Akira and Lockbit) 2025 (Zenodo)",
+      "category": "ransomware",
+      "dimension_scores": {
+        "raw_packet_availability": 5,
+        "label_reliability": 5,
+        "session_independence": 5,
+        "collection_provenance": 30,
+        "x9_feature_compatibility": 0,
+        "access_storage_feasibility": 90
+      },
+      "weighted_score": 16.50,
+      "verdict": "REJECTED (INCOMPATIBLE — Excel spreadsheet only; no network packets)",
+      "confidence": "HIGH",
+      "conditions": [ "INCOMPATIBLE: no network/PCAP data — single Excel file", "No flow/packet labels of any kind" ],
+      "evidence": "Zenodo DOI 10.5281/zenodo.14788965; 23.9 kB single Excel; CC BY 4.0"
+    }
+  ],
+  "ranking": [
+    { "rank": 1, "candidate_id": "CAN-02", "weighted_score": 93.75, "verdict": "STRONG CANDIDATE FOUND" },
+    { "rank": 1, "candidate_id": "CAN-03", "weighted_score": 93.75, "verdict": "STRONG CANDIDATE FOUND" },
+    { "rank": 3, "candidate_id": "CAN-04", "weighted_score": 75.25, "verdict": "CONDITIONAL CANDIDATE FOUND" },
+    { "rank": 4, "candidate_id": "CAN-05", "weighted_score": 63.50, "verdict": "REJECTED — class mismatch" },
+    { "rank": 5, "candidate_id": "CAN-06", "weighted_score": 67.25, "verdict": "REJECTED — class mismatch" },
+    { "rank": 6, "candidate_id": "CAN-07", "weighted_score": 63.00, "verdict": "REJECTED — class mismatch" },
+    { "rank": 7, "candidate_id": "CAN-08", "weighted_score": 37.00, "verdict": "REJECTED" },
+    { "rank": 8, "candidate_id": "CAN-01", "weighted_score": 24.50, "verdict": "NO DEFENSIBLE CANDIDATE" },
+    { "rank": 9, "candidate_id": "CAN-09", "weighted_score": 24.75, "verdict": "REJECTED" },
+    { "rank": 10, "candidate_id": "CAN-11", "weighted_score": 21.50, "verdict": "REJECTED — INCOMPATIBLE" },
+    { "rank": 11, "candidate_id": "CAN-12", "weighted_score": 16.50, "verdict": "REJECTED — INCOMPATIBLE" },
+    { "rank": 12, "candidate_id": "CAN-10", "weighted_score": 10.00, "verdict": "REJECTED — INCOMPATIBLE" }
+  ],
+  "final_determination": {
+    "gate": "STRONG CANDIDATE FOUND",
+    "primary_candidates": [ "CAN-02 Stratosphere MCF Ransomware Captures", "CAN-03 Stratosphere MCF Backdoor/RAT Captures" ],
+    "conditional_candidate": [ "CAN-04 Android Mischief Dataset" ],
+    "rationale": "CAN-02 and CAN-03 offer confirmed raw PCAP per capture, bidirectional flow files, direct HTTP download without login, MD5/SHA256 checksums, per-capture independence across 2013-2017, and Stratosphere Laboratory/CTU provenance. Flow labels are documented for the CTU-13 subset (captures 42-54) and per-capture verification is recommended for the ransomware (176-299) and backdoor subsets. CAN-04 is conditional: raw PCAP confirmed per RAT but labels are per-action, requiring flow-derivation, and the collection environment is shared (one phone/emulator + attacker VM). All other candidates are rejected: no target classes (CAN-05, CAN-06, CAN-07, CAN-08), login required / raw PCAP unconfirmed (CAN-01, CAN-09), or no network packet data whatsoever (CAN-10, CAN-11, CAN-12)."
+  }
+}

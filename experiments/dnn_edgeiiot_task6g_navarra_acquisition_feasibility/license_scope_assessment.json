@@ -1,0 +1,22 @@
+{
+  "task": "6G-X13",
+  "source": "Universidad Pública de Navarra — IEEE DataPort (DOI 10.21227/qnyn-q136)",
+  "audit_date_utc": "2026-12-07",
+  "stated_license": "Creative Commons Attribution (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/",
+  "license_location_on_page": "Dataset level (IEEE DataPort metadata)",
+  "license_applies_to_all_files": "UNCLEAR — stated at dataset level; no explicit statement separates coverage of metadata versus individual files",
+  "license_applies_to_metadata_only": "Not stated as metadata-only; treated as dataset-level license pending confirmation",
+  "attribution_required": "Yes — CC BY 4.0 requires attribution",
+  "academic_use_permitted": "Yes — CC BY 4.0 permits academic use with attribution",
+  "commercial_use_permitted": "Yes — CC BY 4.0 permits commercial use with attribution",
+  "license_verified_vs_assumed": "Verified as stated on IEEE DataPort page; scope (all files vs metadata only) not explicitly confirmed",
+  "original_upna_site_license": "Not confirmed — original site (dataset.tlm.unavarra.es) unreachable; license on original site not readable",
+  "ieee_mirror_license": "CC BY 4.0 (IEEE DataPort dataset page)",
+  "can_verify_license_applies_to_every_component": "No — no per-file license statements published",
+  "access_restriction_separate_from_license": "Yes — IEEE DataPort login required to download; license (CC BY 4.0) governs reuse, login governs access",
+  "download_without_license_acceptance": "Not documented",
+  "redistribution_permitted": "Yes — CC BY 4.0 permits redistribution with attribution",
+  "derivative_works_permitted": "Yes — CC BY 4.0 permits adaptations with attribution",
+  "conflict_with_edge_iiotset_license":"No conflict documented — Edge-IIoTset X8 sources are CC BY-NC-SA 4.0 (Kaggle mirror), separate collection",
+  "license_scope_verified": "PARTIAL — license type verified at dataset level; per-file scope not confirmed"
+}

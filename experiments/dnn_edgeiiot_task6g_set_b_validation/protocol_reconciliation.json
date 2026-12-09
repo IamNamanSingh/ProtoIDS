@@ -1,0 +1,79 @@
+{
+  "generated_utc": "2026-12-07T00:00:00Z",
+  "phase": "phase5_compatibility_and_protocol_design",
+  "read_only": true,
+  "discrepancy": {
+    "task6c_prose_claim": "Normal + 12 attack families = 13 known classes (unknown index 13, total 14, 39 prototypes)",
+    "task6c_table_actual": "12 known classes (Normal + 11 attack families)",
+    "task6f_implementation": "N_KNOWN_CLASSES=12, UNKNOWN_CLASS_INDEX=12, TOTAL_MODEL_CLASSES=13, 36 prototypes",
+    "dataset_reality": "12 known classes + Uploading withheld + 2 excluded = 15 total Attack_type values",
+    "explanation": "Task 6C's prose says '13 known classes' because it counts Uploading as if it were a 13th known class, while its own table (and the implementation) correctly treat Uploading as the withheld unknown. The table correctly lists 12 known classes (Normal + 11 attacks). The prose's '13' is a documentation error: Uploading is the 12th attack family but is withheld as unknown, not counted as known. Task 6F's implementation (12 known, unknown=12, total=13) matches the dataset and Task 6C's table; Task 6C's prose is internally inconsistent with both.",
+    "old_protocol_internally_consistent": false,
+    "inconsistency": "Prose claims 13 known / unknown=13 / total=14; table lists 12 known; implementation uses 12 known / unknown=12 / total=13."
+  },
+  "split_compatibility": {
+    "group_aware_split_logic_reusable": true,
+    "rationale": "Duplicate-group IDs are hashed over retained features only; changing the feature set changes group membership, so partitions must be regenerated. Split ratios (70/15/15), seed 42, and stratification remain valid.",
+    "partitions_must_be_regenerated": true
+  },
+  "preprocessing_compatibility": {
+    "scaler_code_reusable": true,
+    "rationale": "StandardScaler code itself is feature-agnostic; with the new 5 features, fit on known-train only and assert n_samples_seen_ equals the new known-train row count. New scaler statistics and arrays are generated under a new directory; no existing scaler artifact is modified.",
+    "new_scaler_statistics_required": true,
+    "existing_scaler_untouched": true
+  },
+  "proposed_protocol_spec": {
+    "name": "Task 6C-rev2 / Task 6D-redesign (proposed, not implemented)",
+    "known_classes": [
+      "Backdoor",
+      "DDoS_HTTP",
+      "DDoS_ICMP",
+      "DDoS_TCP",
+      "DDoS_UDP",
+      "Normal",
+      "Password",
+      "Port_Scanning",
+      "Ransomware",
+      "SQL_injection",
+      "Vulnerability_scanner",
+      "XSS"
+    ],
+    "n_known": 12,
+    "unknown_class": "Uploading",
+    "unknown_index": 12,
+    "total_model_classes": 13,
+    "excluded_classes": [
+      "MITM",
+      "Fingerprinting"
+    ],
+    "features": [
+      "tcp.len",
+      "tcp.flags",
+      "tcp.flags.ack",
+      "icmp.checksum",
+      "tcp.connection.syn"
+    ],
+    "feature_order": [
+      "tcp.len",
+      "tcp.flags",
+      "tcp.flags.ack",
+      "icmp.checksum",
+      "tcp.connection.syn"
+    ],
+    "input_dim": 5,
+    "prototypes_per_class": 3,
+    "total_prototypes": 36,
+    "embedding_dim": 32,
+    "split": "group-aware stratified 70/15/15, seed 42",
+    "scaler": "StandardScaler fit on known-train only, n_samples_seen_ guard",
+    "threshold": "90th percentile of known-validation min distances, recalibrated"
+  },
+  "frozen_artifact_preservation": {
+    "task6a_6g_source_untouched": true,
+    "task6c_protocol_untouched": true,
+    "task6d2_scaler_untouched": true,
+    "task6g_model_untouched": true,
+    "original_csv_untouched": true,
+    "rationale": "New protocol version is specified under a new directory; no existing artifact is modified, overwritten, or deleted."
+  }
+}

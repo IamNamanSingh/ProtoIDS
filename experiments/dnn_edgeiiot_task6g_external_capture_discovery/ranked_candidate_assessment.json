@@ -1,0 +1,79 @@
+{
+  "task": "6G-X11",
+  "assessment_type": "Ranked candidate assessment — external independent attack-capture discovery and compatibility audit",
+  "overall_verdict": "PARTIAL CANDIDATE FOUND",
+  "verdict_rationale": "Suitable leads exist (PCAP-available malware-traffic collections), but no single candidate fully satisfies all requirements simultaneously (documented Ransomware OR Backdoor PCAP captures + defensible per-class labels + verified independent provenance + confirmed access with integrity). The strongest reachable lead is malware-traffic-analysis.net (individual ransomware-adjacent PCAP captures), but it is an ad-hoc archive rather than a formal labeled dataset, so its labels, capture count, license, and integrity are undocumented. The strongest fully-documented PCAP collections (IoT-23, CTU-13, 913 Malicious PCAPs) lack Ransomware/Backdoor per-class labels. The dedicated ransomware PCAP lead (unavarra.es) is unreachable. The dedicated ransomware labeled set (Zenodo Ransomware Dataset 2024) is CSV-only (no PCAP). Credible independent Ransomware datasets: 0 fully verified. Credible independent Backdoor datasets: 0 fully verified. A positive verdict does not authorize downloads.",
+  "number_of_credible_independent_ransomware_datasets": 0,
+  "number_of_credible_independent_backdoor_datasets": 0,
+  "best_candidate_for_future_acquisition": null,
+  "best_candidate_rationale": "No candidate cleanly qualifies as the single best candidate for a future independently approved acquisition task. Two leads require explicit user approval and further investigation before any acquisition: (a) unavarra.es Ransomware PCAP repository (University of Navarra) — claims to be a ransomware PCAP repository but is currently unreachable (ECONNREFUSED); re-check availability and verify contents/labels/license if it returns; (b) malware-traffic-analysis.net — reachable archive with ransomware-adjacent PCAP captures; requires manual survey to confirm ransomware/backdoor labels, capture count, labeling scheme, license/password restrictions, and integrity. Neither is a documented, label-verified, access-confirmed candidate today.",
+  "ranked_candidates": [
+    {
+      "rank": 1,
+      "candidate_name": "malware-traffic-analysis.net",
+      "why_relevant": "Reachable public archive of packet captures (pcap) for malware-infection training exercises spanning 2013–2026; ransomware infections are among the malware categories Brad Duncan documents, so ransomware PCAP captures may exist.",
+      "evidence_for_independence": "Independent operator (Brad Duncan), separate from Edge-IIoTset, separate collection/archive. Classified I3 (independence cannot be established confidently from public excerpt).",
+      "attack_classes_represented": "Ransomware/Backdoor/Trojan not mentioned in the public excerpt; unconfirmed. Requires manual survey.",
+      "packet_captures_available": "PCAPs referenced for training exercises; downloadable malware-infection captures not detailed in public excerpt (UNKNOWN).",
+      "compatibility_with_frozen_x9_features": "UNKNOWN — public excerpt lacks documentation of labels, capture count, labeling scheme, capture duration/size, license, checksums.",
+      "licensing_access_constraints": "License undocumented; password-protected zips are common on this site but not confirmed in excerpt.",
+      "main_scientific_limitation": "Ad-hoc archive, not a formal labeled dataset; no per-class labels, no documented capture sessions, no integrity checksums; cannot be treated as a defensible validation dataset without further investigation."
+    },
+    {
+      "rank": 2,
+      "candidate_name": "IoT-23 Dataset",
+      "why_relevant": "Well-documented, independently collected (Stratosphere Laboratory / CTU University, 2020), PCAP-available labeled malware+benign IoT traffic dataset with 23 scenarios and flow-level labels via Zeek conn.log + Flaber script.",
+      "evidence_for_independence": "Separate institution, collection period (2020), and DOI (10.5281/zenodo.4743746) from Edge-IIoTset. Classified I2.",
+      "attack_classes_represented": "Botnets (Mirai, Torii, Okiru, Kenjiro, Gagfyt, Hakai, IRCBot, Linux.Hajime, Muhstik, Hide and Seek) and one Trojan capture; NO Ransomware class and NO Backdoor class documented.",
+      "packet_captures_available": "Yes — full download includes original .pcap files (~21 GB full, ~8.8 GB labeled-flows version).",
+      "compatibility_with_frozen_x9_features": "MEDIUM — PCAPs available and flow-label association documented; packet lengths, timestamps, and direction support flow-feature computation. BUT no Ransomware/Backdoor labels, so usable only as benign/background reference or for botnet/CTU-13-style secondary analysis, not as Ransomware validation target.",
+      "licensing_access_constraints": "License not specified on page; public download links provided; no checksums published.",
+      "main_scientific_limitation": "No Ransomware or Backdoor class labels; license unspecified; capture lengths vary due to 24-hour rotation."
+    },
+    {
+      "rank": 3,
+      "candidate_name": "CTU-13 Dataset",
+      "why_relevant": "Independently collected (CTU University / Stratosphere Laboratory, 2011), labeled botnet PCAP dataset with 13 scenarios, botnet-only .pcap per scenario plus Argus bidirectional NetFlows.",
+      "evidence_for_independence": "Separate institution, capture period (2011), and paper (DOI 10.1016/j.cose.2014.05.011) from Edge-IIoTset. Classified I2.",
+      "attack_classes_represented": "Thirteen botnet samples (families not named in visible text — tables are images); C&C Channels label present but no explicit Backdoor class; no Ransomware class.",
+      "packet_captures_available": "Yes (botnet-only .pcap per scenario); complete mixed-traffic pcap NOT available for privacy.",
+      "compatibility_with_frozen_x9_features": "LOW — PCAP available (botnet-only) and flow-level labels map to captures, but no explicit Ransomware/Backdoor labels and complete pcap restricted.",
+      "licensing_access_constraints": "License not stated; complete-pcap access restricted for privacy; authoritative copy at mcfp.felk.cvut.cz.",
+      "main_scientific_limitation": "No explicit Ransomware/Backdoor labels; complete mixed-traffic pcap unavailable; unidirectional NetFlows outdated."
+    },
+    {
+      "rank": 4,
+      "candidate_name": "Zenodo Ransomware Dataset 2024",
+      "why_relevant": "Dedicated ransomware labeled dataset (11 ransomware families incl. WannaCry, LockBit, REvil, Ryuk, etc.), CC BY 4.0, open access, DOI 10.5281/zenodo.13890887.",
+      "evidence_for_independence": "Separate institution (Air University) and publication (Oct 2024) from Edge-IIoTset. Classified I2.",
+      "attack_classes_represented": "Ransomware: 11 families documented. Backdoor: No.",
+      "packet_captures_available": "No — only Final_Dataset_without_duplicate.csv (20.7 MB); no PCAP files.",
+      "compatibility_with_frozen_x9_features": "INCOMPATIBLE — no packet-level information (no PCAP), so flow duration, rates, bursts, packet-length distributions, and bidirectional flows cannot be computed.",
+      "licensing_access_constraints": "Open; no login/payment documented; md5 checksum published for CSV only.",
+      "main_scientific_limitation": "CSV-only (flow/feature samples, not packet captures); exact four-category scheme unspecified; label-generation methodology not documented."
+    },
+    {
+      "rank": 5,
+      "candidate_name": "913 Malicious Network Traffic PCAPs and Binary Visualisation Images",
+      "why_relevant": "IEEE DataPort open-access malicious-traffic PCAP collection (University of Portsmouth, 2021, DOI 10.21227/pda3-zy88) with 913 PCAPs across five attack scenarios.",
+      "evidence_for_independence": "Separate institution and collection (2021) from Edge-IIoTset. Classified I2.",
+      "attack_classes_represented": "Binary normal vs malicious only; five attack scenarios documented; no explicit Ransomware or Backdoor per-class labels.",
+      "packet_captures_available": "Yes (attack scenario packet captures, 56.72 MB bundle).",
+      "compatibility_with_frozen_x9_features": "LOW — PCAPs available but only binary labels (no per-class ransomware/backdoor); protocol/timing/capture specifics undocumented.",
+      "licensing_access_constraints": "CC BY 4.0; IEEE DataPort login or free account required; no checksums published.",
+      "main_scientific_limitation": "Binary normal/malicious labels only (no per-class Ransomware/Backdoor); IEEE login required; few compatibility details documented."
+    }
+  ],
+  "candidates_excluded_not_ranked": [
+    {
+      "candidate_name": "unavarra.es Ransomware PCAP repository",
+      "reason_excluded": "Host unreachable (ECONNREFUSED on https://dataset.tlm.unavarra.es:443) across all attempted paths; cannot verify existence, contents, labels, PCAP availability, license, or provenance. Re-check if it returns online.",
+      "classification_if_reachable": "Potentially I2/I1 if it is a genuine University of Navarra ransomware PCAP repository; compatibility UNKNOWN until contents verified."
+    },
+    {
+      "candidate_name": "brett-fitz/malware-pcap (GitHub)",
+      "reason_excluded": "Contains infostealers/loaders (AsyncRAT, FormBook, LokiBot, RedLine, AgentTesla, SquirrelWaffle) — none explicitly Ransomware or Backdoor; PCAP downloadability unconfirmed (empty directories reported); no collection environment, labeling, license, or size documentation.",
+      "classification": "I3 (independence not established confidently); compatibility LOW."
+    }
+  ]
+}

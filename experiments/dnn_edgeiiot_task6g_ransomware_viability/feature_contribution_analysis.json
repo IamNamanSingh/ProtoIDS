@@ -1,0 +1,162 @@
+{
+  "leave_one_out_ransomware_vs_normal": {
+    "omit_tcp.len": {
+      "subset": [
+        "tcp.flags",
+        "icmp.checksum",
+        "tcp.connection.syn"
+      ],
+      "feature_results": {
+        "tcp.flags": {
+          "cohens_d_ransomware_vs_normal": 0.0841,
+          "interpretation": "negligible"
+        },
+        "icmp.checksum": {
+          "cohens_d_ransomware_vs_normal": -0.0011,
+          "interpretation": "negligible"
+        },
+        "tcp.connection.syn": {
+          "cohens_d_ransomware_vs_normal": 0.0063,
+          "interpretation": "negligible"
+        }
+      }
+    },
+    "omit_tcp.flags": {
+      "subset": [
+        "tcp.len",
+        "icmp.checksum",
+        "tcp.connection.syn"
+      ],
+      "feature_results": {
+        "tcp.len": {
+          "cohens_d_ransomware_vs_normal": 0.0958,
+          "interpretation": "negligible"
+        },
+        "icmp.checksum": {
+          "cohens_d_ransomware_vs_normal": -0.0011,
+          "interpretation": "negligible"
+        },
+        "tcp.connection.syn": {
+          "cohens_d_ransomware_vs_normal": 0.0063,
+          "interpretation": "negligible"
+        }
+      }
+    },
+    "omit_icmp.checksum": {
+      "subset": [
+        "tcp.len",
+        "tcp.flags",
+        "tcp.connection.syn"
+      ],
+      "feature_results": {
+        "tcp.len": {
+          "cohens_d_ransomware_vs_normal": 0.0958,
+          "interpretation": "negligible"
+        },
+        "tcp.flags": {
+          "cohens_d_ransomware_vs_normal": 0.0841,
+          "interpretation": "negligible"
+        },
+        "tcp.connection.syn": {
+          "cohens_d_ransomware_vs_normal": 0.0063,
+          "interpretation": "negligible"
+        }
+      }
+    },
+    "omit_tcp.connection.syn": {
+      "subset": [
+        "tcp.len",
+        "tcp.flags",
+        "icmp.checksum"
+      ],
+      "feature_results": {
+        "tcp.len": {
+          "cohens_d_ransomware_vs_normal": 0.0958,
+          "interpretation": "negligible"
+        },
+        "tcp.flags": {
+          "cohens_d_ransomware_vs_normal": 0.0841,
+          "interpretation": "negligible"
+        },
+        "icmp.checksum": {
+          "cohens_d_ransomware_vs_normal": -0.0011,
+          "interpretation": "negligible"
+        }
+      }
+    }
+  },
+  "tcp_len_vs_tcp_flags": {
+    "pearson_full_dataset": 0.124726,
+    "pearson_ransomware": 0.705805,
+    "interpretation": "tcp.len and tcp.flags are weakly correlated (|r|<0.15) \u2014 they carry largely independent information."
+  },
+  "icmp_checksum_scope_vs_normal": {
+    "Backdoor": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 24862
+    },
+    "DDoS_HTTP": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 49911
+    },
+    "DDoS_ICMP": {
+      "cohens_d_vs_normal": 6.6823,
+      "interpretation": "large",
+      "n_class": 116436
+    },
+    "DDoS_TCP": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 50062
+    },
+    "DDoS_UDP": {
+      "cohens_d_vs_normal": -0.0012,
+      "interpretation": "negligible",
+      "n_class": 121568
+    },
+    "Password": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 50153
+    },
+    "Port_Scanning": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 22564
+    },
+    "Ransomware": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 10925
+    },
+    "SQL_injection": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 51203
+    },
+    "Vulnerability_scanner": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 50110
+    },
+    "XSS": {
+      "cohens_d_vs_normal": -0.0011,
+      "interpretation": "negligible",
+      "n_class": 15915
+    }
+  },
+  "tcp_connection_syn_port_scanning": {
+    "cohens_d": 1.7081,
+    "port_scanning_pct_syn_1": 44.26,
+    "normal_pct_syn_1": 5.22,
+    "interpretation": "tcp.connection.syn meaningfully separates Port_Scanning from Normal"
+  },
+  "ransomware_feature_contribution_summary": {
+    "tcp.len": "weak individual separation (d~0.10); contributes magnitude information independent of tcp.flags",
+    "tcp.flags": "weak individual separation (d~0.08); bitfield carrying protocol state",
+    "icmp.checksum": "near-constant zero for Ransomware \u2014 no contribution to Ransomware separation",
+    "tcp.connection.syn": "near-zero effect for Ransomware (d~0.01) \u2014 no contribution to Ransomware separation"
+  }
+}

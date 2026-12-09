@@ -1,0 +1,64 @@
+{
+  "task": "6G-X22",
+  "title": "SHA-256 integrity hashes for X22 final-dataset-clearance deliverables",
+  "generated_at_utc": "2026-12-08T00:00:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum equivalent (Python hashlib, binary read)",
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). All 11 deliverables plus the clearance report were hashed after their final write; no deliverable or report was modified after hashing. No existing file was modified or deleted by this task. All work is read-only investigation and specification except the authorized (but blocked-by-auth) UNSW-NB15 reacquisition attempt; no partitions, training, inference, calibration, prototype initialization, test evaluation, dataset cleanup, source/config changes, CICIoT2023 access, commits/pushes. No imputer/scaler/encoder was fitted or persisted.",
+  "deliverables": [
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_provenance_and_license.json",
+      "sha256": "05cb6d2d686eaddfbfece884386dc6d6964bb7f8d61dd1a9921ca20a13b08ece"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_duplicate_group_distribution.csv",
+      "sha256": "b267e6305fe050eb6e8e1350615919fc740bc545bf93ee8c047720a49ce7aa2e"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_duplicate_label_conflicts.json",
+      "sha256": "d8cc93062cc7dfaf62e19f36c4612bbfd2de009c125d4572a79dbc9bdc1734d5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_final_preprocessing_protocol.json",
+      "sha256": "228121d2a9483c7fc1ca2666b817d695f0cd80fa1343fc17a48ea0c21cfc2ab1"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_authoritative_source_verification.json",
+      "sha256": "a5902f33cab7f6292bf78e73c9f8309ecc8e51e7a3ceb96457cf934d1e2cc849"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_authoritative_download_inventory.csv",
+      "sha256": "a94359613ad4a815b327d837980b4fa7e8c4cd36a1e83e2c3d11574f0eca2563"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_authoritative_vs_mirror_comparison.json",
+      "sha256": "2ddadfd461d2e3eaf455d9209d15e123fb12246026b6ac67ebe566f2bd3392da"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_final_overlap_policy.json",
+      "sha256": "d775568f9231c4bf8d2dda1de8395bb8dbb005b7b23c072eeb2695cc28725e76"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/xiiotid_final_experiment_protocol.json",
+      "sha256": "73cb9caa9ebe514dbc0278389c3e07ea3a1856a608b5e21403450fd52223d7d4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/unsw_final_experiment_protocol.json",
+      "sha256": "1ae464adc8d99ebb0087e168a614bf098c9151bfa7c8dc38e85216206f46b0fc"
+    },
+    {
+      "path": "experiments/protoids_task6g_x22_final_dataset_clearance/final_dataset_clearance_matrix.csv",
+      "sha256": "fba2798c99c19bec15efe92f66464960c7f219828034dffd27a5641efe40c2a4"
+    }
+  ],
+  "resolution_report": {
+    "path": "reports/task6g_x22_final_dataset_clearance_report.md",
+    "sha256": "dbacfc9fa7b7596e225152635877eb260935602a5f8deaf9cd69e7c97f90fbd6"
+  },
+  "clearance_verdicts": {
+    "X-IIoTID": "BLOCKED (license unresolved)",
+    "UNSW-NB15": "CLEARED WITH DOCUMENTED LIMITATIONS",
+    "CICIoT2023_reference": "READY FOR EXPERIMENT (Task 5 baseline, frozen; not part of X22 execution)"
+  },
+  "stop_condition": "STOP after X22 \u2014 await explicit user approval before any X23 experiment execution (no partitions/training/inference/calibration/prototype initialization/source-config modification)."
+}

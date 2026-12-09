@@ -1,0 +1,6 @@
+{
+  "dataset_path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+  "dataset_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+  "expected_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+  "hash_matches_frozen": true
+}

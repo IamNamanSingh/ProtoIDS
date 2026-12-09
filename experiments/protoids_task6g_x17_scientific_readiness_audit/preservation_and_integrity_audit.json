@@ -1,0 +1,14 @@
+{
+  "task": "6G-X17",
+  "title": "Preservation and integrity audit of Task 5B-5P and 6A-X16 artifacts",
+  "generated_at_utc": "2026-12-07T23:40:00Z",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "git_branch": "protoids-next",
+  "working_tree_state": "Dirty with expected Task 5D.2 changes only: src/protoids/train_protoids.py (modified), src/protoids/training.py (modified). Preserved — not modified by X17.",
+  "ciciot2023_artifacts_preserved": "experiments/reproducibility_2026_12_05/ (task5b-task5n processed partitions + results) and reports/task5*_* plus reports/ProtoIDS_Final_* (report source, docx, pdf, verification, changelog, consolidation, executive summary, ledger, provenance JSON, figures) — present and unmodified",
+  "dnn_edgeiiot_artifacts_preserved": "Task 6D.2 corrected scaler copy present; original 37 Task 6D files preserved byte-identical; Task 6F implementation frozen under experiments/dnn_edgeiiot_task6f_implementation/; Task 6G baseline directory and Run 2 epoch-0 partial checkpoint preserved as forensic evidence (overwrite protection blocks rerun)",
+  "x17_writes": "New files only under experiments/protoids_task6g_x17_scientific_readiness_audit/ (14 deliverables) plus new report reports/task6g_x17_protoids_scientific_readiness_and_final_strategy_report.md. No existing file read, modified, deleted, or overwritten by X17.",
+  "processes": "No process terminated or modified. PIDs 457 and 316: not found (neither present nor touched).",
+  "integrity_checks": "All read-only accesses complied with the standing restrictions. No integrity check failure encountered.",
+  "deliverable_integrity": "SHA-256 manifest for all 13 non-self X17 deliverables plus the final report is recorded in output_hashes.json (the manifest is excluded from its own hash list as self-referential; the report hash was added after its final write)."
+}

@@ -1,0 +1,31 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "output_hashes",
+  "task": "6G-X7 — Original Traffic Data Availability and Feature Recovery Feasibility Audit",
+  "hash_algorithm": "SHA-256",
+  "hash_format": "hex digest",
+  "verified_at": "after all deliverables written; re-verified stable on second pass (first six hashes identical across runs)",
+  "deliverables": {
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/repository_structure_audit.json": "0df78cf1e4cf16e3638591466e2253ef3d6f1de2a1a8eb0f866a9a1296c55dd7",
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/existing_csv_information_audit.json": "1252714d54ed7b5742a5a0c04fcf5113f3e3e2b5aa447b4a1aaa1bdf30f74b40",
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/pcap_feature_recovery_matrix.json": "6b17e9a34840b5104943e08ca74e7231bed2d5cc4a57e12d6bb6db7146203e93",
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/ransomware_data_availability.json": "9746e8677031d93f8062937e1e1b50e3b2985fab9948d46772379d51b0d3cb98",
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/download_storage_estimates.json": "4448fa5674b8e29e66bc73a63cef97e305522f14f4fe846cb8e7357ff85139eb",
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/scientific_recommendation.json": "f54a8d7ff9b5ac4dec80d2d3648137c98a70e94e9ad3356526a8f015b5b2e570",
+    "experiments/dnn_edgeiiot_task6g_original_data_feasibility/data_provenance.json": "420d0109957423422409eb26f3596100a9535b990eea27906013b71a2e251f31",
+    "reports/task6g_original_traffic_data_feasibility_report.md": "5fbb56a8f4a7e2c4d279c4cf4b1a11cbeb5f2e6261e90754689fe31d72aa33cf"
+  },
+  "local_dataset_verification": {
+    "path": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "hash_match_expected": true,
+    "dataset_untouched_before_and_after_audit": true
+  },
+  "read_only_attestation": {
+    "no_download_performed": true,
+    "no_existing_task5_task6_artifact_modified": true,
+    "no_training_inference_scaler_threshold_test_access": true,
+    "all_new_files_confined_to_new_experiment_dir_plus_report": true
+  },
+  "stopping_rule": "All deliverables produced and independently cross-checked. No download performed. Task 6G-X7 complete; stopped awaiting explicit user approval before any download or new experiment."
+}

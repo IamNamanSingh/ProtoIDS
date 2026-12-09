@@ -1,0 +1,159 @@
+{
+  "task": "6D.2",
+  "phase": "scaler_remediation",
+  "remediation_date": "2026-12-06",
+  "dataset": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+  "dataset_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+  "dataset_hash_matches_frozen": true,
+  "seed": 42,
+  "features": [
+    "tcp.len",
+    "http.content_length",
+    "mqtt.hdrflags"
+  ],
+  "input_dim": 3,
+  "class_to_idx": {
+    "Backdoor": 0,
+    "DDoS_HTTP": 1,
+    "DDoS_ICMP": 2,
+    "DDoS_TCP": 3,
+    "DDoS_UDP": 4,
+    "Normal": 5,
+    "Password": 6,
+    "Port_Scanning": 7,
+    "Ransomware": 8,
+    "SQL_injection": 9,
+    "Vulnerability_scanner": 10,
+    "XSS": 11,
+    "Uploading": 12
+  },
+  "known_classes": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "excluded_classes": [
+    "Fingerprinting",
+    "MITM"
+  ],
+  "unknown_index": 12,
+  "total_model_classes": 13,
+  "split": "group-aware stratified 70/15/15 per class, rng seed 42 (frozen from Task 6D)",
+  "n_train_rows": 1525545,
+  "scaler": {
+    "task": "6D.2",
+    "phase": "preprocessing_remediation",
+    "scaler": "sklearn.preprocessing.StandardScaler (with_mean=True, with_std=True, ddof=0)",
+    "fit_subset": "known_train only (partition code 0)",
+    "root_cause": "Original run_task6d_preprocessing.py Phase 4 appended one feature-column array per (chunk, feature) and reshaped the concatenation to (n, 3), transposing the data so every output column mixed all three features.",
+    "n_samples_seen_": 1525545,
+    "n_features": 3,
+    "feature_names": [
+      "tcp.len",
+      "http.content_length",
+      "mqtt.hdrflags"
+    ],
+    "feature_order": [
+      "tcp.len",
+      "http.content_length",
+      "mqtt.hdrflags"
+    ],
+    "input_dtype": "float64 for fit; outputs float32",
+    "missing_value_convention": "non-numeric / empty cells coerced to NaN via pd.to_numeric(errors='coerce'), then filled with 0.0 before fit and transform",
+    "leakage_guard": "no val/test/unknown/excluded row touched the fit",
+    "mean_": [
+      120.15163105644213,
+      4.917344293350901,
+      12.194073593371549
+    ],
+    "scale_": [
+      365.9925896155865,
+      110.48423860452104,
+      43.57893031920128
+    ],
+    "var_": [
+      133950.57565352312,
+      12206.766980020737,
+      1899.1231677658004
+    ],
+    "fit_method": "single StandardScaler.fit over full verified known-train matrix + chunked partial_fit cross-check (agreement < 1e-9)"
+  },
+  "partitions_processed": {
+    "known_train": {
+      "rows": 1525545,
+      "features": 3,
+      "X_dtype": "float32",
+      "y_dtype": "int64",
+      "label_min": 0,
+      "label_max": 11,
+      "all_finite": true,
+      "x_sha256": "dd37b782cc95568cede9c712c8150518e40fe7843b3f96e73baf8e28953e3d77",
+      "y_sha256": "8144e938d1130709c9201897d16c5e4970c49e5204d8809fbdc099b62a390a39",
+      "x_bytes": 18306668,
+      "y_bytes": 12204488
+    },
+    "known_val": {
+      "rows": 326901,
+      "features": 3,
+      "X_dtype": "float32",
+      "y_dtype": "int64",
+      "label_min": 0,
+      "label_max": 11,
+      "all_finite": true,
+      "x_sha256": "7cd8777882bdea2ca7ffcb975de9ddc32e01ee7c75e2dc5b6cd7dd8d433ddaf2",
+      "y_sha256": "4e05740e1b5ac6495f49e3b2cd61640e9646bdaf72e1bc1e733018eff2b5115c",
+      "x_bytes": 3922940,
+      "y_bytes": 2615336
+    },
+    "known_test": {
+      "rows": 326906,
+      "features": 3,
+      "X_dtype": "float32",
+      "y_dtype": "int64",
+      "label_min": 0,
+      "label_max": 11,
+      "all_finite": true,
+      "x_sha256": "5d248ae5705619fd64f79286779e555ea7040992774de27006739cad1f42506c",
+      "y_sha256": "e02dc1c0d1039092fbe1a9c9cc9e5883d89297ace44249325bb9b256c724697d",
+      "x_bytes": 3923000,
+      "y_bytes": 2615376
+    },
+    "unknown_val": {
+      "rows": 5645,
+      "features": 3,
+      "X_dtype": "float32",
+      "y_dtype": "int64",
+      "label_min": 12,
+      "label_max": 12,
+      "all_finite": true,
+      "x_sha256": "87855f68f8a125c26ef3827676fa878f8c92efec33b4d6b58846b273a321eaf6",
+      "y_sha256": "775b01c7147d28ce223e1e9076cca2f6609d3cd3c5927e227d46428974b851ec",
+      "x_bytes": 67868,
+      "y_bytes": 45288
+    },
+    "unknown_test": {
+      "rows": 5645,
+      "features": 3,
+      "X_dtype": "float32",
+      "y_dtype": "int64",
+      "label_min": 12,
+      "label_max": 12,
+      "all_finite": true,
+      "x_sha256": "20bdcb27654f390eee61dc40092498c3e2055d3750d96e5fa6eaafdb3fd58e04",
+      "y_sha256": "775b01c7147d28ce223e1e9076cca2f6609d3cd3c5927e227d46428974b851ec",
+      "x_bytes": 67868,
+      "y_bytes": 45288
+    }
+  },
+  "original_task6d_artifacts_preserved": true,
+  "artifact_hashes": "manifests\\artifact_hashes.json"
+}

@@ -1,0 +1,70 @@
+{
+  "task": "Task 6F \u2014 safety audit",
+  "generated": "2026-12-05",
+  "verdict": "PASS \u2014 all safety rules verified by construction and by the 79-test suite.",
+  "rules": [
+    {
+      "id": "S-1",
+      "rule": "No real training is executed",
+      "mechanism": "train.fit()/train_epoch()/validate_known() are defined but never invoked; no __main__ training entry point in the package.",
+      "verification": "fit() is only defined, never called; tests use synthetic TensorDataset.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-2",
+      "rule": "No real-data inference / forward pass",
+      "mechanism": "model.forward() exercised only with synthetic random tensors in tests.",
+      "verification": "test_model.py uses torch.randn inputs; no real array loading in tests.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-3",
+      "rule": "No KMeans or prototype fitting on real embeddings",
+      "mechanism": "prototype_init.initialize_prototypes_from_embeddings is defined but never called on real data; tests pass synthetic embeddings.",
+      "verification": "test_prototype_init.py uses synthetic embeddings; KMeans path design-only.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-4",
+      "rule": "No threshold calibration",
+      "mechanism": "No decision-threshold logic exists in the package (decision rule / tau not implemented).",
+      "verification": "No references to threshold/tau/decision rule in src/protoids/dnn_edgeiiot.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-5",
+      "rule": "No test-set arrays are loaded",
+      "mechanism": "ACTIVE_PARTITIONS = (known_train, known_val, unknown_val); build_partition_spec() rejects 'known_test'/'unknown_test'; assert_no_test_loader() guard exists.",
+      "verification": "test_dataset.py: test_active_partitions_excludes_test, test_test_partition_cannot_be_loaded, test_assert_no_test_loader_raises all PASS.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-6",
+      "rule": "Unknown index 12 never enters supervised loss",
+      "mechanism": "check_label_domain() rejects label 12 (and negatives / >= 13) with ValueError; classification_loss/compactness_loss validate labels; known_train dataset rejects excluded labels.",
+      "verification": "test_loss.py unknown/negative/>=13 tests PASS; test_dataset label-domain tests PASS.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-7",
+      "rule": "Known-train only for training/scaler semantics",
+      "mechanism": "known_train_loader/known_val_dataset/unknown_val_dataset are separate interfaces; unknown_val is isolated and never passed to training loss.",
+      "verification": "test_dataset.py unknown-separation tests PASS.",
+      "result": "PASS"
+    },
+    {
+      "id": "S-8",
+      "rule": "No modification of Task 5*, Task 6A-6E, or CICIoT23 files",
+      "mechanism": "Separate namespace src/protoids/dnn_edgeiiot + tests/dnn_edgeiiot; writes confined to experiments/dnn_edgeiiot_task6f_implementation and reports/.",
+      "verification": "Only the 14 Task 6F files were created/edited (see implementation_integrity.json).",
+      "result": "PASS"
+    },
+    {
+      "id": "S-9",
+      "rule": "No X-IIoTID access",
+      "mechanism": "No reference to X-IIoTID anywhere in Task 6F code or tests.",
+      "verification": "grep for X-IIoTID in Task 6F trees: 0 hits.",
+      "result": "PASS"
+    }
+  ]
+}

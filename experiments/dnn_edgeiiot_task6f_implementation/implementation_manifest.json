@@ -1,0 +1,57 @@
+{
+  "task": "Task 6F \u2014 DNN-EdgeIIoT ProtoIDS implementation",
+  "title": "Clean, reproducible ProtoIDS model and training infrastructure for the DNN-EdgeIIoT experiment",
+  "generated": "2026-12-05",
+  "status": "implementation complete, synthetic tests green, awaiting explicit user approval before any real training/evaluation/Task 6G",
+  "implementation_scope": {
+    "src": [
+      "src\\protoids\\dnn_edgeiiot\\config.py",
+      "src\\protoids\\dnn_edgeiiot\\model.py",
+      "src\\protoids\\dnn_edgeiiot\\loss.py",
+      "src\\protoids\\dnn_edgeiiot\\prototype_init.py",
+      "src\\protoids\\dnn_edgeiiot\\dataset.py",
+      "src\\protoids\\dnn_edgeiiot\\checkpoint.py",
+      "src\\protoids\\dnn_edgeiiot\\train.py",
+      "src\\protoids\\dnn_edgeiiot\\__init__.py"
+    ],
+    "tests": [
+      "tests\\dnn_edgeiiot\\test_model.py",
+      "tests\\dnn_edgeiiot\\test_loss.py",
+      "tests\\dnn_edgeiiot\\test_prototype_init.py",
+      "tests\\dnn_edgeiiot\\test_dataset.py",
+      "tests\\dnn_edgeiiot\\test_training.py",
+      "tests\\dnn_edgeiiot\\test_checkpoint.py"
+    ],
+    "deliverables_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation",
+    "report": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\reports\\task6f_dnn_edgeiiot_implementation_report.md"
+  },
+  "modules": {
+    "config": "Frozen contract constants (Task 6E protocol: 3 features, 12 known classes, unknown index 12, 36 prototypes, dim 32, logits -16*D_c, CE + 0.1*compactness, seed 42).",
+    "model": "DnnEdgeIIoTProtoIDS: encoder (3->128 BN ReLU Dropout ->64 ReLU ->32 L2-norm), 36 learnable prototypes with class-slice convention, cosine distances, logits, classification_loss/compactness_loss with label validation.",
+    "loss": "classification_loss, compactness_loss, total_loss, check_label_domain; finite-loss requirement, ValueError on unknown label 12.",
+    "prototype_init": "KMeans k=3 per class on known-train embeddings (seed 42), deterministic small-class/empty-cluster fallbacks, label-domain guards.",
+    "dataset": "DnnEdgeIIoTDataset over explicit .npy path pairs (mmap 'r', no globbing); known_train/known_val/unknown_val only; no test loader; assert_no_test_loader guard.",
+    "checkpoint": "save/load/validate with full schema (model/optimizer/scheduler/RNG/epoch/best_val_loss/config/provenance), frozen-config compatibility checked before restore.",
+    "train": "set_seed, train_epoch, validate_known (known_val only), fit (defined, never executed), resolve_resume_state with compatibility + overwrite-protection contract."
+  },
+  "safety_constraints_honored": [
+    "No real training or inference executed (synthetic tests only).",
+    "No test-set arrays opened; no test DataLoader constructible.",
+    "Unknown index 12 masked from supervised loss.",
+    "No KMeans/prototype fitting on real embeddings; no threshold calibration.",
+    "No modification of Task 5*, Task 6A-6E, or CICIoT23 files; no X-IIoTID access."
+  ],
+  "test_results": {
+    "total": 79,
+    "passed": 79,
+    "failed": 0,
+    "errored": 0,
+    "overall_pass": true
+  },
+  "next_steps_blocked_pending_approval": [
+    "Real training run (train.fit on Task 6D.2 known_train/known_val)",
+    "Real-data inference / threshold calibration / FAR-KRR evaluation",
+    "Task 6G"
+  ],
+  "stop_rule": "STOP after report. Await explicit user approval before any real training, evaluation, or Task 6G."
+}

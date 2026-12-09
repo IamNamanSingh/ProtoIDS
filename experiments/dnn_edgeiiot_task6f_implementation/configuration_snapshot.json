@@ -1,0 +1,155 @@
+{
+  "task": "Task 6F \u2014 DNN-EdgeIIoT ProtoIDS implementation",
+  "generated": "2026-12-05",
+  "data_location": {
+    "task6d2_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation",
+    "processed_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\processed",
+    "scaler_path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\scaler\\standard_scaler.joblib",
+    "scaler_metadata_path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6d2_scaler_remediation\\scaler\\scaler_metadata.json",
+    "note": "Path contract only; Task 6F code and tests never open these arrays."
+  },
+  "scaler_guard": {
+    "scaler_n_samples_seen_": 1525545,
+    "note": "Known-train fit only (n=1,525,545); no val/test leakage."
+  },
+  "model_contract": {
+    "input_dim": 3,
+    "feature_names": [
+      "tcp.len",
+      "http.content_length",
+      "mqtt.hdrflags"
+    ],
+    "feature_order": [
+      "tcp.len",
+      "http.content_length",
+      "mqtt.hdrflags"
+    ],
+    "array_x_dtype": "float32",
+    "array_y_dtype": "int64",
+    "embedding_dim": 32,
+    "n_known_classes": 12,
+    "known_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "unknown_class_index": 12,
+    "unknown_class_name": "Uploading",
+    "total_model_classes": 13,
+    "excluded_class_indices": [
+      -1
+    ],
+    "excluded_class_names": [
+      "MITM",
+      "Fingerprinting"
+    ],
+    "prototypes_per_class": 3,
+    "total_prototypes": 36,
+    "prototype_matrix_shape": [
+      36,
+      32
+    ],
+    "prototype_convention": "prototypes[3*c : 3*c + 3] belong to known class c",
+    "prototype_slices": {
+      "0": [
+        0,
+        3
+      ],
+      "1": [
+        3,
+        6
+      ],
+      "2": [
+        6,
+        9
+      ],
+      "3": [
+        9,
+        12
+      ],
+      "4": [
+        12,
+        15
+      ],
+      "5": [
+        15,
+        18
+      ],
+      "6": [
+        18,
+        21
+      ],
+      "7": [
+        21,
+        24
+      ],
+      "8": [
+        24,
+        27
+      ],
+      "9": [
+        27,
+        30
+      ],
+      "10": [
+        30,
+        33
+      ],
+      "11": [
+        33,
+        36
+      ]
+    }
+  },
+  "objective": {
+    "logits": "-LOGIT_SCALE * D_c",
+    "logit_scale": 16.0,
+    "loss": "cross_entropy(logits, y) + COMPACTNESS_COEFF * compactness(z, y)",
+    "compactness_coeff": 0.1,
+    "compactness_lambda": 0.1,
+    "label_domain": "[0, 11]; unknown index 12 raises ValueError in supervised loss"
+  },
+  "training_protocol": {
+    "seed": 42,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "scheduler": "ReduceLROnPlateau(mode=min, factor=0.5, patience=10)",
+    "max_epochs": 100,
+    "batch_size": 256,
+    "dropout_rate": 0.2,
+    "early_stopping_enabled": false,
+    "early_stopping_patience": 15,
+    "validation_source": "known_val only",
+    "unknown_validation_role": "sanity/reporting only; never in loss",
+    "max_label": 11,
+    "valid_train_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "directories": {
+    "task6f_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation",
+    "checkpoints_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\checkpoints",
+    "logs_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\logs",
+    "prototype_init_dir": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\experiments\\dnn_edgeiiot_task6f_implementation\\prototype_init"
+  }
+}

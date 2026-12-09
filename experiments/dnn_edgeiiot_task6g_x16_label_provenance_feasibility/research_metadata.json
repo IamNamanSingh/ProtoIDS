@@ -1,0 +1,81 @@
+{
+  "task": "6G-X16",
+  "title": "DNN-EdgeIIoT Label Reconstruction and Capture Provenance Feasibility Audit",
+  "task_type": "read-only feasibility study — NO data processing, NO model training, NO downloads",
+  "generated_at_utc": "2026-12-07T23:05:00Z",
+  "generated_by": "Claude Code (Task 6G-X16)",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "git_branch": "protoids-next",
+  "parent_tasks": ["6G-X8 Stage 1 (complete)", "6G-X9 Stage 2 (complete)", "6G-X10 independent capture feasibility (complete)", "6G-X14 dataset viability (complete)", "6G-X15 Stratosphere MCF verification (complete)"],
+  "scope_questions": [
+    "Can original PCAP captures be mapped to the consolidated DNN-EdgeIIoT CSV?",
+    "Do packets/flows map to attack scenarios?",
+    "Can labels be assigned without guessing?",
+    "Can capture/session independence be established?",
+    "Do the six X8 files suffice for a limited feasibility study?",
+    "Can X9 Set A be evaluated without capture/scenario leakage?"
+  ],
+  "preflight_verification": {
+    "git_branch": "protoids-next",
+    "working_tree": "dirty with expected Task 5D.2 changes only: src/protoids/train_protoids.py (M), src/protoids/training.py (M) — preserved, not modified by X16",
+    "pids_457_316": "not found (neither present nor touched)",
+    "consolidated_csv_hash_verified": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7 matches expected; 1,217,413,981 bytes",
+    "x8_six_files_verified": "6/6 SHA-256 + sizes match datasets/DNN-EdgeIIoT-original-pcap-stage1/download_manifest.json",
+    "x9_artifacts_present": "stage1_flows.csv (eb153134...), stage2_feature_matrix.csv (d483edd2...), analysis_metadata.json present and unmodified",
+    "task5b_5p_preserved": "experiments/reproducibility_2026_12_05/ plus reports/task5*_* and reports/ProtoIDS_Final_* present and unmodified",
+    "task6a_x15_preserved": "all Task 6A-6G and X1-X15 reports and experiment directories present and unmodified",
+    "task6f_frozen_contract_preserved": "experiments/dnn_edgeiiot_task6f_implementation/ deliverables present and unmodified",
+    "disk_usage_recorded": "datasets/ 1.3G; experiments/ 11G; reports/ 1.2M; src/ 501K",
+    "file_counts_recorded": "datasets: 8 files; experiments: 607 files; reports: 70 files; src: 38 files; x8 dir: 7 files (6 data + manifest); x9 stage2: 21 files; x1 stage1: 7 files",
+    "no_deletions": "no file deleted, overwritten, or cache cleared by X16",
+    "new_write_targets": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/ (12 deliverables) + reports/task6g_x16_dnn_edgeiiot_label_provenance_feasibility_report.md only"
+  },
+  "restrictions_observed": [
+    "no downloads",
+    "no login to IEEE DataPort / Kaggle; no credentials",
+    "no packet/flow feature extraction",
+    "no flow dataset reconstruction",
+    "no modifications to original CSV/PCAPs/consolidated CSV",
+    "no training / fine-tuning / inference",
+    "no prototype initialization",
+    "no threshold calibration",
+    "no validation/test evaluation",
+    "no X-IIoTID access",
+    "no file/cache deletion",
+    "no source/report/config/checkpoint modifications",
+    "no access to unknown validation/test data",
+    "PIDs 457 and 316 not terminated",
+    "existing working-tree changes (Task 5D.2) preserved"
+  ],
+  "l1_l5_label_confidence_scale": {
+    "L1": "Label directly recorded at file/capture granularity (CSV Attack_type column constant across a whole file). No inference.",
+    "L2": "Label inferred from filename/directory pairing without independent label column (PCAP files).",
+    "L3": "Label requires reconciling conflicting evidence between sources.",
+    "L4": "Label requires heuristic/time-window inference.",
+    "L5": "Label is a pure guess with no evidentiary basis."
+  },
+  "i1_i4_independence_scale": {
+    "I1": "Distinct capture session.",
+    "I2": "Distinct device / sensor type.",
+    "I3": "Distinct collection environment.",
+    "I4": "Same session / replicate."
+  },
+  "decision_gate_options": ["VALIDATION_PATH_ESTABLISHED", "CONDITIONAL_VALIDATION_PATH", "DESCRIPTIVE_PCAP_STUDY_ONLY", "NO_DEFENSIBLE_LABEL_PATH", "INSUFFICIENT_EVIDENCE"],
+  "deliverables": [
+    "original_dataset_provenance_audit.json",
+    "x8_six_file_integrity_audit.csv",
+    "pcap_csv_mapping_feasibility.csv",
+    "attack_scenario_label_assessment.csv",
+    "capture_session_independence.csv",
+    "normal_background_traffic_assessment.csv",
+    "flow_label_reconstruction_feasibility.json",
+    "x9_set_a_reproducibility_assessment.csv",
+    "validation_design_feasibility.csv",
+    "evidence_register.csv",
+    "research_metadata.json",
+    "output_hashes.json",
+    "reports/task6g_x16_dnn_edgeiiot_label_provenance_feasibility_report.md"
+  ],
+  "stop_condition": "STOP after Task 6G-X16 report and all 12 deliverables + output_hashes.json written; await explicit user approval before any next task",
+  "files_modified_by_this_task": ["12 new deliverables under experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/", "1 new report under reports/"]
+}

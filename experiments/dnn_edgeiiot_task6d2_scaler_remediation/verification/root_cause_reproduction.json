@@ -1,0 +1,43 @@
+{
+  "saved_mean": [
+    45.7450530793913,
+    45.70482548859588,
+    45.81317037517739
+  ],
+  "saved_scale": [
+    221.55768822117267,
+    231.5629071221598,
+    231.6812017520981
+  ],
+  "saved_n_samples_seen_": 1525545.0,
+  "buggy_reproduced_mean": [
+    45.7450530793913,
+    45.70482548859588,
+    45.81317037517739
+  ],
+  "buggy_reproduced_scale": [
+    221.55768822117267,
+    231.5629071221598,
+    231.6812017520981
+  ],
+  "buggy_n_samples_seen_": 1525545,
+  "buggy_vs_saved_max_abs_mean_diff": 0.0,
+  "buggy_vs_saved_max_abs_scale_diff": 0.0,
+  "correct_reference_mean": [
+    120.15163105644213,
+    4.917344293350901,
+    12.194073593371549
+  ],
+  "correct_reference_scale": [
+    365.9925896155865,
+    110.48423860452104,
+    43.57893031920128
+  ],
+  "correct_reference_n": 1525545,
+  "correct_mean_average": 45.75434964772152,
+  "saved_mean_average": 45.75434964772152,
+  "pooled_std_of_correct_features": 222.15344982039605,
+  "mean_of_saved_scale": 228.26726569847688,
+  "buggy_reproduction_matches_saved_scaler": true,
+  "root_cause": "CONFIRMED ROOT CAUSE"
+}

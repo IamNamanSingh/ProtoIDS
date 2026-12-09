@@ -1,0 +1,49 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X20",
+  "role": "overlap_investigation",
+  "status": "read-only_protocol_specification",
+  "derived_from_script": "x20_unsw_overlap.py + x20_unsw_overlap_report.json + x20_unsw_debug.py (repo root; inspection only)",
+  "splits": {"train_rows": 175341, "test_rows": 82332},
+  "within_split_duplicates_exact_row_beyond_first": {
+    "train": 78519,
+    "train_pct": 44.78,
+    "test": 32361,
+    "test_pct": 39.30
+  },
+  "cross_split_overlap_by_exact_row_hash": {
+    "overlap_unique_hash_count": 1571,
+    "overlap_train_row_count": 48549,
+    "overlap_train_pct_of_train_rows": 27.69,
+    "overlap_test_row_count": 18596,
+    "overlap_test_pct_of_test_rows": 22.59,
+    "overlap_records_single_in_train": 424,
+    "overlap_records_single_in_test": 528,
+    "overlap_records_multi_in_train": 1147,
+    "overlap_records_multi_in_test": 1043,
+    "overlap_multi_in_both_splits": 951
+  },
+  "label_consistency_on_overlap_hashes": {
+    "consistent_hashes": 1571,
+    "mismatch_hashes": 0,
+    "note": "every overlapping exact row carries identical (label, attack_cat) in both splits; overlap is near-duplicate leakage, not label noise"
+  },
+  "overlap_class_concentration": {
+    "train_overlap_by_attack_cat": {"Generic": 28358, "Exploits": 5107, "Reconnaissance": 4091, "DoS": 3945, "Normal": 3740, "Fuzzers": 2406, "Analysis": 495, "Backdoor": 296, "Shellcode": 109, "Worms": 2},
+    "test_overlap_by_attack_cat": {"Generic": 9158, "Normal": 4134, "Reconnaissance": 1425, "DoS": 1350, "Exploits": 1318, "Fuzzers": 838, "Analysis": 173, "Backdoor": 126, "Shellcode": 72, "Worms": 2},
+    "train_totals_by_attack_cat": {"Normal": 56000, "Generic": 40000, "Exploits": 33393, "Fuzzers": 18184, "DoS": 12264, "Reconnaissance": 10491, "Analysis": 2000, "Backdoor": 1746, "Shellcode": 1133, "Worms": 130},
+    "test_totals_by_attack_cat": {"Normal": 37000, "Generic": 18871, "Exploits": 11132, "Fuzzers": 6062, "DoS": 4089, "Reconnaissance": 3496, "Analysis": 677, "Backdoor": 583, "Shellcode": 378, "Worms": 44},
+    "dominant_overlap_class": "Generic (28,358 / 48,549 overlap train rows = 58.4%; 9,158 / 18,596 overlap test rows = 49.2%)",
+    "least_overlap_class": "Worms (2 rows per split)"
+  },
+  "interpretation": "27.69% of train rows and 22.59% of test rows are exact duplicates of rows in the opposite split. Labels agree on every overlap hash. This is cross-split near-duplicate leakage: exact flow vectors (and in the DoS-withheld design, some withheld-unknown vectors) exist on both sides. It must be removed from the training side before any ProtoIDS training; test stays closed for a single locked evaluation. Duplicate rows within test (32,361 beyond first) mean the official test contains repeated flows; report both raw-test and deduped-unique-test metrics.",
+  "recommended_treatment": {
+    "step1": "preserve official test split untouched and closed (82,332 rows)",
+    "step2": "from train, remove every row whose exact 36-column content appears in test (48,549 rows) -> 126,792 train rows remain",
+    "step3": "open-set with DoS as withheld unknown: remove ALL remaining DoS rows from train (8,319) so zero DoS is in train -> 118,473 known-only train rows",
+    "step4": "dedupe exact within remaining train -> train-unique set; stratified carve val from train-unique (known classes only); rest = train",
+    "step5": "test: 78,243 known samples (Normal + 7 known attack classes) for KRR + 4,089 DoS unknown samples for FAR; report raw (82,332) and deduped-unique (49,971) test metrics",
+    "within_test_dup_rows_beyond_first": 32361,
+    "deduped_unique_test_rows": 49971
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "generated_utc": "2026-12-07T00:00:00Z",
+  "phase": "phase1_dataset_and_label_reconciliation",
+  "read_only": true,
+  "dataset": {
+    "path": "C:\\Users\\LENOVO\\Desktop\\workspace/Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "expected_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "sha256_match": true,
+    "total_rows": 2219201,
+    "total_columns": 63,
+    "feature_columns": 61,
+    "label_columns": [
+      "Attack_label",
+      "Attack_type"
+    ]
+  },
+  "label_cross_check": {
+    "label_zero_values": [
+      "Normal"
+    ],
+    "label_zero_is_normal_only": true,
+    "label_type_pairs": [
+      "0:Normal",
+      "1:Backdoor",
+      "1:DDoS_HTTP",
+      "1:DDoS_ICMP",
+      "1:DDoS_TCP",
+      "1:DDoS_UDP",
+      "1:Fingerprinting",
+      "1:MITM",
+      "1:Password",
+      "1:Port_Scanning",
+      "1:Ransomware",
+      "1:SQL_injection",
+      "1:Uploading",
+      "1:Vulnerability_scanner",
+      "1:XSS"
+    ],
+    "multi_type_labels": {
+      "1": [
+        "Backdoor",
+        "DDoS_HTTP",
+        "DDoS_ICMP",
+        "DDoS_TCP",
+        "DDoS_UDP",
+        "Fingerprinting",
+        "MITM",
+        "Password",
+        "Port_Scanning",
+        "Ransomware",
+        "SQL_injection",
+        "Uploading",
+        "Vulnerability_scanner",
+        "XSS"
+      ]
+    },
+    "multi_label_types": {},
+    "inconsistencies_found": [
+      1
+    ]
+  },
+  "class_inventory": {
+    "Normal": {
+      "count": 1615643,
+      "share_of_total": 0.728029,
+      "labels": [
+        0
+      ],
+      "role": "known",
+      "proposed_class_index": 5
+    },
+    "DDoS_UDP": {
+      "count": 121568,
+      "share_of_total": 0.05478,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 4
+    },
+    "DDoS_ICMP": {
+      "count": 116436,
+      "share_of_total": 0.052468,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 2
+    },
+    "SQL_injection": {
+      "count": 51203,
+      "share_of_total": 0.023073,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 9
+    },
+    "Password": {
+      "count": 50153,
+      "share_of_total": 0.0226,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 6
+    },
+    "Vulnerability_scanner": {
+      "count": 50110,
+      "share_of_total": 0.02258,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 10
+    },
+    "DDoS_TCP": {
+      "count": 50062,
+      "share_of_total": 0.022559,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 3
+    },
+    "DDoS_HTTP": {
+      "count": 49911,
+      "share_of_total": 0.022491,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 1
+    },
+    "Uploading": {
+      "count": 37634,
+      "share_of_total": 0.016958,
+      "labels": [
+        1
+      ],
+      "role": "withheld_unknown",
+      "proposed_class_index": null
+    },
+    "Backdoor": {
+      "count": 24862,
+      "share_of_total": 0.011203,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 0
+    },
+    "Port_Scanning": {
+      "count": 22564,
+      "share_of_total": 0.010168,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 7
+    },
+    "XSS": {
+      "count": 15915,
+      "share_of_total": 0.007172,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 11
+    },
+    "Ransomware": {
+      "count": 10925,
+      "share_of_total": 0.004923,
+      "labels": [
+        1
+      ],
+      "role": "known",
+      "proposed_class_index": 8
+    },
+    "MITM": {
+      "count": 1214,
+      "share_of_total": 0.000547,
+      "labels": [
+        1
+      ],
+      "role": "excluded",
+      "proposed_class_index": null
+    },
+    "Fingerprinting": {
+      "count": 1001,
+      "share_of_total": 0.000451,
+      "labels": [
+        1
+      ],
+      "role": "excluded",
+      "proposed_class_index": null
+    }
+  },
+  "summary": {
+    "total_attack_type_values": 15,
+    "known_classes": 12,
+    "withheld_unknown": "Uploading",
+    "excluded_classes": [
+      "MITM",
+      "Fingerprinting"
+    ],
+    "rows_known": 2179352,
+    "rows_unknown": 37634,
+    "rows_excluded": 2215
+  }
+}

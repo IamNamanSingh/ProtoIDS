@@ -1,0 +1,159 @@
+{
+  "snapshot_time": "2026-12-06 19:10:04",
+  "purpose": "forensic baseline of original artifacts before Task 6D.2 remediation (read-only capture)",
+  "dataset": {
+    "path": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project\\datasets\\DNN-EdgeIIoT\\DNN-EdgeIIoT-dataset.csv",
+    "sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7"
+  },
+  "task6d_artifacts": {
+    "experiment_metadata.json": {
+      "sha256": "a4ee7d1a187ae010df6b2666b6ca6fd3c825af30c04d35ae1bacddbe11265457",
+      "bytes": 2030
+    },
+    "run_task6d_partitioning.log": {
+      "sha256": "1e1ca91092330a27037918841cc1187b18182b3836c96d2b5efd81eccedfe487",
+      "bytes": 3864
+    },
+    "run_task6d_partitioning.py": {
+      "sha256": "412fd1d93bee49ab54761fa4d7f3fa3dab3123918c2ed041e72cf152329e472d",
+      "bytes": 23755
+    },
+    "run_task6d_preprocessing.log": {
+      "sha256": "4651c93aa81364c8a69ab8b30fd6f9e6250b3103bbe0f1a172da5145acd0ec06",
+      "bytes": 2768
+    },
+    "run_task6d_preprocessing.py": {
+      "sha256": "6e795e35512cfe115281e646661bf63dec704a123e657aa0f5a44c34b1ad6e1a",
+      "bytes": 16199
+    },
+    "task6d_lib.py": {
+      "sha256": "8e6085a7ea76cabd6c542d47f183cb4fadc13f7895dddcd5611ddd10ba2a8189",
+      "bytes": 6043
+    },
+    "__pycache__\\run_task6d_partitioning.cpython-312.pyc": {
+      "sha256": "376c21cbdc8d5cbf8c8c886ffe221037b09028ae902300717b0eb1dc52b4052f",
+      "bytes": 31781
+    },
+    "__pycache__\\run_task6d_preprocessing.cpython-312.pyc": {
+      "sha256": "ac79175d891932cab1e392323bcaa3f8a4c18091e54149282dbce5b40d4943d6",
+      "bytes": 25742
+    },
+    "__pycache__\\task6d_lib.cpython-312.pyc": {
+      "sha256": "b84251264f4bd12d2cde5327b0fe4fbeaa512e119e5ad05e2fa4e6da3da10807",
+      "bytes": 7174
+    },
+    "manifests\\class_encoding.json": {
+      "sha256": "0d2a243aa9e1e2ac2f7b9f6149f0e526f3fbcb93309089f1d9eb038ce0e425c4",
+      "bytes": 862
+    },
+    "manifests\\label_encoding.csv": {
+      "sha256": "67f83e8033aa056eacc7c2c46ed5f7eeb6aab81e850869fe74f4cb3411092831",
+      "bytes": 341
+    },
+    "processed\\X_known_test.npy": {
+      "sha256": "8a0f732b1e70bd6bad123ef2eb77344cf3a9dc475834552513ec1e2dd514d6ec",
+      "bytes": 3923000
+    },
+    "processed\\X_known_train.npy": {
+      "sha256": "82a4fb4a2ff53101982bdc2f2ee23a052fa2c5fe03b72640ef2fb9479494e56f",
+      "bytes": 18306668
+    },
+    "processed\\X_known_val.npy": {
+      "sha256": "084d0f6cd484b56a8555fb00372e4c5fb2a0ef98f63cd1fe919516f97127f313",
+      "bytes": 3922940
+    },
+    "processed\\X_unknown_test.npy": {
+      "sha256": "8a1fd4164910bdb14c6e9a3e8b4eaa13441f8e5257c653c96bac62c1f2143ee0",
+      "bytes": 67868
+    },
+    "processed\\X_unknown_val.npy": {
+      "sha256": "15b68ff180ee8757b163fc934bf14bb2125cfe5f6197e362cfc651045f3bf3cb",
+      "bytes": 67868
+    },
+    "processed\\heldout_unknown_manifest.csv": {
+      "sha256": "e3a573327e63a03c2416e95c06f8640348640fb8a316c6a5cc66e8fbbba1b2ba",
+      "bytes": 2291975
+    },
+    "processed\\y_known_test.npy": {
+      "sha256": "e02dc1c0d1039092fbe1a9c9cc9e5883d89297ace44249325bb9b256c724697d",
+      "bytes": 2615376
+    },
+    "processed\\y_known_train.npy": {
+      "sha256": "8144e938d1130709c9201897d16c5e4970c49e5204d8809fbdc099b62a390a39",
+      "bytes": 12204488
+    },
+    "processed\\y_known_val.npy": {
+      "sha256": "4e05740e1b5ac6495f49e3b2cd61640e9646bdaf72e1bc1e733018eff2b5115c",
+      "bytes": 2615336
+    },
+    "processed\\y_unknown_test.npy": {
+      "sha256": "775b01c7147d28ce223e1e9076cca2f6609d3cd3c5927e227d46428974b851ec",
+      "bytes": 45288
+    },
+    "processed\\y_unknown_val.npy": {
+      "sha256": "775b01c7147d28ce223e1e9076cca2f6609d3cd3c5927e227d46428974b851ec",
+      "bytes": 45288
+    },
+    "scaler\\scaler.joblib": {
+      "sha256": "45154678463520beb1154701d71002e5c4ffa780cc49b4a7df5dcbcefd8413e6",
+      "bytes": 639
+    },
+    "scaler\\scaler_metadata.json": {
+      "sha256": "ab1c70d8bc075a9e5993a81fba52d8001314e428042eb06e83b7004177cd050c",
+      "bytes": 992
+    },
+    "splits\\class_partition_counts.csv": {
+      "sha256": "f6b7f7f5be1694456d7f49b4a8bba3bb5d515b556ab177bde33839bb6b611c9d",
+      "bytes": 1534
+    },
+    "splits\\group_codes.npy": {
+      "sha256": "80335a705ba8366fe479cab4e55d4b57ce6231dd2e2a7840eae23b30dab202ec",
+      "bytes": 2218514
+    },
+    "splits\\group_hashes.npy": {
+      "sha256": "5d866604e89bc03faff7f2dba0e2652936edff8231da170e27d9c3e7230cc8f1",
+      "bytes": 164164562
+    },
+    "splits\\group_labels.npy": {
+      "sha256": "aecfe6e4b19a4c6f65633ea9f638cc670732c3997ba36e54edd45ff5c8e08332",
+      "bytes": 4441803
+    },
+    "splits\\group_members.npy": {
+      "sha256": "5eb3e2709541d6a18f5004eb8bf2b805c02bdd8a0b8a84bdc5ec977027496ce1",
+      "bytes": 137550525
+    },
+    "splits\\group_partition_manifest.csv": {
+      "sha256": "82afcd4fd55ae99f9ef3e0ad835294e5e44e9e9c1d14bc20bca657d6b70684ec",
+      "bytes": 203419083
+    },
+    "splits\\row_partition.npy": {
+      "sha256": "9887d259dfc5f6419c54a7e16fd84e2550d0338350874d1af7dc21fa92c45c21",
+      "bytes": 2219329
+    },
+    "splits\\row_partition_manifest.csv": {
+      "sha256": "cbd63b6f5d9afa41858e229e06db40e389158efa2be571fea792082cf1ed12a0",
+      "bytes": 224651488
+    },
+    "splits\\unknown_allocation_summary.json": {
+      "sha256": "5f1c76fab17e17ce98d9ee9d97355cc930c687680ab0d5f58944cec12ed86488",
+      "bytes": 100
+    },
+    "verification\\data_leakage_checks.json": {
+      "sha256": "cf9774a256d80b7dc71eac8a6155d516a4fedac251e68764ab6c42f7edc126a6",
+      "bytes": 937
+    },
+    "verification\\integrity_report.json": {
+      "sha256": "3bbfc1abc5f981f09274d7a886b7f779fce6e2f7968cd7ef42b7521d4f525e31",
+      "bytes": 949
+    },
+    "verification\\partition_pass2.json": {
+      "sha256": "ec847fcafeb8a388b23e952fc112dfd4f23ff531fafd1847fa7b67d0f25e3174",
+      "bytes": 6082
+    },
+    "verification\\reproducibility_report.json": {
+      "sha256": "9c7a6bb2ac19122425aa100d741a06b2b773944cfb6dafd704108afcda18a2a2",
+      "bytes": 6296
+    }
+  },
+  "total_task6d_files": 37
+}

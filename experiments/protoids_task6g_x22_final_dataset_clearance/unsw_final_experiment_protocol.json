@@ -1,0 +1,40 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X22",
+  "role": "final_experiment_protocol",
+  "status": "read_only_policy_specification_no_training",
+  "source_of_truth": "unsw_final_open_set_protocol.json; unsw_final_overlap_policy.json; unsw_duplicate_policy.json; unsw_overlap_multiplicity_audit.json; unsw_authoritative_source_verification.json",
+  "method_reference": "ProtoIDS reference: encoder -> L2-normalized 32-D embedding, 3 L2 prototypes/known class, cosine distance d=1-z.p, class distance min over prototypes, logits=-16 x D_c, loss CE + 0.1*compactness, unknown class index 31 withheld from training/scaler/prototype/threshold, frozen threshold tau from known-val 90th-percentile min-distance, metrics KRR=FP/(FP+TN) on known, FAR=FN/(FN+TP) with unknown as positive",
+  "input_dimension": 34,
+  "features": "34 predictors retained (release parquet clean: 0 missing, 0 negatives, no constants)",
+  "known_classes": ["Normal", "Generic", "Exploits", "Fuzzers", "Reconnaissance", "Analysis", "Backdoor", "Shellcode"],
+  "known_class_count": 8,
+  "withheld_unknown_class": "DoS",
+  "withheld_unknown_support": {"train": 12264, "test": 4089},
+  "excluded_classes": {"Worms": {"support": {"train": 130, "test": 44}, "reason": "n<500 reliability floor"}},
+  "duplicate_handling": "remove cross-split-overlap rows from train (48,549 -> 126,792 remain); remove ALL remaining DoS (8,319 -> 118,473 known-only train rows); dedupe within train to train-unique; within-test dups retained",
+  "preprocessing": "scaler/encoder fit on KNOWN-ONLY TRAIN; identical transform to val/test; never refit on val/test/unknown",
+  "split_policy": {
+    "predefined_split_preserved": "official test closed; consumed exactly once",
+    "train_cleaning": "overlap removal + all DoS removal + dedupe -> 118,473 known-only train",
+    "val_carve": "stratified val carved from cleaned known-only train (fixed seed); known classes only",
+    "unknown_in_test_only": true,
+    "threshold_never_fit_on_test": true,
+    "fixed_seed_required": true,
+    "document_split_assignments": true
+  },
+  "responsibilities": {
+    "training": "known-only train (post-cleaning); scaler/encoder/prototype fit on known-train",
+    "validation": "known-only val; threshold calibration (90th-percentile known-val min-distance) on val only",
+    "testing": "locked final test once: known samples (78,243) for KRR + DoS unknown samples (4,089) for FAR; report raw-test (82,332) and deduped-unique-test (49,971)"
+  },
+  "metrics_and_reporting": {
+    "KRR": "FP/(FP+TN) on known test samples",
+    "FAR": "FN/(FN+TP) on withheld unknown test samples (DoS)",
+    "unknown_class_index": 31,
+    "val_gate": "val KRR < 0.100000 AND val FAR <= frozen 0.0139884 (CICIoT23 Task 5 reference gate)",
+    "stop_before_test_rule": "No threshold/prototype/model selection on test. Test consumed exactly once.",
+    "license_condition": "Confirm authoritative-source re-download + capture mirror URL/license before non-read-only use (see unsw_authoritative_source_verification.json)."
+  },
+  "read_only_constraint": "No partition created, no training, no inference, no calibration, no prototype initialization, no source/config change by this specification."
+}

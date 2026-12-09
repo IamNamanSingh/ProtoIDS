@@ -1,0 +1,67 @@
+{
+  "task": "6G-X14",
+  "task_title": "Independent Dataset Alternatives and Experiment Viability Review",
+  "task_definition_source": "User-assigned Task 6G-X14 (continuation of X12 external source verification and X13 Navarra acquisition feasibility)",
+  "investigation_type": "Read-only, validation-only, investigation and reporting only",
+  "computed_at_utc": "2026-12-07T23:20:00+00:00",
+  "researcher_constraints_acknowledged": [
+    "No downloads, even small samples",
+    "No login, registration, or Kaggle/private credentials",
+    "No bypassing of access restrictions",
+    "No malware execution",
+    "No feature extraction",
+    "No ProtoIDS training, inference, or calibration",
+    "No validation/test set access",
+    "No X-IIoTID access",
+    "No dataset or artifact modification",
+    "STOP after completing report and deliverables",
+    "Await explicit user approval before any acquisition or subsequent experiment"
+  ],
+  "scope": "Publicly accessible network-traffic datasets that could independently validate ProtoIDS X9 Set A features, prioritizing ransomware and backdoor traffic captures with multiple independent sessions, reliable labels, reproducible flow reconstruction, and X9 Set A compatibility",
+  "x9_set_a_requirements": {
+    "feature_count": 31,
+    "feature_type": "PCAP-only conservative behavioral features",
+    "required_packet_level_info": [ "packet lengths", "timestamps / inter-arrival times", "source/destination direction", "TCP flags" ],
+    "flow_construction": "Bidirectional flow construction with canonical 5-tuple key, 30s idle timeout, 0.5s burst gap",
+    "source": "reports/task6g_pcap_stage2_feature_engineering_report.md (frozen; do not modify)"
+  },
+  "candidates_assessed": 12,
+  "candidate_ids": [ "CAN-01", "CAN-02", "CAN-03", "CAN-04", "CAN-05", "CAN-06", "CAN-07", "CAN-08", "CAN-09", "CAN-10", "CAN-11", "CAN-12" ],
+  "deliverables": [
+    "candidate_dataset_inventory.csv",
+    "ransomware_dataset_assessment.csv",
+    "backdoor_dataset_assessment.csv",
+    "general_intrusion_dataset_assessment.csv",
+    "packet_format_assessment.csv",
+    "label_reliability_assessment.csv",
+    "session_independence_assessment.csv",
+    "collection_provenance_assessment.csv",
+    "license_and_access_assessment.csv",
+    "storage_feasibility_assessment.csv",
+    "x9_feature_compatibility_assessment.csv",
+    "candidate_weighted_scores.json",
+    "evidence_register.csv",
+    "research_metadata.json",
+    "output_hashes.json",
+    "reports/task6g_x14_independent_dataset_viability_report.md"
+  ],
+  "final_determination": {
+    "gate": "STRONG CANDIDATE FOUND",
+    "primary_candidates": [
+      "CAN-02 Stratosphere MCF Ransomware Captures (weighted 93.75)",
+      "CAN-03 Stratosphere MCF Backdoor/RAT Captures (weighted 93.75)"
+    ],
+    "conditional_candidate": [
+      "CAN-04 Android Mischief Dataset (weighted 75.25)"
+    ],
+    "blocking_conditions": [
+      "Per-capture flow-label verification required for CAN-02 ransomware subset (IDs 176-299) and CAN-03 backdoor subset",
+      "CAN-04: labels are per-action, not flow-level; shared collection environment"
+    ]
+  },
+  "stop_condition": "STOP after Task 6G-X14 complete; await explicit user approval before acquisition or subsequent work",
+  "related_tasks": {
+    "previous": [ "6G-X12 (external source verification — complete)", "6G-X13 (Navarra acquisition feasibility — complete)" ],
+    "next_contingent": [ "Explicit user approval required before any acquisition or subsequent experiment" ]
+  }
+}

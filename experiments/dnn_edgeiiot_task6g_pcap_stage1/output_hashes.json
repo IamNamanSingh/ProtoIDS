@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-07T14:11:22.236731+00:00",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "stage1_flows.csv": {
+      "sha256": "eb153134b57b8f4d9f17eae27a2f95463ead7886cc8e72ff2081185fb238e715",
+      "bytes": 3876977
+    },
+    "flow_extraction_meta.json": {
+      "sha256": "cb477c5e541c06af60b479dbd252e8df8f773a6645022756a8872a0b3af7fbdc",
+      "bytes": 1528
+    },
+    "separability_results.csv": {
+      "sha256": "7ed1754ec12c6caa4ad7a483653364c5299e9d21722734cb2b321e1dca114b1b",
+      "bytes": 4821
+    },
+    "separability_summary.json": {
+      "sha256": "0dc318bff0b22377f92841fa89761f3d0a58b5544a145c1494b2f550b6c6469b",
+      "bytes": 3605
+    },
+    "flow_extraction.py": {
+      "sha256": "d5853f5459b09190470af0e1a6147d09bc163e86fdd208341043a67089d0f4b1",
+      "bytes": 12277
+    },
+    "separability_analysis.py": {
+      "sha256": "6e529d73c20ae767d9ccbc472d0237dab22299ac92cbad77a35f98c77c4ca1c3",
+      "bytes": 9721
+    }
+  }
+}

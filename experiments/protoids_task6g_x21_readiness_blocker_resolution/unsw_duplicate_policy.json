@@ -1,0 +1,47 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X21",
+  "role": "duplicate_policy",
+  "status": "read_only_policy_specification_no_modification",
+  "source_of_truth": "unsw_overlap_multiplicity_audit.json; unsw_source_and_license_verification.json; UNSW-NB15 parquet inspected read-only",
+  "duplicate_rows_present": {
+    "within_train_exact_dups_beyond_first": 78519,
+    "within_test_exact_dups_beyond_first": 32361,
+    "cross_split_exact_overlap_rows_train": 48549,
+    "cross_split_exact_overlap_rows_test": 18596,
+    "cross_split_unique_shared_hashes": 1571,
+    "label_mismatch_on_shared_hashes": 0
+  },
+  "official_test_split_rule": {
+    "status": "PRESERVED AND CLOSED",
+    "rule": "The official test split (82,332 rows) must remain untouched for model development, feature selection, threshold calibration, and evaluation. It is consumed exactly once for locked final test evaluation. No rows may be removed from, added to, or modified in the official test split.",
+    "within_test_duplicates": "The official test contains 32,361 beyond-first exact duplicate rows; these are retained in the official test. Report both raw-test (82,332) and deduped-unique-test (49,971) metrics as sensitivity."
+  },
+  "train_cleaning_policy": {
+    "step1_cross_split_overlap_removal": "Remove every train row whose exact 36-column content appears in the official test split (48,549 rows -> 126,792 train rows remain). This prevents train/test near-duplicate leakage.",
+    "step2_withheld_unknown_removal": "Remove ALL remaining DoS rows from train (8,319 rows) so zero DoS is present in training/scaling/prototype/val/threshold (DoS is the withheld-unknown class). -> 118,473 known-only train rows.",
+    "step3_within_train_dedupe": "Dedupe exact within the remaining train (first occurrence kept) to form the train-unique set. Count not computed here; retained as a documented operation.",
+    "train_rows_after_steps_1_and_2": 118473,
+    "known_only_after_steps_1_and_2": true,
+    "zero_dos_in_train": true,
+    "read_only_constraint": "No records removed or modified by this specification. The cleaning operations are specified only; they are performed at experiment time (X21 execution), not now."
+  },
+  "test_side_duplicates": {
+    "retained": true,
+    "reason": "Official test is closed and preserved. Within-test duplicates are part of the released test; report raw and deduped-unique metrics.",
+    "deduped_unique_test_rows": 49971,
+    "raw_test_rows": 82332,
+    "known_test_samples_for_krr": 78243,
+    "withheld_unknown_test_samples_for_far__dos": 4089
+  },
+  "excluded_classes": {
+    "Worms": {"train": 130, "test": 44, "reason": "n<500 reliability floor; excluded from both known and unknown roles"}
+  },
+  "leakage_controls_summary": {
+    "cross_split_overlap": "removed from train (step 1)",
+    "withheld_unknown_from_train": "all DoS removed from train (step 2)",
+    "within_train_dups": "deduped (step 3)",
+    "within_test_dups": "retained; raw + deduped metrics reported",
+    "label_consistency_on_overlap": "verified 0 mismatches"
+  }
+}

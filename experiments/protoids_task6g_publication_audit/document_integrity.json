@@ -1,0 +1,69 @@
+{
+  "task": "6G-X18",
+  "title": "Document integrity record for the ProtoIDS final capstone report v2 publication package",
+  "generated_at_utc": "2026-12-08T00:30:00Z",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "git_branch": "protoids-next",
+  "git_commit": "78a6dacc4c16",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "original_files_preserved_unmodified": [
+    {
+      "path": "final_submission/ProtoIDS_Final_Capstone_Report.docx",
+      "sha256": "b34aac8755bde5466a33ebe6e46ecb34f7037b732a97619dfcb0be20e3a14d84",
+      "action_during_x18": "none (read-only verification)"
+    },
+    {
+      "path": "final_submission/ProtoIDS_Final_Capstone_Report.pdf",
+      "sha256": "ef17eea714607ab50dc433cbb01e7d5269a6c415d8420350f9b59a5f1fe4d25f",
+      "action_during_x18": "none (read-only verification)"
+    },
+    {
+      "path": "final_submission/ProtoIDS_Final_Capstone_Report_Source/ProtoIDS_Final_Capstone_Report.md",
+      "sha256": "dfd2172f36deda3e3c875664b845e69c2edb4b7e5562bcce3f62447b8db46cb5",
+      "action_during_x18": "none (read-only verification; baseline for v2)"
+    }
+  ],
+  "v2_report_outputs": [
+    {
+      "path": "final_submission/ProtoIDS_Final_Capstone_Report_v2.md",
+      "sha256": "c4dec460c114da9459ed91ff3bc81a07620c33de19829b66974e46d7767fc81a",
+      "produced_by": "X18 report correction (CLM-01…CLM-12 applied); flat copy at final_submission/"
+    },
+    {
+      "path": "final_submission/ProtoIDS_Final_Capstone_Report_v2.docx",
+      "sha256": "39aae1fd721e9624ca88620dc6c21c27eaf119c47fa5a02b61f91fc90c6e8854",
+      "produced_by": "staged render of generate_docx.py against v2.md; outputs never written adjacent to originals"
+    },
+    {
+      "path": "final_submission/ProtoIDS_Final_Capstone_Report_v2.pdf",
+      "sha256": "07c24e877195762293bec51f37f86d284bdd38932083a3d17d9f2c7b5b482529",
+      "produced_by": "staged render of generate_pdf.py against v2.md; outputs never written adjacent to originals"
+    }
+  ],
+  "figures_copied_for_v2_portability": [
+    "final_submission/figures/fig_dataset_splits.png (cdbcc166c79411011f6509b6f6aa7d303bdf8017dc06a3072792da9871e8168f)",
+    "final_submission/figures/fig_krr_comparison.png (bec53147cd76136f07ddaa09ec2131c187ff2eaa5bd5f06ccf72b1a87e7cd9ef)",
+    "final_submission/figures/fig_far_preservation.png (6664cda978ed2edea470f401eb5227db16d694f0548d1595b4fe6a3a22002161)",
+    "final_submission/figures/fig_confusion_counts.png (60a4ac75d49addfaeef3063b0b2b9f2eba066f84e482eca4aa0bf6dbdb584756)",
+    "final_submission/figures/fig_per_class_krr_delta.png (67860e6d54e8b619ac12cf628dc324afda11fbbd42a49dc96dbc967c2cc3e01b)"
+  ],
+  "source_figures_unchanged": "final_submission/ProtoIDS_Final_Capstone_Report_Source/figures/* (5 files; read-only)",
+  "x18_corrections_applied_to_v2": [
+    "Added Certificate / Declaration / Acknowledgement front matter",
+    "Added CLM-based qualifications: descriptive-not-generalizing language (§9), specific-and-conditional conclusion (§14), AUROC not reported (§6.2), frozen single-percentile threshold (§13 Limitations 10–11)",
+    "Corrected DNN-EdgeIIoT wording: real-data run re-described as collapsed diagnostic only (§11.4–§11.5); no calibrated/locked-test result claimed (§11.1, Table 13)",
+    "Corrected winner–runner-up gap attribution to Candidate A (§12.5)",
+    "Added References entry 7 (Task 6G-X17 audit report)",
+    "Added Appendix D.3 preservation statement with original-file SHA-256 hashes",
+    "Minority-class per-class KRR marked indicative only (§10.3; Limitation 4; Appendix C note)"
+  ],
+  "untouched_by_x18": [
+    "All Task 5B–5P artifacts (experiments/reproducibility_2026_12_05/*; reports/task5*_*)",
+    "All Task 6A–X16 artifacts (including original 37 Task 6D files byte-identical; Task 6G run-2 checkpoint and best_model.pth forensic evidence)",
+    "Task 6G-X17 audit deliverables and report",
+    "Uncommitted Task 5D.2 training-reliability changes: src/protoids/train_protoids.py (M), src/protoids/training.py (M) — preserved, not modified by X18"
+  ],
+  "integrity_check_failures": [],
+  "note": "Per-deliverable SHA-256 manifest for the eight X18 audit deliverables and the X18 audit report is recorded in output_hashes.json (the manifest excludes its own hash as self-referential)"
+}

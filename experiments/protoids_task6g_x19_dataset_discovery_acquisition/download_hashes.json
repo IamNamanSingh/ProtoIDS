@@ -1,0 +1,34 @@
+{
+  "task": "6G-X19",
+  "title": "SHA-256 integrity hashes for X19 downloaded archives",
+  "generated_at_utc": "2026-12-08T00:45:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "combined_compressed_bytes": 93778515,
+  "combined_compressed_mb_decimal": 93.78,
+  "combined_compressed_limit_gb": 10,
+  "within_compressed_limit": true,
+  "archives": [
+    {
+      "path": "datasets/additional_datasets/X-IIoTID/x-iiotid.zip",
+      "archive": "x-iiotid.zip",
+      "bytes": 81491835,
+      "sha256": "efed3830377d249c20f48c8e360d22528b0c1aed4b24c08698f7b604c0111486",
+      "integrity_ok": true,
+      "integrity_tool": "unzip -t",
+      "extracted_members": 8,
+      "extracted_bytes": 82161326
+    },
+    {
+      "path": "datasets/additional_datasets/UNSW-NB15/unswnb15.zip",
+      "archive": "unswnb15.zip",
+      "bytes": 12286680,
+      "sha256": "3dadc85ef4b0f6545361476dd699b309b23abe32a94729dc8f3a68b3880d06fd",
+      "integrity_ok": true,
+      "integrity_tool": "unzip -t",
+      "extracted_members": 2,
+      "extracted_bytes": 14156963
+    }
+  ],
+  "note": "Both archives preserved unmodified after extraction (not deleted). Archive hashes recorded at download time and match `sha256sum` output. `output_hashes.json` (deliverable #15) hashes the deliverable files themselves; this file lists archive integrity hashes only."
+}

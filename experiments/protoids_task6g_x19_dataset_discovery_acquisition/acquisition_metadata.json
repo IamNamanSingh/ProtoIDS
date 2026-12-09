@@ -1,0 +1,78 @@
+{
+  "task": "6G-X19",
+  "title": "Additional Dataset Discovery and Acquisition — ProtoIDS independent evaluation candidates",
+  "generated_at_utc": "2026-12-08T00:45:00Z",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "restatement": "Discover, verify, and acquire TWO additional datasets (priority X-IIoTID; UNSW-NB15; backup ToN-IoT) for independent ProtoIDS evaluation. Read-only acquisition/audit only — NO training, NO inference, NO threshold calibration, NO test evaluation, NO source modification, NO partitioning. License/download/source verification and bounded downloads explicitly authorized (X-IIoTID explicitly authorized). Download limits: ≤ 10 GB compressed combined, ≤ 40 GB extracted combined, maintain ≥ 30 GB free disk. STOP after X19; wait for explicit approval before partitions/training/ProtoIDS modification. CICIoT2023 remains frozen and untouched.",
+  "datasets": [
+    {
+      "name": "X-IIoTID",
+      "priority": 1,
+      "status": "acquired",
+      "source": "Kaggle mirror of cleaned Parquet release v2 (Muna Al-Hawawreh, Elena Sitnikova, Neda Aboutorab)",
+      "source_url": "https://www.kaggle.com/datasets/munaalhawawreh/xiiotid-iiot-intrusion-dataset",
+      "author_repository": "https://github.com/Alhawawreh/X-IIoTID",
+      "archive": "datasets/additional_datasets/X-IIoTID/x-iiotid.zip",
+      "archive_bytes": 81491835,
+      "archive_sha256": "efed3830377d249c20f48c8e360d22528b0c1aed4b24c08698f7b604c0111486",
+      "archive_integrity_ok": true,
+      "extracted_members": 8,
+      "rows": 820834,
+      "predictor_columns": 59,
+      "label_levels": ["class1 (19 values)", "class2 (10 values)", "class3 (Normal/Attack)"],
+      "format": "Parquet inside ZIP",
+      "license_status": "unknown (upstream); derivative assigns no new rights; independent cleaned release, not an official author release",
+      "authorization": "explicitly authorized",
+      "notes": "README.txt + cleaning-report.json included with full provenance; source CSV SHA-256 pinned to version 1 (7b9290057ee42e784da3c0d84b781815502c9205c74175c96374e71a5ffd98a0, 355,308,902 bytes)"
+    },
+    {
+      "name": "UNSW-NB15",
+      "priority": 2,
+      "status": "acquired",
+      "source": "Kaggle mirror (official unsw.adfa.edu.au page returns no direct file listing; requires interactive SAML login — not performable)",
+      "source_url": "Kaggle mirror — URL not captured at download; Kaggle mirror license terms unverified",
+      "archive": "datasets/additional_datasets/UNSW-NB15/unswnb15.zip",
+      "archive_bytes": 12286680,
+      "archive_sha256": "3dadc85ef4b0f6545361476dd699b309b23abe32a94729dc8f3a68b3880d06fd",
+      "archive_integrity_ok": true,
+      "extracted_members": 2,
+      "rows": 257673,
+      "split": "training-set 175,341 rows + testing-set 82,332 rows (predefined)",
+      "columns": 36,
+      "format": "Parquet inside ZIP",
+      "license_status": "unverified (mirror page not fetched)",
+      "authorization": "authorized fallback per download rules #2/#3",
+      "notes": "attack_cat: Normal + 9 attack categories; binary label; predefined train/test split; test set must stay untouched"
+    },
+    {
+      "name": "ToN-IoT",
+      "priority": "backup",
+      "status": "not acquired",
+      "notes": "Assignment limits acquisition to two datasets. ToN-IoT remains a documented backup for a future approval round. No download attempted."
+    }
+  ],
+  "download_limits": {
+    "compressed_limit_gb": 10,
+    "actual_compressed_bytes": 93778515,
+    "actual_compressed_mb_decimal": 93.78,
+    "within_compressed_limit": true,
+    "extracted_limit_gb": 40,
+    "actual_extracted_bytes": 96318289,
+    "actual_extracted_mb_decimal": 96.32,
+    "within_extracted_limit": true,
+    "disk_floor_gb": 30,
+    "observed_free_c_gb_after_download": 31.27,
+    "floor_maintained": true
+  },
+  "prohibitions_observed": [
+    "No training, fine-tuning, or inference on either dataset",
+    "No calibration, threshold tuning, or feature extraction modeling",
+    "No partitioning of either dataset (splits left exactly as released; UNSW-NB15 predefined split untouched)",
+    "No source or configuration modifications",
+    "No modification, deletion, or overwrite of any Task 5B–5P / 6A–X18 artifact",
+    "No redistribution of datasets; archive files preserved unmodified",
+    "No commits; no git operations",
+    "CICIoT2023 frozen throughout"
+  ],
+  "stop_rule": "STOP after X19. All 15 deliverables plus acquisition report written under experiments/protoids_task6g_x19_dataset_discovery_acquisition/ and reports/. Wait for explicit user approval before any partitions, training, inference, or ProtoIDS modifications."
+}

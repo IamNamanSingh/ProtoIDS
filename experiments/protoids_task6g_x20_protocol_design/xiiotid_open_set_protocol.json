@@ -1,0 +1,56 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X20",
+  "role": "open_set_protocol",
+  "status": "read-only_protocol_specification",
+  "method_reference": "ProtoIDS reference: encoder 41->128->64->32 (BN/ReLU/Dropout 0.2), L2-normalized 32-D embedding, 3 L2 prototypes per known class, cosine distance d=1-z.p, class distance min over prototypes, logits=-16xD_c, frozen threshold tau from val 90th percentile of known min-distance; unknown class index withheld from training/scaler/prototype/threshold; metrics KRR=FP/(FP+TN) on known, FAR=FN/(FN+TP) with unknown as positive",
+  "label_level_used": "class2 (10 classes)",
+  "rationale_label_level": "class2 balances class count (10) with support; smallest known class 1133 (Exploitation) is trainable; withheld unknown Weaponization (67260) is large enough for reliable FAR/KRR; class1 (19 classes, tail to n=28) and class3 (binary) are not usable as the primary open-set level",
+  "known_classes": ["Normal", "RDOS", "Reconnaissance", "Lateral _movement", "Exfiltration", "Tampering", "C&C", "Exploitation"],
+  "known_class_count": 8,
+  "withheld_unknown_class": "Weaponization",
+  "withheld_unknown_support": 67260,
+  "withholding_rule": "Weaponization rows are EXCLUDED from: train, scaler fit, prototype init, val, threshold calibration; they appear only in the held-out test set as unknown (positive class for FAR)",
+  "excluded_classes": {
+    "crypto-ransomware": {
+      "support": 458,
+      "reason": "n<500: too small for reliable known training and too small for a reliable unknown holdout"
+    }
+  },
+  "leakage_safe_predictor_set": {
+    "total_predictors": 59,
+    "excluded_columns": ["Bad_checksum", "is_SYN_with_RST", "anomaly_alert", "OSSEC_alert", "OSSEC_alert_level"],
+    "exclusion_reasons": {
+      "Bad_checksum": "constant column",
+      "is_SYN_with_RST": "constant column",
+      "anomaly_alert": "third-party detector output",
+      "OSSEC_alert": "third-party detector output",
+      "OSSEC_alert_level": "third-party detector output"
+    },
+    "final_predictor_count": 54,
+    "flagged_not_auto_excluded": {
+      "high_missingness_>=18%": ["Scr_bytes", "Des_bytes", "total_bytes", "paket_rate", "byte_rate", "Scr_bytes_ratio", "Des_bytes_ratio", "Scr_pkts", "Des_pkts", "total_packet", "Scr_packts_ratio", "Des_pkts_ratio"],
+      "negative_value_structural_artifacts": ["Std_system_time", "Std_iowait_time", "Avg_tps", "Std_tps", "Avg_wtps", "Std_wtps", "Std_ldavg_1", "Avg_num_Proc/s", "Std_num_proc/s", "Avg_num_cswch/s", "std_num_cswch/s"]
+    },
+    "preprocessing_rule": "imputation/encoding/scaling fit on known-only train; identical transform to val/test; negative values handled consistently per column (documented)"
+  },
+  "split_policy": {
+    "stratification_level": "class2",
+    "duplicate_vector_control": "all rows sharing an identical 59-column predictor vector co-located in the same split",
+    "unknown_in_test_only": true,
+    "val_known_only": true,
+    "threshold_never_fit_on_test": true
+  },
+  "metrics": {
+    "KRR": "FP/(FP+TN) measured on known test samples (Normal + 7 known attack classes)",
+    "FAR": "FN/(FN+TP) measured on withheld unknown test samples (Weaponization)",
+    "unknown_class_index": "31 (consistent with ProtoIDS convention)"
+  },
+  "minimum_support_check": {
+    "smallest_known_class": "Exploitation (1133)",
+    "smallest_known_per_5fold_floor": "~226/class/fold at 5-fold stratified",
+    "withheld_unknown": "Weaponization (67260) -- ample for reliable unknown eval",
+    "verdict": "support adequate for open-set holdout design"
+  },
+  "stop_before_test_rule": "no threshold tuning, no prototype tuning, and no model selection on the test set; test consumed exactly once after val-calibrated frozen pipeline"
+}

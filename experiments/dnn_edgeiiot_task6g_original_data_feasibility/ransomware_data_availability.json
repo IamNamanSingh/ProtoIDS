@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "phase4_ransomware_data_availability",
+  "read_only": true,
+  "no_download": true,
+  "source_basis": "Research of GitHub repo nickjeffrey/ensemble_learning + Edge-IIoTset2023_dataset_preprocessing.md (IEEE DataPort). Original PCAPs and individual CSVs were NOT downloaded or inspected. All availability claims are based on documented file names and structure only.",
+  "ransomware": {
+    "exists_as_individual_csv": true,
+    "csv_file_name": "Ransomware_attack.csv",
+    "exists_as_pcap": true,
+    "pcap_file_name": "Ransomware attack.pcap",
+    "csv_and_pcap_are_separate_sources": true,
+    "csv_vs_pcap_relationship": "Documentation states DNN-EdgeIIoT-dataset.csv is a separate source/derivation from the individual attack CSVs. Whether Ransomware_attack.csv contents duplicate, subsume, or extend the Ransomware subset inside DNN-EdgeIIoT-dataset.csv cannot be determined without downloading and comparing the files.",
+    "location_in_collection": "Attack CSVs and PCAPs at the documented top level of the collection (attack/ folder pattern as described in the preprocessing doc); exact path not documented.",
+    "label_granularity": "Labels are applied at file/capture granularity (the whole Ransomware capture/file is one class), not at packet or flow level.",
+    "class_index_in_selected_csv": "Ransomware is as one of the 12 known classes (Attack_type index confirmed in X6 known-train distribution); not an excluded/withheld class.",
+    "ransomware_rows_in_selected_csv_known_train": 7647,
+    "distinct_from_uploading": true,
+    "notes": "Uploading_attack.csv ('Uploading attack.pcap') is the separate withheld unknown class (index 12); Ransomware is a known class in the consolidated CSV but semantically close to Normal (X6 verdict: inseparable on existing features)."
+  },
+  "backdoor": {
+    "exists_as_individual_csv": true,
+    "csv_file_name": "Backdoor_attack.csv",
+    "exists_as_pcap": true,
+    "pcap_file_name": "Backdoor_attack.pcap",
+    "available_for_reference_comparison": true,
+    "notes": "X6 showed Ransomware >= 99.96% bit-identical to Backdoor under every candidate feature set. Original Backdoor capture material could be used as a reference/sanity class in any future feature-recovery experiment."
+  },
+  "normal": {
+    "exists_as_individual_csvs": true,
+    "csv_file_names": [
+      "Distance.csv",
+      "Flame_Sensor.csv",
+      "Heart_Rate.csv",
+      "IR_Receiver.csv",
+      "Modbus.csv",
+      "phValue.csv",
+      "Soil_Moisture.csv",
+      "Sound_Sensor.csv",
+      "Temperature_and_Humidity.csv",
+      "Water_Level.csv"
+    ],
+    "count": 10,
+    "location_pattern": "Normal traffic/<sensor_name>/<file.csv> — each sensor under its own folder",
+    "pcaps_present": "Matching .pcap files expected under Normal traffic folders; exact names not listed in documentation",
+    "pcap_file_names": "Not documented — cannot enumerate from read-only research",
+    "notes": "Normal traffic is the primary confounder for Ransomware (X6: 100%/94.59% exact-vector overlap with Normal). The per-sensor split and PCAPs are additional original-traffic material not retained in the consolidated CSV."
+  },
+  "other_attacks": {
+    "recorded_attack_captures": [
+      "DDoS HTTP Flood", "DDoS ICMP Flood", "DDoS TCP SYN Flood", "DDoS UDP Flood",
+      "MITM (ARP spoofing + DNS)", "OS Fingerprinting", "Password", "Port Scanning",
+      "SQL injection", "Uploading", "Vulnerability scanner", "XSS"
+    ],
+    "notes": "14 attack captures + 10 normal sensor captures documented. Not directly relevant to Ransomware separability except as potential out-of-distribution/unknown classes."
+  },
+  "duplication_uncertainty": {
+    "individual_csv_may_duplicate_selected_csv_subset": "Unknown — requires downloading both and row-level comparison.",
+    "selected_csv_is_documented_as_derived": "Yes — DNN-EdgeIIoT-dataset.csv is described as a consolidated, encoded ML-ready CSV separate from the individual CSVs/PCAPs.",
+    "implication_for_feature_discovery": "Original PCAPs may contain packet/flow-level information (timing, direction, aggregation) collapsed or dropped when the consolidated CSV was produced. Whether this information actually separates Ransomware from Normal is unknown without extraction and evaluation."
+  },
+  "leakage_and_label_constraints": {
+    "labels_at_capture_granularity": true,
+    "no_packet_level_labels": true,
+    "flow_level_reconstruction_required": true,
+    "identity_leakage_fields_in_pcap": "MAC addresses, IP addresses, ports, sequence numbers are present in capture packets; any flow-level feature built from them must be screened for leakage under the Task 6G-X6 rules before model use.",
+    "conclusion": "Ransomware original-traffic material exists (CSV + PCAP) and is identifiable by exact file name, but availability of incremental, leakage-safe, Ransomware-separating information cannot be established without downloading and analyzing the captures."
+  }
+}

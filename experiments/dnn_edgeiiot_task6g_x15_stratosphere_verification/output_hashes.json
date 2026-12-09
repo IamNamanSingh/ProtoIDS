@@ -1,0 +1,66 @@
+{
+  "task": "6G-X15",
+  "title": "SHA-256 integrity hashes for all Task 6G-X15 deliverables (14 assessment files + 1 report). output_hashes.json is excluded from its own hash list (self-referential). The X15 report (task6g_x15_stratosphere_capture_and_label_verification_report.md) is hashed here after its final write.",
+  "computed_at_utc": "2026-12-07T23:45:00+00:00",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "deliverables": [
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/ransomware_capture_inventory.csv",
+      "sha256": "09faa99e27dda2595eeda48c1ad4bb411d411bef06d863badda37c257b7fe5b2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/backdoor_capture_inventory.csv",
+      "sha256": "cc95a0530a28620df66a7e9f2b81c5687d794b91f565041d0630790bc1544631"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/ransomware_flow_label_verification.csv",
+      "sha256": "9e638faab210f39ddff7e261628065ee01845a2a7d5d3ce8d2a67502ff0923f2"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/backdoor_flow_label_verification.csv",
+      "sha256": "6db0c9e7fc4b335c4494fe462377227c3acceb33d278503a7fbc11e364c9baa8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/capture_independence_assessment.csv",
+      "sha256": "3808f9cffea5ba397cf1989dd2b2b1aa6c2ccfda38ede01f0cd7026335942ae8"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/pcap_flow_pairing_assessment.csv",
+      "sha256": "be255f217a3fd56ccfcde952b546fcf83d1d55985ebddf25447d32f931e6e82c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/x9_set_a_compatibility.csv",
+      "sha256": "c6f3dd9663b0ccc3731a5c22e462d27b86207273845d1329ec1f755b0a72f6b9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/candidate_capture_selection.csv",
+      "sha256": "14770cd7e5b9107611d2e7755fb738370216133ae7917744267284d161e0e223"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/bounded_acquisition_manifest.csv",
+      "sha256": "7548505e96b6ce69b704a901704e5e466f3496b4a0e7bf34d62ddabf55ed787e"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/license_and_provenance_assessment.json",
+      "sha256": "3243d38d98874ac7319fca79b39a95662d0cec3318e027ec39c91edcd943ae23"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/evidence_register.csv",
+      "sha256": "47deb052a93e7dacfedcc4e49e3d40e50084835bf8022fbf891b4e2413905867"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/research_metadata.json",
+      "sha256": "99fbbafc04d614d2293bfffae4cd6b42d059778f752a432bf192b408cc61a98c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x15_stratosphere_verification/repository_cleanup_audit.json",
+      "sha256": "5cbae9983f108512c321a41714dfec4a4e2c93f638c9ca1450e9cf313b2cff4c"
+    },
+    {
+      "path": "reports/task6g_x15_stratosphere_capture_and_label_verification_report.md",
+      "sha256": "09cdd69415bd57a7d2a048108591f7672f24904e7f49e62ae2a193f2a0e75326"
+    }
+  ],
+  "note": "All 14 X15 deliverable hashes verified after final writes; no deliverable was modified after hashing. Hashes verify byte-level integrity of the read-only investigation outputs."
+}

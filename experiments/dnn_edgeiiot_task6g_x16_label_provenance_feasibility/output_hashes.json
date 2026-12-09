@@ -1,0 +1,58 @@
+{
+  "task": "6G-X16",
+  "title": "SHA-256 integrity hashes for all Task 6G-X16 deliverables (10 assessment files + 1 report). output_hashes.json is excluded from its own hash list (self-referential; the report hash is added after its final write).",
+  "computed_at_utc": "2026-12-07T23:08:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "deliverables": [
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/original_dataset_provenance_audit.json",
+      "sha256": "4116a64546648ef05e16bd71aa0e497f10cacf32f9514041b580299ad875c2ba"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/x8_six_file_integrity_audit.csv",
+      "sha256": "ff3237342bbc0d830feb5229d749014884d982cb5f33b93a7a903e5cf9cd81e9"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/pcap_csv_mapping_feasibility.csv",
+      "sha256": "fbe107e76db3256b25bd9acf708ac6ea755820e35718bcb1395a2fb819c00555"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/attack_scenario_label_assessment.csv",
+      "sha256": "5b0e6a4803e9ddf7527a48371b2b08d416e8d76453ef4772eebdfe31dbdc2b33"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/capture_session_independence.csv",
+      "sha256": "4a6334f50b75e35d1ed9ccc1c6ee0771afca3b313939ce94e3a3f05c5398810f"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/normal_background_traffic_assessment.csv",
+      "sha256": "634adfd56181e7a6407eb4955e9ea0928e76a20ac057f957e81f450376a38d9c"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/flow_label_reconstruction_feasibility.json",
+      "sha256": "2a761b4e52f7108ac8a198ad02bdef3d3696034a7534ddd15e6e8d02731203c6"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/x9_set_a_reproducibility_assessment.csv",
+      "sha256": "786650d58ca3c64c307962c0c4e43c0e4de7a478e913b14624a91e95e8619d76"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/validation_design_feasibility.csv",
+      "sha256": "da3e0c136c478512752633be1c3393276e813f2e135ba7069e2fd8ff5d285284"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/evidence_register.csv",
+      "sha256": "be1e2521747a88bc0fcd5181e36669c5a639fea09fdd9f421af4b1fd5ee98d7b"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_task6g_x16_label_provenance_feasibility/research_metadata.json",
+      "sha256": "e9a9263430ea02cdfe0d61dafc5d65426ec2710260db54082b5dad8992630658"
+    },
+    {
+      "path": "reports/task6g_x16_dnn_edgeiiot_label_provenance_feasibility_report.md",
+      "sha256": "35d45118281e7196cfef7a4735c577ca7e2ca1cb8cc71d084c496d6781dac7fa"
+    }
+  ],
+  "note": "All 10 assessment-file hashes verified after final writes; no deliverable was modified after hashing. Report hash will be recorded after the report's final write. No existing file was modified or deleted by this task."
+}

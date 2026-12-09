@@ -1,0 +1,81 @@
+{
+  "task": "6G-X11",
+  "search_type": "Public web research only — no downloads, no authentication, no X-IIoTID access",
+  "search_date_utc": "2026-12-07",
+  "search_strategy": "Searched public web sources and dataset catalogues for independent network traffic datasets containing Ransomware and/or Backdoor attack captures with PCAP availability. Queried terms covering ransomware PCAP datasets, backdoor PCAP datasets, IoT-23/Stratosphere, CTU-13, malware-traffic-analysis.net, and UNB CIC datasets. Inspected public documentation, papers, dataset descriptions, schemas, and published file inventories. Did not download any dataset, PCAP, CSV, archive, or sample file. Did not authenticate to any platform. Did not use Kaggle or IEEE DataPort credentials. Did not access X-IIoTID.",
+  "search_queries_executed": [
+    "CIC-Ransomware-2024 dataset UNB Canadian Institute Cybersecurity PCAP ransomware families",
+    "IoT-23 dataset Stratosphere Linux Project labeled malware PCAP captures ransomware backdoor trojan",
+    "CTU-13 dataset CTU University botnet PCAP captures labeling backdoor trojan network traffic",
+    "Stratosphere IPS malware capture dataset ransomware WannaCry PCAP labeled network traffic public repository",
+    "\"ransomware\" pcap dataset download labeled network traffic public dataset",
+    "\"IoT-23\" dataset Stratosphere download pcap labeled malware captures",
+    "\"malware-traffic-analysis.net\" ransomware pcap dataset WannaCry labeled captures",
+    "\"CTU-13\" dataset botnet pcap captures labeled download",
+    "\"backdoor\" pcap dataset labeled network traffic download research dataset",
+    "\"ransomware\" \"pcap\" dataset github labeled families network traffic download research",
+    "ransomware network traffic dataset labeled pcap csv university 2023 2024 2025"
+  ],
+  "sources_inspected": [
+    {
+      "url": "https://zenodo.org/records/13890887",
+      "role": "Ransomware Dataset 2024 (Air University) record page"
+    },
+    {
+      "url": "http://dataset.tlm.unavarra.es/ransomware/",
+      "role": "unavarra.es Ransomware PCAP repository (claims page) — UNREACHABLE (ECONNREFUSED)"
+    },
+    {
+      "url": "http://dataset.tlm.unavarra.es/ransomware/papers.html",
+      "role": "unavarra.es papers page — UNREACHABLE (ECONNREFUSED)"
+    },
+    {
+      "url": "http://dataset.tlm.unavarra.es/ransomware/bigMLdataset.html",
+      "role": "unavarra.es bigMLdataset page — UNREACHABLE (ECONNREFUSED)"
+    },
+    {
+      "url": "https://www.unb.ca/cic/datasets/index.html",
+      "role": "UNB CIC datasets index (hub page)"
+    },
+    {
+      "url": "https://www.stratosphereips.org/datasets-iot23",
+      "role": "IoT-23 Dataset page (Stratosphere Laboratory / CTU University)"
+    },
+    {
+      "url": "https://www.stratosphereips.org/datasets-ctu13/",
+      "role": "CTU-13 Dataset page (Stratosphere Laboratory / CTU University)"
+    },
+    {
+      "url": "https://ieee-dataport.org/open-access/913-malicious-network-traffic-pcaps-and-binary-visualisation-images-dataset",
+      "role": "913 Malicious Network Traffic PCAPs (University of Portsmouth, IEEE DataPort)"
+    },
+    {
+      "url": "https://www.malware-traffic-analysis.net/",
+      "role": "malware-traffic-analysis.net (Brad Duncan pcap training archive) main page"
+    },
+    {
+      "url": "https://github.com/brett-fitz/malware-pcap",
+      "role": "brett-fitz/malware-pcap GitHub repository"
+    },
+    {
+      "url": "https://dx.doi.org/10.1016/j.cose.2014.05.011",
+      "role": "CTU-13 associated paper (Computers and Security 2014)"
+    },
+    {
+      "url": "http://doi.org/10.5281/zenodo.4743746",
+      "role": "IoT-23 DOI (Zenodo record 4743746)"
+    },
+    {
+      "url": "https://dx.doi.org/10.21227/pda3-zy88",
+      "role": "913 Malicious PCAPs DOI (IEEE DataPort)"
+    },
+    {
+      "url": "https://zenodo.org/records/13890887 (DOI 10.5281/zenodo.13890887)",
+      "role": "Zenodo Ransomware Dataset 2024 DOI"
+    }
+  ],
+  "credential_handling": "No Kaggle credentials or tokens accessed (~/.kaggle/kaggle.json pre-existing, never read/handled). No IEEE DataPort credentials used. No authentication performed.",
+  "downloads_performed": "None. No dataset, PCAP, CSV, archive, or sample file downloaded.",
+  "x_iiotid_accessed": false,
+  "existing_artifacts_modified": false
+}

@@ -1,0 +1,75 @@
+{
+  "task": "6G-X10",
+  "stage": "Independent capture feasibility and validation audit (read-only research + data-provenance audit)",
+  "purpose": "Determine whether ProtoIDS can obtain genuinely independent network captures for validating Ransomware-vs-Normal separability discovered in Tasks 6G-X8/6G-X9, and design a defensible future validation protocol.",
+  "generated_at_utc": "2026-12-07T21:05:00+00:00",
+  "generated_by": "Claude Code (assistant), user-authorized bounded read-only execution",
+  "inputs": {
+    "task6g_x7_feasibility_report": "reports/task6g_original_traffic_data_feasibility_report.md",
+    "task6g_x8_source_access_audit": "reports/task6g_pcap_stage1_source_access_audit.md",
+    "task6g_x9_report": "reports/task6g_pcap_stage2_feature_engineering_report.md",
+    "task6g_x9_closure_audit": "reports/task6g_x9_closure_audit.md",
+    "download_manifest": "datasets/DNN-EdgeIIoT-original-pcap-stage1/download_manifest.json",
+    "consolidated_csv": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+    "consolidated_csv_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+    "six_x8_source_files_sha256": "verified against download_manifest.json (6/6 match)"
+  },
+  "public_sources_researched_read_only": [
+    "github.com/nickjeffrey/ensemble_learning",
+    "ieee-dataport.org (Edge-IIoTset landing page, DOI 10.21227/mbc1-1h68)",
+    "ieeexplore.ieee.org/document/9751703 (IEEE Access paper citation)",
+    "kaggle.com/datasets/mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot (mirror, API metadata only)"
+  ],
+  "decisions": {
+    "feasibility_verdict": "FEASIBLE WITH LIMITATIONS",
+    "evidence": "10 distinct Normal sensor captures documented (9 independent of the currently-used Heart_Rate capture); 0 independent Ransomware captures (1 total); 0 independent Backdoor captures (1 total). Normal-side capture-level validation is feasible; Ransomware-side and Backdoor-side independent validation are not possible with currently documented captures. Source access (IEEE login, à-la-carte unconfirmed, no checksums, Kaggle parity unproven) is incomplete.",
+    "independently_documented_normal_captures": 10,
+    "independent_normal_validation_captures_excl_currently_used": 9,
+    "independently_documented_ransomware_captures": 1,
+    "independent_ransomware_validation_captures": 0,
+    "independently_documented_backdoor_captures": 1,
+    "independent_backdoor_validation_captures": 0,
+    "leave_one_capture_out_possible": "PARTIAL - Normal-only LOOCV feasible; not feasible for any validation involving Ransomware or Backdoor",
+    "capture_confounding_addressable": "PARTIAL - Normal-side device/session confounding addressable; Ransomware/Backdoor side unresolvable with single captures",
+    "starting_feature_set": "Task 6G-X9 Set A conservative candidate pool (31 features); 15 gate-passing features as candidate pool subject to capture-level validation",
+    "set_b_restriction": "Set B rate-derived features not primary candidates unless X9 segment instability resolved"
+  },
+  "limitations_marked_unknown": [
+    "Collection duration per capture (not documented read-only)",
+    "Exact Normal PCAP filenames for phValue/Sound_Sensor/Temperature_and_Humidity/Water_Level (mirror-inferred only, not IEEE-confirmed)",
+    "Per-file sizes for phValue/Sound_Sensor/Temperature_and_Humidity/Water_Level (not enumerated read-only)",
+    "Whether downloaded originals are byte-identical to IEEE DataPort originals (no checksums published)",
+    "Whether IEEE DataPort supports à-la-carte per-file download (read-only research insufficient)",
+    "Usability of TCP/flow traffic in captures other than Heart_Rate.pcap (PCAPs not inspected read-only)"
+  ],
+  "prohibited_operations_not_performed": [
+    "no download of any dataset, archive, PCAP, CSV, or external file",
+    "no X-IIoTID access",
+    "no modification of existing source files, datasets, or previous experiment artifacts",
+    "no feature extraction or new flow matrix generation",
+    "no model training, prototype initialization, inference, or threshold calibration",
+    "no test or unknown-validation partition access",
+    "no change to existing feature sets or experiment configurations",
+    "no commits to Git",
+    "no exposure of credentials, tokens, cookies, or private configuration",
+    "no assumption that public availability implies permission to download or use data"
+  ],
+  "verified_input_integrity": {
+    "consolidated_csv_sha256_match": true,
+    "six_x8_source_files_sha256_match": true,
+    "processes_457_and_316_present_and_unmodified": true,
+    "git_no_new_commit": true
+  },
+  "deliverables": [
+    "capture_inventory.csv",
+    "source_provenance_matrix.csv",
+    "capture_independence_assessment.csv",
+    "validation_protocol_design.json",
+    "source_access_assessment.json",
+    "analysis_metadata.json",
+    "output_hashes.json"
+  ],
+  "location": "experiments/dnn_edgeiiot_task6g_independent_capture_audit/",
+  "report": "reports/task6g_independent_capture_feasibility_report.md",
+  "stop_after_task": true
+}

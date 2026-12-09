@@ -1,0 +1,71 @@
+{
+  "task": "6G-X17",
+  "title": "Recommended final roadmap — ProtoIDS capstone scientific readiness",
+  "generated_at_utc": "2026-12-07T23:40:00Z",
+  "basis": "Read-only audit of Task 5B-5P and 6A-X16 artifacts; no new experiments performed",
+  "decision_gates": {
+    "ciciot2023": "CAPSTONE SCIENTIFICALLY READY",
+    "dnn_edgeiiot": "MAJOR METHODOLOGY ISSUE",
+    "overall": "READY WITH REPORT CORRECTIONS — CICIoT2023 as verified primary contribution; DNN-EdgeIIoT as secondary descriptive suite only"
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "name": "Audit and report (this task)",
+      "status": "COMPLETE",
+      "steps": [
+        "Read-only scientific audit of all Task 5B-5P and 6A-X16 artifacts",
+        "Wrote 14 X17 deliverables plus final strategy report under experiments/protoids_task6g_x17_scientific_readiness_audit/ and reports/",
+        "Recorded per-dataset decision gates and output-hash integrity manifest"
+      ],
+      "approvals_needed": ["None for the audit; explicit user approval required before any report edits or further experiments"]
+    },
+    {
+      "phase": 1,
+      "name": "Finalize capstone report (no new experiments)",
+      "status": "PENDING APPROVAL",
+      "steps": [
+        "Apply X17 claim-audit actions (KEEP / QUALIFY / CORRECT / REMOVE / ADD LIMITATION) — requires explicit user approval for any report edit",
+        "Publish CICIoT2023 verified results as the primary contribution with documented limitations (single dataset/split/seed; tau as one operating point; minority-class power caveats)",
+        "Publish DNN-EdgeIIoT as a secondary descriptive suite: synthetic implementation pass (79/79) plus class-collapse diagnostics; no quantitative real-data claims"
+      ],
+      "approvals_needed": ["Explicit user approval for any report edit"]
+    },
+    {
+      "phase": 2,
+      "name": "Minimal movement-control experiment (contingent)",
+      "status": "BLOCKED PENDING APPROVAL",
+      "steps": [
+        "Execute Task 5K Strategy E design: single frozen validation inference pass with constrained prototype movement",
+        "Apply gate: val KRR < 0.100000 AND val FAR <= 0.0139884",
+        "If pass: single locked test evaluation; update report with new results"
+      ],
+      "approvals_needed": ["Explicit user approval for validation inference (Task 5K stop rule)"]
+    },
+    {
+      "phase": 3,
+      "name": "DNN-EdgeIIoT upstream repair and retraining (future phase)",
+      "status": "BLOCKED — OUT OF SCOPE",
+      "steps": [
+        "Repair upstream 3-feature extraction (constant http.content_length/mqtt.hdrflags; zero-variation DDoS vectors)",
+        "Retrain under the frozen Protocol A contract",
+        "Calibrate tau on known-validation min-distances",
+        "Evaluate the held-out test set"
+      ],
+      "approvals_needed": ["New training/evaluation authorization outside the read-only scope"]
+    },
+    {
+      "phase": 4,
+      "name": "Standing restrictions (in force until explicitly lifted)",
+      "status": "ACTIVE",
+      "steps": [
+        "No training, inference, calibration, threshold work, feature extraction, dataset acquisition/modification/deletion/download",
+        "No X-IIoTID access, no report rewriting, no source modification",
+        "Preserve all Task 5B-5P and 6A-X16 artifacts; preserve uncommitted Task 5D.2 changes",
+        "Do not terminate or modify any process (PIDs 457 and 316: not found, not touched)",
+        "Integrity check failures stop and document"
+      ]
+    }
+  ],
+  "smallest_defensible_path": "Phase 0 -> Phase 1: publish the verified CICIoT2023 results (frozen baseline plus evaluated movement candidate) as the primary contribution, with X17 qualifications and limitations; report DNN-EdgeIIoT as a secondary descriptive implementation pass with documented class collapse. Defer all new experiments (Phase 2 movement-control validation inference; Phase 3 DNN-EdgeIIoT repair/retraining) pending explicit separate user approvals."
+}

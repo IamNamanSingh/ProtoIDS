@@ -1,0 +1,69 @@
+[2026-12-06T15:11:48.877233+00:00] ========================================================================
+[2026-12-06T15:11:48.878299+00:00] Task 6G — DNN-EdgeIIoT ProtoIDS baseline training run
+[2026-12-06T15:11:48.878299+00:00] Seed: 42 | Max epochs: 100 | Batch size: 256
+[2026-12-06T15:11:48.879232+00:00] LR: 0.001 | Compactness lambda: 0.1
+[2026-12-06T15:11:48.879232+00:00] Logit scale: 16.0
+[2026-12-06T15:11:48.880233+00:00] Data source (read-only): C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d2_scaler_remediation\processed
+[2026-12-06T15:11:48.880233+00:00] Checkpoints dir: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42\checkpoints
+[2026-12-06T15:11:48.881232+00:00] ========================================================================
+[2026-12-06T15:11:48.884802+00:00] Seed set to 42 (Python, NumPy, PyTorch CPU).
+[2026-12-06T15:11:48.886969+00:00] Model built: input_dim=3, embed_dim=32, n_known=12, prototypes=36, unknown_index=12
+[2026-12-06T15:11:48.888071+00:00] Loading known-train arrays: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d2_scaler_remediation\processed\X_known_train.npy
+[2026-12-06T15:11:48.900377+00:00]   X_train shape=(1525545, 3) dtype=float32
+[2026-12-06T15:11:48.900377+00:00]   y_train shape=(1525545,) dtype=int64
+[2026-12-06T15:11:48.921422+00:00]   y min=0 max=11 unique=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[2026-12-06T15:11:48.921422+00:00] Encoding known-train embeddings with initialized encoder (batch 10000)...
+[2026-12-06T15:11:49.503029+00:00]   Embeddings shape=(1525545, 32) encoded in 0.6s
+[2026-12-06T15:11:49.541599+00:00]   Finite: True
+[2026-12-06T15:11:49.542599+00:00] Running KMeans k=3 per known class on known-train embeddings (seed 42)...
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\.venv_repro\Lib\site-packages\sklearn\base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\.venv_repro\Lib\site-packages\sklearn\base.py:1403: ConvergenceWarning: Number of distinct clusters (2) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\.venv_repro\Lib\site-packages\sklearn\base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\.venv_repro\Lib\site-packages\sklearn\base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+[2026-12-06T15:11:56.824077+00:00]   Prototypes shape=(36, 32) in 7.3s
+[2026-12-06T15:11:56.824604+00:00]   Finite: True
+[2026-12-06T15:11:56.824604+00:00]   Class-major convention: prototypes[3c:3c+3] -> class c (c in 0..11)
+[2026-12-06T15:11:56.826115+00:00] KMeans cluster centers assigned to model.prototypes.data.
+[2026-12-06T15:11:56.827612+00:00] Initial prototypes saved to C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42\prototype_init\initial_prototypes.npy
+[2026-12-06T15:11:56.829664+00:00] Building DataLoaders: known_train (shuffle=True), known_val (shuffle=False)...
+[2026-12-06T15:11:56.860597+00:00]   known_train: 1525545 samples, 5960 batches
+[2026-12-06T15:11:56.860597+00:00]   known_val:   326901 samples, 1277 batches
+[2026-12-06T15:11:59.383011+00:00] Optimizer: Adam(lr=0.001)
+[2026-12-06T15:11:59.383011+00:00] Scheduler: ReduceLROnPlateau(mode=min, factor=0.5, patience=10)
+[2026-12-06T15:11:59.384517+00:00] Loss: CE + 0.1 * compactness (known classes 0..11 only)
+[2026-12-06T15:11:59.384517+00:00] Starting train.fit(...) — known_train only, known_val validation, max 100 epochs.
+[2026-12-06T15:11:59.384517+00:00] Early stopping: DISABLED. Best checkpoint on known-val loss only.
+Epoch   0 | Train Loss: 0.9182 | Val Loss: 0.9019 | Val Known Acc: 0.7751 | LR: 0.001000 | Time: 65.8s
+  --> Saved best checkpoint (val_loss=0.9019)
+  --> Saved best checkpoint (val_loss=0.8937)
+  --> Saved best checkpoint (val_loss=0.8892)
+  --> Saved best checkpoint (val_loss=0.8882)
+Epoch  10 | Train Loss: 0.8977 | Val Loss: 0.8868 | Val Known Acc: 0.7759 | LR: 0.001000 | Time: 67.2s
+  --> Saved best checkpoint (val_loss=0.8868)
+Epoch  20 | Train Loss: 0.8976 | Val Loss: 0.8923 | Val Known Acc: 0.7777 | LR: 0.001000 | Time: 219.3s
+Epoch  30 | Train Loss: 0.8953 | Val Loss: 0.8870 | Val Known Acc: 0.7750 | LR: 0.000500 | Time: 62.5s
+  --> Saved best checkpoint (val_loss=0.8866)
+  --> Saved best checkpoint (val_loss=0.8864)
+Epoch  40 | Train Loss: 0.8951 | Val Loss: 0.8984 | Val Known Acc: 0.7726 | LR: 0.000500 | Time: 73.7s
+  --> Saved best checkpoint (val_loss=0.8857)
+Epoch  50 | Train Loss: 0.8947 | Val Loss: 0.8854 | Val Known Acc: 0.7772 | LR: 0.000500 | Time: 219.7s
+  --> Saved best checkpoint (val_loss=0.8854)
+  --> Saved best checkpoint (val_loss=0.8851)
+Epoch  60 | Train Loss: 0.8950 | Val Loss: 0.8864 | Val Known Acc: 0.7788 | LR: 0.000500 | Time: 77.8s
+Epoch  70 | Train Loss: 0.8942 | Val Loss: 0.8912 | Val Known Acc: 0.7751 | LR: 0.000250 | Time: 76.8s
+Epoch  80 | Train Loss: 0.8936 | Val Loss: 0.8866 | Val Known Acc: 0.7781 | LR: 0.000125 | Time: 74.4s
+Epoch  90 | Train Loss: 0.8933 | Val Loss: 0.9818 | Val Known Acc: 0.7713 | LR: 0.000063 | Time: 61.7s
+Epoch  99 | Train Loss: 0.8931 | Val Loss: 0.8874 | Val Known Acc: 0.7782 | LR: 0.000031 | Time: 62.3s
+[2026-12-06T18:04:53.091068+00:00] Training completed in 10373.7s (172.9 min).
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42\scripts\train_baseline.py", line 370, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6g_baseline_seed42\scripts\train_baseline.py", line 274, in main
+    best_epoch = int(history["epochs"][int(np.argmin(history["val_loss"]))]) \
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range

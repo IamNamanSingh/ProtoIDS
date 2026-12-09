@@ -1,0 +1,198 @@
+{
+  "checks": {
+    "total_rows": {
+      "pass": true,
+      "detail": "N=2,219,201 expected 2,219,201"
+    },
+    "manifest_dense": {
+      "pass": true,
+      "detail": "manifest rows=2219201"
+    },
+    "codes_match_manifest": {
+      "pass": true,
+      "detail": ""
+    },
+    "row_indices_unique": {
+      "pass": true,
+      "detail": "codes is a dense per-row array (one code per row)"
+    },
+    "partition_counts_equal_manifest": {
+      "pass": true,
+      "detail": ""
+    },
+    "count_known_train": {
+      "pass": true,
+      "detail": "expected 1,525,545 actual 1,525,545 (manifest 1,525,545)"
+    },
+    "count_known_val": {
+      "pass": true,
+      "detail": "expected 326,901 actual 326,901 (manifest 326,901)"
+    },
+    "count_known_test": {
+      "pass": true,
+      "detail": "expected 326,906 actual 326,906 (manifest 326,906)"
+    },
+    "count_unknown_val": {
+      "pass": true,
+      "detail": "expected 5,645 actual 5,645 (manifest 5,645)"
+    },
+    "count_unknown_test": {
+      "pass": true,
+      "detail": "expected 5,645 actual 5,645 (manifest 5,645)"
+    },
+    "count_held_out_unknown": {
+      "pass": true,
+      "detail": "expected 26,344 actual 26,344 (manifest 26,344)"
+    },
+    "count_excluded_mitm": {
+      "pass": true,
+      "detail": "expected 1,214 actual 1,214 (manifest 1,214)"
+    },
+    "count_excluded_fingerprinting": {
+      "pass": true,
+      "detail": "expected 1,001 actual 1,001 (manifest 1,001)"
+    },
+    "train_no_unknown_label_12": {
+      "pass": true,
+      "detail": "train labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "train_all_12_known": {
+      "pass": true,
+      "detail": "train labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "train_no_excluded_minus1": {
+      "pass": true,
+      "detail": "train labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "unknown_val_all_label_12": {
+      "pass": true,
+      "detail": "labels=[12]"
+    },
+    "unknown_test_all_label_12": {
+      "pass": true,
+      "detail": "labels=[12]"
+    },
+    "known_val_labels_subset_0_11": {
+      "pass": true,
+      "detail": "labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "known_test_labels_subset_0_11": {
+      "pass": true,
+      "detail": "labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    "excluded_mitm_all_label_minus1": {
+      "pass": true,
+      "detail": "labels=[-1]"
+    },
+    "excluded_fingerprinting_all_label_minus1": {
+      "pass": true,
+      "detail": "labels=[-1]"
+    },
+    "heldout_unknown_all_label_12": {
+      "pass": true,
+      "detail": "labels=[12]"
+    },
+    "array_rows_known_train_match_partition": {
+      "pass": true,
+      "detail": "X=1525545 y=1525545 partition=1,525,545"
+    },
+    "array_rows_known_val_match_partition": {
+      "pass": true,
+      "detail": "X=326901 y=326901 partition=326,901"
+    },
+    "array_rows_known_test_match_partition": {
+      "pass": true,
+      "detail": "X=326906 y=326906 partition=326,906"
+    },
+    "array_rows_unknown_val_match_partition": {
+      "pass": true,
+      "detail": "X=5645 y=5645 partition=5,645"
+    },
+    "array_rows_unknown_test_match_partition": {
+      "pass": true,
+      "detail": "X=5645 y=5645 partition=5,645"
+    },
+    "no_row_in_two_partitions": {
+      "pass": true,
+      "detail": "dense codes: one partition code per row"
+    },
+    "duplicate_groups_class_pure_by_design": {
+      "pass": true,
+      "detail": "Task 6C.2 Strategy A: 0 mixed-label groups; grouping key = all 61 non-label cols"
+    },
+    "total_accounted": {
+      "pass": true,
+      "detail": "sum of partition counts = 2,219,201 expected 2,219,201"
+    }
+  },
+  "per_partition": {
+    "known_train": {
+      "code": 0,
+      "expected": 1525545,
+      "actual_from_codes": 1525545,
+      "actual_from_manifest": 1525545,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "known_val": {
+      "code": 1,
+      "expected": 326901,
+      "actual_from_codes": 326901,
+      "actual_from_manifest": 326901,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "known_test": {
+      "code": 2,
+      "expected": 326906,
+      "actual_from_codes": 326906,
+      "actual_from_manifest": 326906,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "unknown_val": {
+      "code": 3,
+      "expected": 5645,
+      "actual_from_codes": 5645,
+      "actual_from_manifest": 5645,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "unknown_test": {
+      "code": 4,
+      "expected": 5645,
+      "actual_from_codes": 5645,
+      "actual_from_manifest": 5645,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "held_out_unknown": {
+      "code": 5,
+      "expected": 26344,
+      "actual_from_codes": 26344,
+      "actual_from_manifest": 26344,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "excluded_mitm": {
+      "code": 6,
+      "expected": 1214,
+      "actual_from_codes": 1214,
+      "actual_from_manifest": 1214,
+      "matches_expected": true,
+      "matches_manifest": true
+    },
+    "excluded_fingerprinting": {
+      "code": 7,
+      "expected": 1001,
+      "actual_from_codes": 1001,
+      "actual_from_manifest": 1001,
+      "matches_expected": true,
+      "matches_manifest": true
+    }
+  },
+  "verdict": "PASS",
+  "expected_total": 2219201,
+  "actual_total": 2219201,
+  "total_matches_expected": true
+}

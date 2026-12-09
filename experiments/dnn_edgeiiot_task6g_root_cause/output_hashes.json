@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-12-07T03:15:18Z",
+  "hashes": {
+    "data_provenance.json": "946ea6802f409807eb760193f39c14e8652067130ace68c46e79f6d44068830f",
+    "investigation_results.json": "6fb0be8ce3d65e40df1bf94efed3331ebb302b3d2917198be503b869cf9195cb",
+    "plot_f1_per_class.svg": "1888fecbeebcbd4c195b4c84c40d805335b8ae01c514b54f843759d9376c22e0",
+    "plot_feature_http_vs_mqtt.svg": "5f486c2bc63be6dd9edc6dd17caabdbd6bf9ce6d2c476c3dc47949e86f296762",
+    "plot_feature_tcp_vs_http.svg": "523ab5232901d8d375b18eec6d8573a6bb9683043e1aba29f9e4d5eafc766668",
+    "plot_feature_tcp_vs_mqtt.svg": "eba7b81c1e974c316480e386d2aa3a4ac4006255de5ba96115f2447b2baab11b",
+    "plot_train_support.svg": "7110e8f755f37166651272714ece03412d73d7bcf7560f273c11aa4e28e49da6",
+    "plot_val_support.svg": "688d8d936622b6afa54bf7214a3e23b2b9391635c6c1bedbd8ce8d21f9e61bb9"
+  }
+}

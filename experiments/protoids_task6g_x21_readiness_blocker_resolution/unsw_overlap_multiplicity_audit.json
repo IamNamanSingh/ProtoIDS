@@ -1,0 +1,73 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X21",
+  "role": "overlap_multiplicity_audit",
+  "status": "read_only_investigation_specification",
+  "source_of_truth": "UNSW_NB15_training-set.parquet / UNSW_NB15_testing-set.parquet inspected read-only; exact-row SHA-256 hash over all 36 columns (stringified, pipe-joined)",
+  "splits": {"train_rows": 175341, "test_rows": 82332},
+  "unique_shared_hash_count": 1571,
+  "affected_train_rows": 48549,
+  "affected_train_pct": 27.6883,
+  "affected_test_rows": 18596,
+  "affected_test_pct": 22.5866,
+  "within_train_exact_dups_beyond_first": 78519,
+  "within_train_dup_pct": 44.7844,
+  "within_test_exact_dups_beyond_first": 32361,
+  "within_test_dup_pct": 39.3026,
+  "deduped_unique_test_rows": 49971,
+  "multiplicity_distribution_of_shared_hashes": {
+    "shared_hashes_multi_gt1_in_train": 1147,
+    "shared_hashes_multi_gt1_in_test": 1043,
+    "shared_hashes_multi_in_both_splits": 951,
+    "shared_hashes_single_in_train_only": 424,
+    "shared_hashes_single_in_test_only": 528,
+    "max_multiplicity_train": 2535,
+    "max_multiplicity_test": 476
+  },
+  "label_consistency_on_shared_hashes": {
+    "consistent_hashes": 1571,
+    "mismatch_hashes": 0,
+    "label_fields_compared": ["label", "attack_cat"],
+    "conclusion": "Every overlapping exact row carries identical (label, attack_cat) in both splits. Overlap is near-duplicate leakage, not label noise."
+  },
+  "overlap_attack_cat_concentration_train_side": {
+    "Generic": 28358,
+    "Exploits": 5107,
+    "Reconnaissance": 4091,
+    "DoS": 3945,
+    "Normal": 3740,
+    "Fuzzers": 2406,
+    "Analysis": 495,
+    "Backdoor": 296,
+    "Shellcode": 109,
+    "Worms": 2
+  },
+  "overlap_attack_cat_concentration_test_side": {
+    "Generic": 9158,
+    "Normal": 4134,
+    "Reconnaissance": 1425,
+    "DoS": 1350,
+    "Exploits": 1318,
+    "Fuzzers": 838,
+    "Analysis": 173,
+    "Backdoor": 126,
+    "Shellcode": 72,
+    "Worms": 2
+  },
+  "total_attack_cat_totals_train": {
+    "Normal": 56000, "Generic": 40000, "Exploits": 33393, "Fuzzers": 18184, "DoS": 12264, "Reconnaissance": 10491, "Analysis": 2000, "Backdoor": 1746, "Shellcode": 1133, "Worms": 130
+  },
+  "total_attack_cat_totals_test": {
+    "Normal": 37000, "Generic": 18871, "Exploits": 11132, "Fuzzers": 6062, "DoS": 4089, "Reconnaissance": 3496, "Analysis": 677, "Backdoor": 583, "Shellcode": 378, "Worms": 44
+  },
+  "dos_withheld_implication": {
+    "doS_train_rows_that_also_appear_in_test": 3945,
+    "doS_test_rows_that_also_appear_in_train": 1350,
+    "policy_consequence": "Because DoS is the withheld-unknown class, ALL DoS rows must be removed from train (not merely the 3,945 that overlap test), so zero DoS is present in training/scaling/prototypes/val/threshold."
+  },
+  "non_identical_records_representing_same_flow": {
+    "investigated": false,
+    "note": "The audit uses exact-row hashes over all 36 columns. Hash collisions are cryptographically infeasible; no fuzzy/near-duplicate (different values but same flow) analysis was performed because no flow-key (5-tuple) exists in the parquet. All 1,571 shared hashes label-consistent."
+  },
+  "interpretation": "27.69% of train rows and 22.59% of test rows are exact duplicates of rows in the opposite split. Generic dominates overlap (28,358 train-overlap rows = 58.4% of overlap train). Labels agree on every shared hash. This is cross-split near-duplicate leakage that must be removed from the training side before any ProtoIDS training."
+}

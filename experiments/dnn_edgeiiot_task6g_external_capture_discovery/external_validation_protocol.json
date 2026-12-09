@@ -1,0 +1,57 @@
+{
+  "task": "6G-X11",
+  "protocol_type": "Proposed external validation protocol — DESIGN ONLY, not executed",
+  "purpose": "Validate whether Ransomware-vs-Normal behavioral separability (Tasks 6G-X8/X9, Set A) generalizes beyond the Edge-IIoTset collection using externally sourced independent captures.",
+  "prerequisites_before_execution": "Explicit user approval for any acquisition; an independent Ransomware capture with defensible per-class labels and verified PCAP access; at least one independent Normal capture distinct from Heart_Rate.pcap.",
+  "step_1_freeze_feature_definitions": {
+    "action": "Freeze Task 6G-X9 Set A feature definitions (31 PCAP-only conservative behavioral features; 15 gate-passing features as primary candidate pool) before any external evaluation.",
+    "rule": "No changes to feature definitions, extraction logic, or gating thresholds after freezing; window-sensitive timing features (flow_duration, flow_iat_*, fwd/bwd_iat_mean, bursts, burst_rate, periodicity) treated as conditional pending capture-confounding analysis."
+  },
+  "step_2_reproduce_extraction_logic": {
+    "action": "Reproduce the same bidirectional flow extraction logic (canonical 5-tuple key: min_ip, max_ip, min_port, max_port, proto; direction from first-seen packet; 30 s idle timeout; 0.5 s burst gap; IP-only packet filtering) on external captures where compatible.",
+    "constraint": "Only where candidate packet-level information supports it (see compatibility matrix); do not force extraction on incompatible captures."
+  },
+  "step_3_capture_ids_separate_from_features": {
+    "action": "Keep capture/session IDs separate from model features; use capture identifiers exclusively for grouping and audit.",
+    "rule": "Capture IDs never enter the candidate feature matrix; no leakage from dataset identity or collection conditions."
+  },
+  "step_4_evaluate_ransomware_vs_normal": {
+    "action": "Evaluate Ransomware versus Normal on independent capture sessions using capture-level separation (not random flow-level splits).",
+    "constraint": "Any capture used for design/tuning is excluded from validation; validation captures fully withheld until protocol frozen."
+  },
+  "step_5_backdoor_secondary": {
+    "action": "Include Backdoor as a secondary attack class where a compatible independent Backdoor capture exists.",
+    "note": "No credible independent Backdoor PCAP dataset identified in this audit (0 verified); treat as future requirement."
+  },
+  "step_6_capture_level_separation": {
+    "action": "Use capture-level rather than random flow-level separation; stratify by capture/session and device/sensor type; never pool flows across captures as independent replicates.",
+    "rationale": "Flows from the same PCAP share capture conditions and are not independent replicates (established in Tasks 6G-X8/X9)."
+  },
+  "step_7_document_label_mapping_domain_differences": {
+    "action": "Document label mapping (e.g., external ransomware family -> ProtoIDS ransomware class) and any domain differences (device, OS, protocol mix, capture duration, collection environment).",
+    "rule": "Do not assume label equivalence; record assumptions explicitly."
+  },
+  "step_8_compare_distributions_effect_sizes": {
+    "action": "Compare feature distributions and effect sizes (Cohen's d, MI, exact-vector overlap) across datasets at capture granularity; report capture-level, not flow-level, statistics.",
+    "gates": "Same three gates as X9: |Cohen's d| > 0.5, MI > 0.01 bits, exact-vector overlap < 90% vs Normal."
+  },
+  "step_9_report_x9_feature_usefulness": {
+    "action": "Report whether the 15 X9 candidate features remain useful on external independent captures; report per-capture stability.",
+    "rule": "A feature that separates in one capture pairing but not another is capture-conditioned, not robust."
+  },
+  "step_10_no_threshold_tuning_on_external_captures": {
+    "action": "Avoid threshold tuning on external test captures; do not use external test captures for feature selection or threshold calibration.",
+    "rationale": "Prevents overfitting to external collection conditions and preserves external captures as a withheld validation set."
+  },
+  "step_11_prevent_identity_leakage": {
+    "action": "Explain how to prevent leakage from dataset identity and collection conditions: capture IDs for grouping only; stratification by capture/session/device; capture-level resampling (bootstrap over captures, not flows) for CIs; never claim statistical independence from flow counts alone.",
+    "rule": "If capture identity cannot be established for a candidate validation capture, stop."
+  },
+  "stop_conditions": [
+    "Independent capture identity cannot be established for a candidate validation capture.",
+    "License or provenance of a candidate validation capture is ambiguous.",
+    "Any download or authentication would be necessary to execute (this design is read-only).",
+    "Dataset modification, feature extraction, training, inference, calibration, or test access would be required.",
+    "No detectable Ransomware/Backdoor per-class labels are available on the external capture."
+  ]
+}

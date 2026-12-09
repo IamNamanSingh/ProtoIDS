@@ -1,0 +1,79 @@
+{
+  "verdict": "PASS WITH LIMITATIONS",
+  "verdict_explanation": "The four-feature protocol provides adequate separability evidence for most known classes (DDoS_ICMP via icmp.checksum d=6.68, DDoS_UDP/DDoS_ICMP/Port_Scanning via tcp.flags d>=0.97, Port_Scanning via tcp.connection.syn d=1.71), but Ransomware shows negligible separation (max Cohen's d = 0.0958 vs Normal, exact-vector overlap with Normal of 94.72%). Ransomware cannot be reliably distinguished from Normal or other classes using these four features alone. This is a genuine feature-set limitation, not an artifact of class imbalance.",
+  "ransomware_max_cohens_d_vs_normal": 0.0958,
+  "ransomware_exact_vector_overlap_with_normal_pct": 94.72,
+  "class_separability_summary": {
+    "Backdoor": {
+      "max_cohens_d_vs_ransomware": 0.2776,
+      "adequate_separation": false
+    },
+    "DDoS_HTTP": {
+      "max_cohens_d_vs_ransomware": 1.0492,
+      "adequate_separation": true
+    },
+    "DDoS_ICMP": {
+      "max_cohens_d_vs_ransomware": 7.125,
+      "adequate_separation": true
+    },
+    "DDoS_TCP": {
+      "max_cohens_d_vs_ransomware": 1.1571,
+      "adequate_separation": true
+    },
+    "DDoS_UDP": {
+      "max_cohens_d_vs_ransomware": 7.2671,
+      "adequate_separation": true
+    },
+    "Normal": {
+      "max_cohens_d_vs_ransomware": 0.0958,
+      "adequate_separation": false
+    },
+    "Password": {
+      "max_cohens_d_vs_ransomware": 0.2625,
+      "adequate_separation": false
+    },
+    "Port_Scanning": {
+      "max_cohens_d_vs_ransomware": 1.3883,
+      "adequate_separation": true
+    },
+    "SQL_injection": {
+      "max_cohens_d_vs_ransomware": 0.5525,
+      "adequate_separation": true
+    },
+    "Vulnerability_scanner": {
+      "max_cohens_d_vs_ransomware": 1.2052,
+      "adequate_separation": true
+    },
+    "XSS": {
+      "max_cohens_d_vs_ransomware": 0.7864,
+      "adequate_separation": true
+    }
+  },
+  "minimum_acceptance_criteria": {
+    "class_wise_separability_evidence": {
+      "requirement": "Every known class must show Cohen's d > 0.5 vs Normal on at least one of the four features, OR a documented justification for why the class is accepted despite weaker separation.",
+      "ransomware_status": "NOT MET \u2014 max d=0.0958"
+    },
+    "feature_redundancy_checks": {
+      "requirement": "No pair of features may have |Pearson| > 0.8 (tcp.flags/tcp.flags.ack was 0.917 \u2014 tcp.flags.ack correctly excluded).",
+      "status": "MET \u2014 maximum |Pearson| among four features is 0.1247 (tcp.len vs tcp.flags)."
+    },
+    "leakage_clearance": {
+      "requirement": "No feature may be an identifier, timestamp, flow ID, collection-order proxy, or label proxy.",
+      "status": "MET \u2014 all four features cleared."
+    },
+    "correct_class_mapping": {
+      "requirement": "12 known classes confirmed, Uploading withheld as unknown index 12, MITM/Fingerprinting excluded, Attack_label binary (0=Normal, 1=all other) correctly interpreted.",
+      "status": "MET \u2014 verified in Task 6G-X4."
+    },
+    "new_partition_and_scaler_provenance": {
+      "requirement": "Partitions regenerated under new feature set (duplicate-group hash changes), fresh StandardScaler fit on known-train only, n_samples_seen_ guard, new directory (no existing artifact overwritten).",
+      "status": "NOT YET DONE \u2014 awaits implementation approval."
+    },
+    "validation_only_model_diagnostics": {
+      "requirement": "Before any unknown-class threshold calibration, run validation-only diagnostics: per-class KRR, per-class acceptance rate, confusion matrix, macro F1. No test-set access, no threshold sweep.",
+      "status": "NOT YET DONE \u2014 awaits implementation approval."
+    }
+  },
+  "recommended_next_step": "Do not authorize training yet. Ransomware separation is inadequate with the four features. Options: (a) identify additional features beyond the current four that separate Ransomware (requires schema audit of all 61 features, as in Task 6G-X3); (b) accept Ransomware as a known limitation with explicit per-class KRR reporting; (c) investigate encoder-side capacity whether a neural network can learn nonlinear boundaries the univariate statistics cannot detect (requires training experiment)."
+}

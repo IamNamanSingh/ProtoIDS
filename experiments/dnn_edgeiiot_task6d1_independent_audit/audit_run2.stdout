@@ -1,0 +1,41 @@
+[2026-12-06 18:29:47] === PHASE 1: source and artifact integrity === (+0s)
+[2026-12-06 18:29:52] dataset SHA-256: 1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7 (5.2s) (+5s)
+[2026-12-06 18:29:55] expected artifacts present: True (32/32) (+8s)
+[2026-12-06 18:29:55] loading frozen taxonomy independently (+8s)
+[2026-12-06 18:29:55] known: ['Backdoor', 'DDoS_HTTP', 'DDoS_ICMP', 'DDoS_TCP', 'DDoS_UDP', 'Normal', 'Password', 'Port_Scanning', 'Ransomware', 'SQL_injection', 'Vulnerability_scanner', 'XSS'] (+8s)
+[2026-12-06 18:29:55] excluded: ['Fingerprinting', 'MITM'], Uploading -> 12 (+8s)
+[2026-12-06 18:30:04] manifest rows: 2,219,201; dense 0..N-1: True (+17s)
+[2026-12-06 18:30:04] === PHASES 2/4/5: independent CSV pass (labels + features) === (+17s)
+[2026-12-06 18:30:12]   500,000 rows processed  (7s) (+25s)
+[2026-12-06 18:30:22]   1,000,000 rows processed  (18s) (+35s)
+[2026-12-06 18:30:30]   1,500,000 rows processed  (25s) (+43s)
+[2026-12-06 18:30:38]   2,000,000 rows processed  (33s) (+51s)
+[2026-12-06 18:30:41] single CSV pass complete: 2,219,201 rows  (36.5s) (+54s)
+[2026-12-06 18:30:42] === PHASE 2: partition accounting === (+55s)
+[2026-12-06 18:30:44] partition accounting: [('known_train', 1525545), ('known_val', 326901), ('known_test', 326906), ('unknown_val', 5645), ('unknown_test', 5645), ('held_out_unknown', 26344), ('excluded_mitm', 1214), ('excluded_fingerprinting', 1001)] (+57s)
+[2026-12-06 18:30:44] === PHASE 4: feature/label array verification === (+57s)
+[2026-12-06 18:30:47]   known_train: X=(1525545, 3) float32 finite=True y=(1525545,) int64 labels[0,11] label_order_mismatch=0 (+60s)
+[2026-12-06 18:30:48]   known_val: X=(326901, 3) float32 finite=True y=(326901,) int64 labels[0,11] label_order_mismatch=0 (+61s)
+[2026-12-06 18:30:48]   known_test: X=(326906, 3) float32 finite=True y=(326906,) int64 labels[0,11] label_order_mismatch=0 (+61s)
+[2026-12-06 18:30:48]   unknown_val: X=(5645, 3) float32 finite=True y=(5645,) int64 labels[12,12] label_order_mismatch=0 (+61s)
+[2026-12-06 18:30:48]   unknown_test: X=(5645, 3) float32 finite=True y=(5645,) int64 labels[12,12] label_order_mismatch=0 (+61s)
+[2026-12-06 18:30:48]   heldout_unknown_manifest: 26344 rows, all Uploading=True, all 12=True (+61s)
+[2026-12-06 18:30:48] === PHASE 3: duplicate-group integrity === (+61s)
+[2026-12-06 18:34:47] hashes: unique=2,218,386 dup_groups=8 dup_rows=823 match_manifest=True mismatches=0 (238.1s) (+300s)
+[2026-12-06 18:34:59] dup groups: [{'group_hash': '3b844363f956e293727768d6c81b89c213de54450e23b0444c827909f4286a11', 'size': 480, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': 'a254de133820b1617561be822795eb71539ab444e8372fbea1dfbeb52a882164', 'size': 155, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': '24048b60ad964c57d71c0185c5ae0282c9ee9d71077a486242bcfbf1dcced53b', 'size': 120, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': '411d418a10495e52e73dd948bc99e3d88461b9655d6b3016f3a860dd40e3f761', 'size': 58, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': '27c6d988e011a3a30533e227b7b69d520ede410fcad86da17219432f08e8fea7', 'size': 4, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': '1f6ba1fe2b50668eb369236af327232caa1d92d7513d320303a042cc9558f715', 'size': 2, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': '245cb62b86bb8835415326b346389f9c05f94765e0470f203d25eacd5d973c35', 'size': 2, 'labels': ['MITM'], 'single_label': True, 'partitions': [6], 'single_partition': True}, {'group_hash': 'a6141f52efca0a76f11932313e91a4682127ce2e930e538c8f2749c20047ac5e', 'size': 2, 'labels': ['DDoS_UDP'], 'single_label': True, 'partitions': [0], 'single_partition': True}] (+312s)
+[2026-12-06 18:34:59] === PHASE 5: scaler independent verification === (+312s)
+C:\Users\LENOVO\AppData\Roaming\Python\Python312\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.9.1 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[2026-12-06 18:35:05]   known_train: max |independent_transform - saved| = 7.707e-06 (+318s)
+[2026-12-06 18:35:05]   known_val: max |independent_transform - saved| = 2.380e-07 (+318s)
+[2026-12-06 18:35:05]   known_test: max |independent_transform - saved| = 2.380e-07 (+318s)
+[2026-12-06 18:35:05]   unknown_val: max |independent_transform - saved| = 1.637e-07 (+318s)
+[2026-12-06 18:35:05]   unknown_test: max |independent_transform - saved| = 1.637e-07 (+318s)
+[2026-12-06 18:35:05] scaler: n_samples_seen_=1525545.0 mean_diff=7.441e+01 scale_diff=1.881e+02 count_match=True (+318s)
+[2026-12-06 18:35:05] reconciliation matrix being built efficiently (+318s)
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d1_independent_audit\audit_task6d1.py", line 618, in <module>
+    part_label_counts = {p: Counter() for p in PARTITION_CODES}
+                            ^^^^^^^
+NameError: name 'Counter' is not defined. Did you mean: 'count_k'?

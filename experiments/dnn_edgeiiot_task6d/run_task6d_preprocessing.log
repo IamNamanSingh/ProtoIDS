@@ -1,0 +1,28 @@
+[2026-12-06 18:09:17] ======================================================================
+[2026-12-06 18:09:17] Task 6D — Phase 4: train-only StandardScaler fit
+[2026-12-06 18:09:17] ======================================================================
+[2026-12-06 18:09:19] known-train rows (fit set): 1,525,545
+[2026-12-06 18:09:19] active partitions: ['known_train', 'known_val', 'known_test', 'unknown_val', 'unknown_test']
+[2026-12-06 18:09:19] held-out unknown code: 5
+[2026-12-06 18:09:19]   label encoding checks passed (train: 0..11 all present; unknown val/test: 12)
+[2026-12-06 18:09:42]   fit matrix assembled: (1525545, 3)  (23s)
+[2026-12-06 18:09:42]   scaler fit: n_samples_seen_=1525545.0, mean=[45.74505308 45.70482549 45.81317038], scale=[221.55768822 231.56290712 231.68120175]
+[2026-12-06 18:09:42]   saved scaler.joblib + scaler_metadata.json
+[2026-12-06 18:09:42] ======================================================================
+[2026-12-06 18:09:42] Task 6D — Phase 4b/6: transform active partitions -> processed/
+[2026-12-06 18:09:42] ======================================================================
+[2026-12-06 18:10:05]   known_train: X=(1525545, 3) float32, y=(1525545,) int64, labels [0,11]
+[2026-12-06 18:10:05]   known_val: X=(326901, 3) float32, y=(326901,) int64, labels [0,11]
+[2026-12-06 18:10:05]   known_test: X=(326906, 3) float32, y=(326906,) int64, labels [0,11]
+[2026-12-06 18:10:05]   unknown_val: X=(5645, 3) float32, y=(5645,) int64, labels [12,12]
+[2026-12-06 18:10:05]   unknown_test: X=(5645, 3) float32, y=(5645,) int64, labels [12,12]
+[2026-12-06 18:10:06]   held-out unknown manifest: 26,344 rows -> C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d\processed\heldout_unknown_manifest.csv
+[2026-12-06 18:10:06]   saved class_encoding.json + label_encoding.csv
+[2026-12-06 18:10:06] ======================================================================
+[2026-12-06 18:10:06] Task 6D — Phase 6: leakage checks + reproducibility report
+[2026-12-06 18:10:06] ======================================================================
+[2026-12-06 18:10:06]   data leakage checks: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d\verification\data_leakage_checks.json
+[2026-12-06 18:10:07]   reproducibility report: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d\verification\reproducibility_report.json (31 artifacts)
+[2026-12-06 18:10:07] ======================================================================
+[2026-12-06 18:10:07] Task 6D preprocessing complete. STOP — no model work.
+[2026-12-06 18:10:07] ======================================================================

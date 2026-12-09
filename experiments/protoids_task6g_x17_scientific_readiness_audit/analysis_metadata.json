@@ -1,0 +1,54 @@
+{
+  "task": "6G-X17",
+  "title": "ProtoIDS Capstone Scientific Readiness and Final Experiment Strategy Audit",
+  "task_type": "read-only scientific audit — NO training, NO inference, NO calibration, NO threshold work, NO feature extraction, NO dataset acquisition/modification/deletion/download, NO X-IIoTID access, NO report rewriting, NO source modification, NO new experiments",
+  "generated_at_utc": "2026-12-07T23:40:00Z",
+  "generated_by": "Claude Code (Task 6G-X17)",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "git_branch": "protoids-next",
+  "working_tree": "dirty with expected Task 5D.2 changes only (src/protoids/train_protoids.py M, src/protoids/training.py M); preserved, not modified by X17",
+  "environment_referenced": ".venv_repro (Python 3.12.4, torch 2.15.0+cpu, numpy 1.26.4, pandas 2.3.3, scikit-learn 1.9.1, joblib 1.6.0, pip check clean) — no new code executed in this audit",
+  "scope": "Entire ProtoIDS capstone: CICIoT2023 Tasks 5B-5P (primary) and DNN-EdgeIIoT Tasks 6A-X16 (secondary). Objective: classify results as scientifically defensible vs exploratory/unsupported; determine whether CICIoT2023 suffices as primary contribution and whether DNN-EdgeIIoT should be secondary descriptive; recommend the smallest defensible completion path.",
+  "evidence_base": "All Task 5B-5P and 6A-X16 reports and artifacts (read-only), including deliverables read directly this session (Task 5K design audit; Task 5O provenance manifest; Task 5O numerical ledger; Task 6G-X16 deliverables) and prior-task records for the remainder.",
+  "classification_scheme": "A = defensible as reported; B = defensible with qualification; C = exploratory/indicative only; D = unreliable/contradicted — exclude or correct. Applied to: data integrity, methodology, training, calibration, evaluation, generalisation, feature analysis, external validation.",
+  "decision_gates": {
+    "ciciot2023": "CAPSTONE SCIENTIFICALLY READY",
+    "dnn_edgeiiot": "MAJOR METHODOLOGY ISSUE",
+    "overall": "READY WITH REPORT CORRECTIONS — CICIoT2023 as verified primary contribution; DNN-EdgeIIoT as secondary descriptive suite only"
+  },
+  "deliverables": [
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/scientific_evidence_matrix.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/ciciot2023_result_verification.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/dnn_edgeiiot_result_verification.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/methodology_and_leakage_audit.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/metric_consistency_audit.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/dataset_comparability_assessment.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/research_contribution_assessment.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/final_report_claim_audit.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/experiment_strategy_comparison.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/recommended_final_roadmap.json",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/preservation_and_integrity_audit.json",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/evidence_register.csv",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/analysis_metadata.json",
+    "experiments/protoids_task6g_x17_scientific_readiness_audit/output_hashes.json",
+    "reports/task6g_x17_protoids_scientific_readiness_and_final_strategy_report.md"
+  ],
+  "restrictions_observed": [
+    "No training, fine-tuning, or inference",
+    "No calibration or threshold work",
+    "No feature extraction or dataset acquisition/modification/deletion/download",
+    "No X-IIoTID access",
+    "No report rewriting or source modification",
+    "No new experiments",
+    "All Task 5B-5P and 6A-X16 artifacts preserved unmodified",
+    "Uncommitted Task 5D.2 changes preserved",
+    "No process terminated or modified",
+    "Integrity check failures stop and document"
+  ],
+  "stop_condition": "STOP after Task 6G-X17 report and all 15 outputs written; await explicit user approval before any report edits or further experiments.",
+  "files_created_by_this_task": [
+    "14 new deliverables under experiments/protoids_task6g_x17_scientific_readiness_audit/",
+    "1 new report under reports/",
+    "output_hashes.json integrity manifest (self-excluded from its own hash list)"
+  ]
+}

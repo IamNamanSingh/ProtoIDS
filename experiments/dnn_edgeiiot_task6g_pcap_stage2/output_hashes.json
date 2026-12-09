@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-07T14:39:08.790318+00:00",
+  "total_files": 14,
+  "files": {
+    "feature_dictionary.csv": "82099fbaa056bea579a2622a55a4d7aad96b725e406cec4affb0d2f5b8add633",
+    "feature_leakage_audit.csv": "109b297b1642869a0d23db67b3288fd2db39fccdaae951faf17d4b3f2da303cb",
+    "feature_set_definitions.json": "2f9b02f8a1e87555a91172e7ac2f28693e4a8cea2cd1e0f3a92304b08067ed2b",
+    "stage2_feature_matrix.csv": "d483edd297ceef12cb87313cbcb15ca1d484b7a44415c2b30e9a36f625cce097",
+    "separability_results.csv": "425794e1fab992760757e4f2fca40b213e8693d1cfa82656324e23b50b8f8b41",
+    "separability_summary.json": "332e94aac0570db68cc6f7426f99f7a466bb3e99feb4c3f425126bf177477988",
+    "correlation_results.csv": "3fc3d7e7ec96ee01812d064b084b418f2f9807d6e7e49797be5598394a9ea87f",
+    "distribution_summaries.json": "e61213fcbc9bdd3178589c02069b5a739adf3d21f61fcda76ad4227aadb1c69b",
+    "segment_stability_results.csv": "7e090e434cac770ae68db624b6b0491a4fa0ccee9c2b73dda1fec7d67dd4fcca",
+    "segment_drift_summary.csv": "57a0e95b1e1498e7c7c521564b2e2387bbd43ab6dfd5f5f45098df4270c2f23e",
+    "cohens_d_plot_setA.png": "9a0295f715307a365d87581329fae2a2df56c3881b571a5197f88e1b7d306355",
+    "cohens_d_plot_setB.png": "9f5bde78af87fc50e402c728037b4ea9fd3bac4d7ae68ce9e9bac352766fbbb0",
+    "overlap_plot_setA.png": "d986517c90d153e20fe8a97216dcf9b715870fce599d7ddd60fd56f841b4bc86",
+    "overlap_plot_setB.png": "9b0b5bd2d618480149a58eb34e5039c5c8b30a58ad93a446daed2e1e48912a93"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "task": "5O",
+  "title": "ProtoIDS Final Experimental Consolidation (Tasks 5B-5N)",
+  "compiled_date_utc": "2026-12-05T00:00:00Z",
+  "compiled_from_existing_artifacts_only": true,
+  "new_experiments_run": false,
+  "no_training_performed": true,
+  "no_validation_or_test_inference_performed": true,
+  "no_threshold_retuning": true,
+  "no_task5b_5n_artifact_modified": true,
+  "test_set_consumed_and_closed": true,
+  "threshold_frozen": 0.01360210180282595,
+  "unknown_class_index": 31,
+  "system": {
+    "architecture": "encoder 41->128->64->32 (BatchNorm, ReLU, Dropout 0.2), L2-normalized 32-D embeddings; PrototypeLayer (93,32) = 31 known classes x 3 prototypes",
+    "distance": "cosine distance d = 1 - z.p with inference-time F.normalize of embeddings and prototypes",
+    "decision": "accepted iff global min distance < threshold t (strict)",
+    "metrics": "KRR = known rejected / known total = FP/(FP+TN); FAR = unknown accepted / unknown total = FN/(FN+TP); positive class = UNKNOWN",
+    "scaler": "fitted on known-only training data; n_samples_seen_ = 5,449,718; no validation/test leakage"
+  },
+  "dataset_counts": {
+    "train": { "known": 5449718, "unknown": 0 },
+    "validation": { "known": 1167915, "unknown": 8936, "total": 1176851 },
+    "test": { "known": 1167779, "unknown": 9072, "total": 1176851 }
+  },
+  "baseline_checkpoint": {
+    "path": "experiments/reproducibility_2026_12_05/task5d3_fresh_31class_seed42/model/best_model.pth",
+    "epoch": 79,
+    "sha256": "29d19bedba52c121dcec30d778f06d2ca23c3912f74cc182ab7773adef4325bd",
+    "unchanged_before_and_after_all_evaluations": true
+  },
+  "candidate": {
+    "task": "5L training-only prototype-selective movement controls",
+    "path": "experiments/reproducibility_2026_12_05/task5l_training_only_movement_controls/candidate_prototypes.npy",
+    "shape": [93, 32],
+    "sha256": "6b8aa8119cc4c80b92d920938e30b5f1f0841c799b8c3af63c8c471bf9a9020b",
+    "unchanged_before_and_after_evaluation": true,
+    "encoder_bitwise_identical": true,
+    "all_values_finite": true,
+    "counts": { "moved_rows": 20, "frozen_bitwise_identical_rows": 33, "proposed_movements_rejected": 22, "rows_neither_moved_nor_rejected": 18 },
+    "built_without_validation_test_labels": true,
+    "no_validation_test_inference_in_construction": true,
+    "verification_manifest_checks_passed": "7/7"
+  },
+  "evaluations": [
+    {
+      "task": "5M",
+      "set": "validation",
+      "config": "baseline",
+      "krr": 0.1000004281,
+      "far": 0.0139883617,
+      "known_rejected": 116792,
+      "unknown_accepted": 125,
+      "source": "experiments/reproducibility_2026_12_05/task5m_validation_evaluation/experiment_metadata.json",
+      "gate_verdict": "PASS"
+    },
+    {
+      "task": "5M",
+      "set": "validation",
+      "config": "Task 5L candidate",
+      "krr": 0.0856980174,
+      "far": 0.0139883617,
+      "known_rejected": 100088,
+      "unknown_accepted": 125,
+      "delta_krr": -0.0143024107,
+      "delta_far": 0.0,
+      "source": "experiments/reproducibility_2026_12_05/task5m_validation_evaluation/experiment_metadata.json",
+      "gate_verdict": "PASS"
+    },
+    {
+      "task": "5N",
+      "set": "test",
+      "config": "baseline",
+      "krr": 0.1005027492,
+      "far": 0.0151014109,
+      "tn": 1050414,
+      "fp": 117365,
+      "fn": 137,
+      "tp": 8935,
+      "source": "experiments/reproducibility_2026_12_05/task5n_final_test_evaluation/test_comparison.json",
+      "gate_verdict": "-"
+    },
+    {
+      "task": "5N",
+      "set": "test",
+      "config": "Task 5L candidate",
+      "krr": 0.0861430116,
+      "far": 0.0151014109,
+      "tn": 1067183,
+      "fp": 100596,
+      "fn": 137,
+      "tp": 8935,
+      "delta_krr": -0.0143597376,
+      "delta_far": 0.0,
+      "source": "experiments/reproducibility_2026_12_05/task5n_final_test_evaluation/test_comparison.json",
+      "gate_verdict": "-"
+    }
+  ],
+  "acceptance_gate": {
+    "criteria": "val KRR < 0.100000 AND val FAR <= 0.0139884 AND per-class KRR increase <= 0.05 for val n >= 100",
+    "val_krr_criterion": "0.0856980174 < 0.100000 -> PASS",
+    "val_far_criterion": "0.0139883617 <= 0.0139884 -> PASS",
+    "per_class_guardrail": "0 violations -> PASS",
+    "overall": "PASSED"
+  },
+  "artifact_provenance_chain": [
+    { "role": "dataset reconstruction and scaler audit", "task": "5B", "artifact": "reports/task5b_reconstruction_report.md", "hash_verified": false },
+    { "role": "baseline test metrics audit", "task": "5D.4", "artifact": "reports/task5d4_post_evaluation_metrics_audit.md", "hash_verified": false },
+    { "role": "frozen threshold provenance (90th percentile of known-val min-distances)", "task": "5E.1", "artifact": "reports/task5e_phase1_threshold_forensics.md", "hash_verified": false },
+    { "role": "candidate prototype construction and verification", "task": "5L", "artifact": "reports/task5l_training_only_movement_controls_report.md", "hash_verified": true },
+    { "role": "candidate movement verification manifest", "task": "5L", "artifact": "experiments/reproducibility_2026_12_05/task5l_training_only_movement_controls/verification_manifest.json", "hash_verified": false },
+    { "role": "frozen validation evaluation and acceptance gate", "task": "5M", "artifact": "reports/task5m_frozen_validation_evaluation_report.md", "hash_verified": false },
+    { "role": "validation evaluation experiment metadata", "task": "5M", "artifact": "experiments/reproducibility_2026_12_05/task5m_validation_evaluation/experiment_metadata.json", "hash_verified": false },
+    { "role": "frozen final test evaluation", "task": "5N", "artifact": "reports/task5n_final_test_evaluation_report.md", "hash_verified": false },
+    { "role": "test comparison metrics", "task": "5N", "artifact": "experiments/reproducibility_2026_12_05/task5n_final_test_evaluation/test_comparison.json", "hash_verified": false },
+    { "role": "test evaluation experiment metadata", "task": "5N", "artifact": "experiments/reproducibility_2026_12_05/task5n_final_test_evaluation/experiment_metadata.json", "hash_verified": false }
+  ],
+  "consolidation_deliverables": [
+    { "deliverable": "consolidated report", "path": "reports/ProtoIDS_Final_Experimental_Consolidation.md" },
+    { "deliverable": "numerical ledger", "path": "reports/ProtoIDS_Final_Experimental_Ledger.csv" },
+    { "deliverable": "provenance manifest", "path": "reports/ProtoIDS_Final_Artifact_Provenance.json" },
+    { "deliverable": "figure 1 - KRR comparison", "path": "reports/figures/final_experimental_consolidation/fig1_krr_comparison.svg", "generated_from": "existing aggregate outputs only" },
+    { "deliverable": "figure 2 - FAR preservation", "path": "reports/figures/final_experimental_consolidation/fig2_far_preservation.svg", "generated_from": "existing aggregate outputs only" },
+    { "deliverable": "figure 3 - confusion counts", "path": "reports/figures/final_experimental_consolidation/fig3_confusion_counts.svg", "generated_from": "existing aggregate outputs only" },
+    { "deliverable": "executive summary", "path": "reports/ProtoIDS_Final_Executive_Summary.md" }
+  ],
+  "figure_generation": { "method": "pure Python SVG (no matplotlib/PIL; no environment modification)", "data_source": "existing Task 5M and Task 5N aggregate JSON outputs only" },
+  "stopping_rule": "Task 5N STOP rule honored: no retraining, fine-tuning, prototype changes, threshold tuning, or test re-inference. Task 5O is documentation and artifact auditing only. No further research activity without explicit user instruction."
+}

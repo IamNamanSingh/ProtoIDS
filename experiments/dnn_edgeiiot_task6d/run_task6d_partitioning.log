@@ -1,0 +1,39 @@
+[2026-12-06 17:59:31] ======================================================================
+[2026-12-06 17:59:31] Task 6D — Phase 1: pre-implementation verification
+[2026-12-06 17:59:31] ======================================================================
+[2026-12-06 17:59:32] Dataset SHA-256: 1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7 (verified=True)
+[2026-12-06 17:59:32] Known classes (12): ['Backdoor', 'DDoS_HTTP', 'DDoS_ICMP', 'DDoS_TCP', 'DDoS_UDP', 'Normal', 'Password', 'Port_Scanning', 'Ransomware', 'SQL_injection', 'Vulnerability_scanner', 'XSS']
+[2026-12-06 17:59:32] Excluded classes: ['Fingerprinting', 'MITM']
+[2026-12-06 17:59:32] class_to_idx: {'Backdoor': 0, 'DDoS_HTTP': 1, 'DDoS_ICMP': 2, 'DDoS_TCP': 3, 'DDoS_UDP': 4, 'Normal': 5, 'Password': 6, 'Port_Scanning': 7, 'Ransomware': 8, 'SQL_injection': 9, 'Vulnerability_scanner': 10, 'XSS': 11, 'Uploading': 12}
+[2026-12-06 17:59:32] Frozen features (order): ['tcp.len', 'http.content_length', 'mqtt.hdrflags'] (input_dim=3)
+[2026-12-06 17:59:32] Feature columns for grouping (all non-label): 61
+[2026-12-06 17:59:32] Strategy A hash: all 61 non-label columns, SHA-256, \x1f, UTF-8, fillna('')
+[2026-12-06 17:59:32] Output dir: C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d
+[2026-12-06 17:59:32] ======================================================================
+[2026-12-06 17:59:32] Task 6D — Phase 2: deterministic group-aware partitioning
+[2026-12-06 17:59:32] ======================================================================
+[2026-12-06 17:59:32] Pass 1: computing Strategy A group hash for every row (chunked).
+[2026-12-06 17:59:50]   500,000 rows hashed  (17s)
+[2026-12-06 18:00:13]   1,000,000 rows hashed  (41s)
+[2026-12-06 18:00:28]   1,500,000 rows hashed  (55s)
+[2026-12-06 18:00:45]   2,000,000 rows hashed  (73s)
+[2026-12-06 18:00:51] Pass 1 complete: 2,219,201 rows -> C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_task6d\_temp_rowmap.csv
+[2026-12-06 18:00:51] Pass 2: building groups and performing group-aware split.
+[2026-12-06 18:00:55]   loaded row map: 2,219,201 rows, 2,218,386 groups
+[2026-12-06 18:03:37]   groups: 2,218,386 unique | duplicate groups: 8 | duplicate rows: 823 | conflicting-label groups: 0
+[2026-12-06 18:03:37]   Task 6C.2 group-stats match: True (unique=2218386, dup_groups=8, dup_rows=823)
+[2026-12-06 18:03:42]   split assigned all 2,219,201 rows; unassigned=0
+[2026-12-06 18:04:14] Pass 2 complete (203s).
+[2026-12-06 18:04:16] ======================================================================
+[2026-12-06 18:04:16] Task 6D — Phase 3: split integrity verification
+[2026-12-06 18:04:16] ======================================================================
+[2026-12-06 18:04:16] Pass 3: split-integrity verification (re-reading CSV chunked).
+[2026-12-06 18:04:55] Pass 3 complete (38.57s). all_pass=True
+[2026-12-06 18:04:55]   unknown_in_training=0, excluded_in_active=0, groups_spanning=0
+[2026-12-06 18:04:55]   known classes in training: ['Backdoor', 'DDoS_HTTP', 'DDoS_ICMP', 'DDoS_TCP', 'DDoS_UDP', 'Normal', 'Password', 'Port_Scanning', 'Ransomware', 'SQL_injection', 'Vulnerability_scanner', 'XSS']
+[2026-12-06 18:04:55]   partition counts: {'known_train': 1525545, 'known_val': 326901, 'known_test': 326906, 'unknown_val': 5645, 'unknown_test': 5645, 'held_out_unknown': 26344, 'excluded_mitm': 1214, 'excluded_fingerprinting': 1001}
+[2026-12-06 18:04:55] ======================================================================
+[2026-12-06 18:04:55] Task 6D partitioning complete.
+[2026-12-06 18:04:55]   Integrity all pass: True
+[2026-12-06 18:04:55] STOP: no preprocessing/training in this script.
+[2026-12-06 18:04:55] ======================================================================

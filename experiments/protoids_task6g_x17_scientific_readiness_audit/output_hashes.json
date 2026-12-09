@@ -1,0 +1,66 @@
+{
+  "task": "6G-X17",
+  "title": "SHA-256 integrity hashes for Task 6G-X17 deliverables",
+  "computed_at_utc": "2026-12-07T23:40:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). The final report hash is added after the report's final write. No deliverable was modified after hashing. No existing file was modified or deleted by this task.",
+  "deliverables": [
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/scientific_evidence_matrix.csv",
+      "sha256": "5c89859f7820e9887eabdf83889c2e5be66914532cd7bb552e315d776531e4b5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/ciciot2023_result_verification.csv",
+      "sha256": "1bbc6f1b5e9bb6b7885e0480bff2fb0c84f74d36f9df030f98d92ddf708c01ed"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/dnn_edgeiiot_result_verification.csv",
+      "sha256": "ee5ec7aaf9b773343f9b821f3ce8c650be7b75365247715c4aeaafde16ad9ac2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/methodology_and_leakage_audit.csv",
+      "sha256": "50fc50768e28cfd6d753efb164f166ffd1f44dcb9e56a831a8a5f794185c4c06"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/metric_consistency_audit.csv",
+      "sha256": "c931e3f7a1120153d05fdff8076ed19197a43d11b9d880afc485b1fe3ec763a0"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/dataset_comparability_assessment.csv",
+      "sha256": "8324ad69b331338c9bfb5355553e789418def4e34e4ca04f29dd06b33afeba38"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/research_contribution_assessment.csv",
+      "sha256": "a546f7b905bccd85c2bf81db22907bb827d666be4c2be41f197bb696988b36e5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/final_report_claim_audit.csv",
+      "sha256": "30d01df4f5d2f9650ebd7e13b31e4fd8a65c61dc5465f8e29aee5feff03fa9b7"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/experiment_strategy_comparison.csv",
+      "sha256": "243e8eb7e7882440cc8a0511e941981191b5f07001c51db48c64b8b638b08a46"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/recommended_final_roadmap.json",
+      "sha256": "5819d4c385bc4ff76ae782f27fd0ab923ab5d109b02b0838e62db6e4523668d9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/preservation_and_integrity_audit.json",
+      "sha256": "d96df1b95f1ac7c8950e924989e3ea79c08c902e87281d660f2312570c4d6227"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/evidence_register.csv",
+      "sha256": "3acfc600a9d5afff6be88bc5adcdc82fa08fa9f186c2b986247d2241039a153f"
+    },
+    {
+      "path": "experiments/protoids_task6g_x17_scientific_readiness_audit/analysis_metadata.json",
+      "sha256": "8575815911595f117d7902b7061b5851e7e41091d3d17070bc5016064050f6dd"
+    },
+    {
+      "path": "reports/task6g_x17_protoids_scientific_readiness_and_final_strategy_report.md",
+      "sha256": "1e77e1d86fbee41207fdc6e1adf02e7c7b4fdb5802008497058847eb54df0ccd"
+    }
+  ]
+}

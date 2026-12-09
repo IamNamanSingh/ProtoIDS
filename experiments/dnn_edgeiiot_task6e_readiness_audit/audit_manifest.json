@@ -1,0 +1,81 @@
+{
+  "task": "6E",
+  "title": "DNN-EdgeIIoT Model Readiness and Experimental Design Audit",
+  "status": "complete",
+  "verdict": "READY WITH EXPLICIT LIMITATIONS",
+  "audit_date": "2026-12-06",
+  "mode": "read-only",
+  "restrictions_honored": [
+    "No model constructed, trained, or inferred",
+    "No prototypes fitted, no KMeans executed",
+    "No threshold calibrated, no FAR/KRR computed",
+    "No test-set access for model experimentation",
+    "No preprocessing or protocol changes",
+    "No existing source files or artifacts modified",
+    "No X-IIoTID accessed; no CICIoT23 modifications",
+    "All new outputs under experiments/dnn_edgeiiot_task6e_readiness_audit/"
+  ],
+  "authoritative_sources_audited": [
+    "experiments/dnn_edgeiiot_task6d2_scaler_remediation/ (corrected scaler + 5 X/y arrays + manifests + hashes + verification reports)",
+    "reports/task6d2_scaler_remediation_report.md",
+    "reports/task6c_dnn_edgeiiot_frozen_protocol.md",
+    "reports/task6c1_dnn_edgeiiot_protocol_verification.md",
+    "reports/task6c2_dnn_edgeiiot_grouping_resolution.md",
+    "reports/task6c3_dnn_edgeiiot_hash_provenance_verification.md",
+    "experiments/dnn_edgeiiot_task6d/task6d_lib.py (frozen config)",
+    "experiments/dnn_edgeiiot_task6d/run_task6d_preprocessing.py (historical, read-only)"
+  ],
+  "key_corrections_applied_by_prior_tasks_and_confirmed_here": [
+    "Class count: Task 6C Protocol A claimed N_known=13/unknown index 13/total 14/39 prototypes; Task 6C.1 corrected to N_known=12/unknown index 12/total 13/36 prototypes (verified against CSV: 12 known + Uploading unknown + 2 excluded = 15 Attack_type values). Task 6D.2 and task6d_lib.py match the corrected count.",
+    "Duplicate grouping: Task 6C frozen Option B (hash of 3 retained features) rejected by 6C.1 (all-zero triple = 70.4% mixed-label group); Task 6C.2 resolved with Strategy A = SHA-256 over all 61 non-label columns (identifiers included); 8 duplicate groups, 823 rows (0.0371%), 0 mixed-label, 0 conflicting-label.",
+    "Scaler: Task 6D.2 remediated the per-feature reshape bug; corrected scaler fit on known-train only, n=1,525,545, independently verified (Chan + full fit + partial_fit all agree)."
+  ],
+  "deliverables": [
+    {"id": 1, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/artifact_integrity.json", "type": "JSON", "phase": "1", "status": "PASS"},
+    {"id": 2, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/partition_accounting.json", "type": "JSON", "phase": "2", "status": "PASS"},
+    {"id": 3, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/model_input_contract.json", "type": "JSON", "phase": "3", "status": "frozen"},
+    {"id": 4, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/architecture_compatibility_audit.md", "type": "Markdown", "phase": "4", "status": "compatible"},
+    {"id": 5, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/prototype_initialization_design.md", "type": "Markdown", "phase": "5", "status": "designed"},
+    {"id": 6, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/training_protocol_design.md", "type": "Markdown", "phase": "6", "status": "designed"},
+    {"id": 7, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/open_set_evaluation_design.md", "type": "Markdown", "phase": "7", "status": "designed"},
+    {"id": 8, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/risk_register.csv", "type": "CSV", "phase": "8", "status": "12 risks"},
+    {"id": 9, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/task6f_implementation_blueprint.md", "type": "Markdown", "phase": "9", "status": "specified"},
+    {"id": 10, "path": "experiments/dnn_edgeiiot_task6e_readiness_audit/audit_manifest.json", "type": "JSON", "phase": "manifest", "status": "complete"},
+    {"id": 11, "path": "reports/task6e_dnn_edgeiiot_model_readiness_audit.md", "type": "Markdown", "phase": "report", "status": "complete"}
+  ],
+  "verified_counts": {
+    "known_train": 1525545,
+    "known_val": 326901,
+    "known_test": 326906,
+    "unknown_val": 5645,
+    "unknown_test": 5645,
+    "held_out_unknown": 26344,
+    "excluded_mitm": 1214,
+    "excluded_fingerprinting": 1001,
+    "total": 2219201
+  },
+  "label_contract": {
+    "input_dim": 3,
+    "features": ["tcp.len", "http.content_length", "mqtt.hdrflags"],
+    "n_known": 12,
+    "known_indices": [0,1,2,3,4,5,6,7,8,9,10,11],
+    "unknown_index": 12,
+    "unknown_name": "Uploading",
+    "excluded": ["MITM", "Fingerprinting"],
+    "total_model_classes": 13,
+    "prototypes_per_class": 3,
+    "total_prototypes": 36,
+    "prototype_matrix_shape": [36, 32],
+    "embedding_dim": 32,
+    "scaler_n_samples_seen_": 1525545
+  },
+  "limitations": [
+    "L-1: Only 3 sparse protocol-presence features; sufficiency for 12-class open-set discrimination untested until baseline training (R-01).",
+    "L-2: Hyperparameters (prototypes/class=3, lr=0.001, lambda_scale=16.0, lambda_compact=0.1, threshold percentile=90, epoch_limit=100) are first-cut values carried from CICIoT2023 methodology; require baseline validation (R-02..R-06).",
+    "L-3: Architecture carried over from CICIoT2023; not validated on DNN-EdgeIIoT (R-01, R-05).",
+    "L-4: Batch size 256 and CPU-only runtime unmeasured for 1,525,545 train rows x 100 epochs (R-09).",
+    "L-5: Per-class KRR for small classes (Ransomware, XSS, Backdoor) may be unstable; per-class reporting + guardrail recommended (R-02, R-03)."
+  ],
+  "recommended_next_step": "Proceed to Task 6F implementation per task6f_implementation_blueprint.md, then run a baseline training/evaluation to validate the first-cut hyperparameters and input sufficiency before setting final acceptance bars. Await explicit user approval before Task 6F.",
+  "stopping_rule": "STOP after producing this audit. Read-only: no model work, no training, no inference, no threshold calibration, no test evaluation. Wait for explicit user approval before Task 6F."
+}

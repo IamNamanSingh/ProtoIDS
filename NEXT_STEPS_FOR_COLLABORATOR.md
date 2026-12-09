@@ -1,6 +1,6 @@
 # Next Steps for Collaborator — ProtoIDS
 
-**Audience:** the friend/takeover developer publishing from `protoids-next` on `https://github.com/IamNamanSingh/ProtoIDS.git`.  
+**Audience:** the friend/takeover developer publishing from `protoids-x24-handoff` on `https://github.com/IamNamanSingh/ProtoIDS.git`.  
 **Precondition:** read `README.md`, `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md`, `DATASET_PROVENANCE_AND_LICENSE_STATUS.md`, `REPRODUCIBILITY.md` in that order.  
 **Standing stop rule:** Do NOT start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval. Nothing in this document authorizes experiments — only documentation and environment setup are unblocked.
 
@@ -10,9 +10,9 @@
 
 ## Phase 0 — Handoff ingestion (do first, in this order)
 
-1. **Clone:** `git clone https://github.com/IamNamanSingh/ProtoIDS.git && cd ProtoIDS && git checkout protoids-next`
+1. **Clone:** `git clone https://github.com/IamNamanSingh/ProtoIDS.git && cd ProtoIDS && git checkout protoids-x24-handoff`
 2. **Read the five state documents** listed above — they carry the complete task inventory, verdicts, and constraints.
-3. **Verify local state matches `EXPERIMENT_STATUS.md`:** `git status`, `git log --oneline -5`, branch `protoids-next` tracking `origin/protoids-next`.
+3. **Verify local state matches `EXPERIMENT_STATUS.md`:** `git status`, `git log --oneline -5`, branch `protoids-x24-handoff` is the published handoff branch (local `protoids-next` at `a1711f9` was NOT pushed because remote `origin/protoids-next` was force-updated to `1b2c62e` with X-IIoTID blocked material — see `COLLABORATOR_HANDOFF.md` Section 6).
 4. **Set up environment** per `REPRODUCIBILITY.md`: `.venv_repro` (Python 3.12.x), `pip install -r requirements.txt`. Note system `python3` (msys64) lacks pandas — use `.venv_repro/Scripts/python.exe` on Windows.
 5. **Run the safe synthetic suites** (CPU-safe, quick, no real datasets):
    ```bash
@@ -74,9 +74,29 @@ If experiments do not run (X23 never approved):
 ## Phase 5 — Publication hygiene (ongoing)
 
 - Commit in small logical units; inspect `git diff --cached` before each commit.
-- Never force-push `protoids-next`; preserve remote history and historical artifacts.
-- Before any push: re-run secret scan, confirm no datasets/raw PCAP/large artifacts staged, confirm branch is `protoids-next`.
+- Never force-push `protoids-x24-handoff`; preserve remote history and historical artifacts.
+- Before any push: re-run secret scan, confirm no datasets/raw PCAP/large artifacts staged, confirm branch is `protoids-x24-handoff`.
 - Ask before running long CPU training or starting new task domains.
+
+---
+
+## Appendix A — DNN-EdgeIIoT debugging (read before touching the DNN line)
+
+Detailed guidance: `DNN_EDGEIIOT_DEBUGGING_GUIDE.md` (repository root) and `experiments/dnn_edgeiiot_collaborator_handoff/LIMITATIONS_AND_KNOWN_FAILURES.md`.
+
+The DNN-EdgeIIoT line is not part of X23. It is a synthetic-tested diagnostic implementation (Task 6F verdict IMPLEMENTATION PASS; 79/79 synthetic tests under `.venv_repro`) stopped before any real training, inference, calibration, or test evaluation. Validation diagnostics showed four known classes at zero F1 and 24/36 dead prototypes; root cause is a degenerated upstream feature pipeline (two constant features; three classes all-constant in train and validation).
+
+Do NOT:
+- run real-dataset training or inference through `src/protoids/dnn_edgeiiot/`
+- fit KMeans/prototypes on real embeddings
+- calibrate a decision threshold
+- evaluate on any test set
+- touch X-IIoTID (BLOCKED license)
+
+DO:
+- re-run the three safe suites — 79 DNN-EdgeIIoT + open-set metrics + training reliability — all CPU-safe
+- inspect the read-only diagnostic artifacts under `experiments/dnn_edgeiiot_task6g_known_validation_diagnostics/` and `experiments/dnn_edgeiiot_task6g_root_cause/`
+- only with explicit user approval: investigate feature-pipeline repair first (Task 6C/6D/6E array construction), then prototype allocation and movement control, then a small `known_train`/`known_val`-only run; test set stays closed until separately approved
 
 ---
 

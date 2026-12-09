@@ -1,0 +1,63 @@
+{
+  "generated_utc": "2026-12-07T17:00:00+00:00",
+  "phase": "phase5_download_storage_planning",
+  "read_only": true,
+  "no_download": true,
+  "no_download_performed": true,
+  "source_basis": "Aggregate figures from preprocessing doc only (51 files, 1.5 GB compressed, ~12 GB uncompressed). No per-file sizes available; no collection accessed. All figures are planning estimates, not measured values.",
+  "collection_totals": {
+    "total_files": 51,
+    "compressed_total_gb": 1.5,
+    "uncompressed_total_gb": 12.0,
+    "compression_ratio_assumed": "~8:1 (derived from aggregate figures; per-file ratios unknown)",
+    "per_file_sizes_available": false,
+    "per_category_breakdown_available": false,
+    "ransomware_pair_size_estimate_gb": "Not available — no per-file size; Ransomware_attack.csv + \"Ransomware attack.pcap\" are two of 51 files.",
+    "normal_subset_size_estimate_gb": "Not available — 10 sensor CSVs + 10 PCAPs of 51 files."
+  },
+  "download_scenarios": {
+    "full_collection": {
+      "what": "All 51 files (every attack CSV/PCAP + every normal sensor CSV/PCAP).",
+      "compressed_download_gb": 1.5,
+      "uncompressed_disk_gb": 12.0,
+      "peak_disk_during_extraction_gb": "Up to ~13.5 GB (compressed archive(s) retained during unpacking; exact figure depends on archive layout, not documented).",
+      "feasible_on_16gb_ram": "Yes for download, but extraction must be streaming/chunked; do not load whole PCAPs into memory.",
+      "suitable_for_initial_experiment": "No — overkill for a Ransomware-focused feasibility check.",
+      "notes": "1.5 GB download is modest on broadband; the constraint is the ~12 GB unpacked footprint and RAM, not download size."
+    },
+    "ransomware_focused_subset": {
+      "what": "Ransomware_attack.csv + \"Ransomware attack.pcap\" only (plus, ideally, Backdoor_attack.csv/Backdoor_attack.pcap as reference and 1–2 Normal sensor CSVs/PCAPs as confounders).",
+      "estimated_compressed_download_gb": "< 0.5 (unknown per-file sizes; ransomware PCAP likely small relative to 12 GB total)",
+      "estimated_uncompressed_disk_gb": "< 2 (unknown; planning upper bound)",
+      "suitable_for_initial_experiment": "Yes — minimal footprint to test whether original-traffic features separate Ransomware from Normal/Backdoor.",
+      "notes": "Confirm per-file sizes via IEEE DataPort file listing before download; if individual-file download is unsupported, the full collection download is required anyway."
+    },
+    "normal_sensors_only_subset": {
+      "what": "All 10 Normal sensor CSVs + matching PCAPs.",
+      "estimated_compressed_download_gb": "< 1.5",
+      "estimated_uncompressed_disk_gb": "< 12",
+      "notes": "Needed only if the initial experiment requires a representative Normal baseline from capture material rather than from the selected CSV (which already contains Normal rows)."
+    }
+  },
+  "local_environment_constraints": {
+    "os": "Windows 11 Pro",
+    "ram_gb": 16,
+    "recommended_workflow": "Streaming / chunked flow extraction from PCAPs; never hold a full PCAP in RAM; process one capture (or one chunk) at a time; write per-flow aggregates to disk incrementally.",
+    "python_environment": "Task 5B environment (.venv_repro: Python 3.12.4, scapy/tshark availability must be confirmed before any extraction code is written — not done as part of this read-only audit).",
+    "disk_headroom_required_gb": "~13.5 for full collection; ~2-3 for ransomware-focused subset (planning estimates, add 20% margin).",
+    "download_not_performed": true,
+    "download_authorization_required": true,
+    "download_source_url": "https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications (IEEE DataPort; may require registration/acceptance of terms)."
+  },
+  "steps_before_any_download": [
+    "1. Confirm IEEE DataPort allows direct/individual file download and obtain per-file sizes from the file listing (web UI, read-only).",
+    "2. Confirm access terms (registration, licensing, attribution) are acceptable for this project.",
+    "3. Confirm 13-14 GB free disk and a PCAP flow-extraction tool (scapy/tshark) in the target Python environment.",
+    "4. Obtain explicit user approval to download.",
+    "5. Download ransomware-focused subset first (or full collection if individual files unavailable), verify integrity if checksums become available (none documented currently).",
+    "6. Extract flow-level features in a streaming fashion; screen each candidate for leakage under Task 6G-X6 rules before model use.",
+    "7. Evaluate Ransomware vs Normal/Backdoor separation on extracted features; report result; delete captures if no longer needed.",
+    "8. Stop and await approval at every boundary defined in Task 6G-X7 stopping rules."
+  ],
+  "conclusion": "The full collection is small enough to download (1.5 GB compressed) but large enough to require careful disk/RAM management when unpacked (~12 GB). A ransomware-focused subset download is the smallest scientifically useful first step; per-file sizes must be confirmed via IEEE DataPort before committing."
+}
