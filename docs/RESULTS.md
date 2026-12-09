@@ -119,8 +119,15 @@ what moves is the detection/rejection tradeoff:
 | 97 | 0.522 | 0.495 | 0.983 | 0.505 |
 | 99 | 0.453 | 0.343 | 0.983 | 0.657 |
 
-95th percentile maximises unknown-F1 (0.516 vs 0.463 at the current 90th).
-Selection must use validation only in deployment; this table is descriptive.
+95th percentile maximises unknown-F1 (0.516 vs 0.463 at the former 90th).
+
+**Adopted (validation-only selection):** recomputing validation metrics per
+percentile from saved checkpoints (29 cells, P3 @25ep), 95th also wins on
+validation unknown-F1 (0.5091 vs 0.4593 @90th; 97th ties at 0.5092 but detects
+far fewer unknowns: 0.482 vs 0.562). Default threshold percentile is now
+**95** in `sweep.py`, `multiseed.py`, `noise_probe.py`, `ablation.py`, and
+`train_protoids.py`. Test at the frozen 95th: unknown-F1 0.5103, detection
+0.563, known accuracy 0.9824, TrueFAR 0.437.
 
 ## What this means for the architecture
 

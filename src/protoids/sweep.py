@@ -214,9 +214,9 @@ def _open_set_metrics(dist, pred, y, unknown_idx, threshold):
     }
 
 
-def calibrate_threshold(dist, y, unknown_idx, percentile: float = 90.0) -> float:
+def calibrate_threshold(dist, y, unknown_idx, percentile: float = 95.0) -> float:
     """
-    Project convention: the 90th percentile of the nearest-prototype distance
+    Project convention: the 95th percentile of the nearest-prototype distance
     over KNOWN validation rows. Unknown validation rows are never used.
     """
     known = y != unknown_idx
@@ -331,7 +331,7 @@ def build_grid(stage: str, seed: int = 42, epochs: int = EPOCHS) -> List[Dict]:
     """Coarse first, then refine around the winner. Keeps the search small."""
     base = dict(embedding_dim=32, num_prototypes=3, dropout_rate=0.2,
                 learning_rate=1e-3, lambda_compact=0.1, epochs=epochs,
-                threshold_percentile=90.0, seed=seed)
+                threshold_percentile=95.0, seed=seed)
     grid: List[Dict] = []
 
     if stage == 'coarse':

@@ -7,6 +7,7 @@
 | # | Document | What it answers |
 |---|---|---|
 | 1 | [**Results**](docs/RESULTS.md) | What we measured: K sweep, component ablation, epoch curve, threshold sweep |
+| ★ | [**Final report (2026)**](reports/ProtoIDS_Final_Report_2026.md) | **Everything in one document** — Task 5 → X-IIoTID → UNSW, with the noise-floor warning |
 | 2 | [**Ablation report**](colab/REPORT.md) | Per-phase deltas P0→P8, P3 verdict, epoch curve |
 | 3 | [**P3 verdict**](experiments/results/p3_verdict/REPORT.md) | Paired P3 vs P0 at 25ep + 50ep, threshold percentiles |
 | 4 | [**Status**](docs/STATUS.md) | Where we are: datasets, branches, remotes, rules, open items |
@@ -21,7 +22,9 @@
 | 13 | [**Publication manifest**](PUBLICATION_MANIFEST.json) | Machine-readable publishable file set + hashes |
 | 14 | [**DNN-EdgeIIoT debugging guide**](DNN_EDGEIIOT_DEBUGGING_GUIDE.md) | Why the secondary dataset was dropped |
 
-**Jump to:** [Datasets](#primary-and-secondary-datasets) · [Completed experiments](#completed-experiments) · [Findings](#current-scientific-findings) · [Install](#installation) · [Tests](#how-to-run-safe-synthetic-tests) · [Reports](#where-to-find-reports-and-evidence) · [Status](#current-project-status) · [Continue](#how-to-continue-development) · [Git rules](#git-collaboration)
+**📄 [Full final report](reports/ProtoIDS_Final_Report_2026.md)** — everything in one document: Task 5 frozen results → X-IIoTID cross-validation → K sweep → ablation attribution → P3 verdict → threshold sweep → UNSW.
+
+**Jump to:** [Final results](#final-results--everything-in-one-place) · [Datasets](#primary-and-secondary-datasets) · [Completed experiments](#completed-experiments) · [Findings](#current-scientific-findings) · [Install](#installation) · [Tests](#how-to-run-safe-synthetic-tests) · [Reports](#where-to-find-reports-and-evidence) · [Status](#current-project-status) · [Continue](#how-to-continue-development) · [Git rules](#git-collaboration)
 
 ## What ProtoIDS is
 
@@ -88,6 +91,65 @@ Capstone Project/
 
 **NOT tracked (intentionally):** raw datasets, Kaggle/UNSW archives, `.venv*`, large processed training memmaps/parquet (e.g. `experiments/reproducibility_2026_12_05/`), model checkpoints, temp/scratch logs. See [DATASET_PROVENANCE_AND_LICENSE_STATUS.md](DATASET_PROVENANCE_AND_LICENSE_STATUS.md) and [COLLABORATOR_HANDOFF.md](COLLABORATOR_HANDOFF.md).
 
+## Final results — everything in one place
+
+> All numbers below are **multi-seed paired** comparisons unless marked
+> single-run. Run-to-run noise is AUROC sd ≈ 0.05–0.07, AUPR sd ≈ 0.09–0.13,
+> known-accuracy sd ≈ 0.0004 — see [RESULTS](docs/RESULTS.md). Full report:
+> [ProtoIDS_Final_Report_2026.md](reports/ProtoIDS_Final_Report_2026.md).
+
+### Headlines
+
+1. **Simplified encoder wins.** Removing dropout + BatchNorm + fc2 (P3) beats the full model paired-significantly at both 25ep (+0.038 AUROC / +0.107 AUPR, n=18) and 50ep (+0.044 / +0.141, n=9), on all three protocols. **Adopted** — `encoder.py` is now P3 (15,040 params vs 25,760).
+2. **K and embedding dim don't matter** on the simplified encoder: all 6 configs paired-indistinguishable (108 cells). Frozen choice: **K=3, dim 32, 25 epochs**.
+3. **L2 normalization is load-bearing** (−0.202 AUROC when removed). fc1, learnable prototypes, and compactness also matter; dropout, BatchNorm, fc2, and KMeans init are free to remove.
+4. **Protocol choice dominates everything:** AUROC swings 0.75→0.92 on X-IIoTID and 0.52→0.83 on UNSW purely from withholding/feature choices. Single-protocol numbers are meaningless in isolation.
+5. **Known accuracy ≈ 0.98 everywhere** — architecture moves open-set separation, not closed-set accuracy.
+
+### CICIoT2023 (frozen, Task 5)
+
+31 known + 3 withheld, 41 features. Locked test (consumed once): KRR 0.1005 → **0.0861** with prototype movement (−14.29%), FAR unchanged 0.0151. Details: [Task 5 consolidation](reports/ProtoIDS_Final_Experimental_Consolidation.md).
+
+### X-IIoTID — K sweep on simplified encoder (paired vs k3_e32, 18 cells each)
+
+| config | AUROC | AUPR | UnkF1 | ΔAUROC | ΔAUPR |
+|---|---|---|---|---|---|
+| k1_e32 | 0.886 ± 0.040 | 0.531 | 0.465 | −0.010 n.s. | −0.022 n.s. |
+| k1_e64 | 0.890 ± 0.036 | 0.519 | 0.458 | −0.006 n.s. | −0.034 n.s. |
+| **k3_e32** | **0.896 ± 0.041** | **0.553** | **0.476** | — incumbent | — |
+| k3_e64 | 0.898 ± 0.046 | 0.555 | 0.477 | +0.001 n.s. | +0.002 n.s. |
+| k5_e32 | 0.892 ± 0.042 | 0.552 | 0.466 | −0.004 n.s. | −0.001 n.s. |
+| k5_e64 | 0.880 ± 0.069 | 0.549 | 0.462 | −0.017 n.s. | −0.004 n.s. |
+
+Evidence: [`experiments/results/p3_kval_*/`](experiments/results/p3_kval_s1/cells.json) · [Cross-validation](results/documented/X-IIoTID/CROSS_VALIDATION.md)
+
+### Component attribution (cumulative removal P0→P8, ΔAUROC)
+
+| rank | removal | ΔAUROC | verdict |
+|---|---|---|---|
+| 1 | L2 normalization | **−0.202** | load-bearing |
+| 2 | fc1 (→ linear map) | −0.071 | load-bearing |
+| 3 | learnable prototypes (frozen) | −0.065 | load-bearing |
+| 4 | compactness loss | −0.056 | load-bearing |
+| 5–8 | BatchNorm, fc2, dropout, KMeans init | −0.02…+0.05 | removable |
+
+Best phase is **P3**: AUROC 0.877 / AUPR 0.528 vs full model 0.850 / 0.416. Evidence: [ablation report](colab/REPORT.md), [P3 verdict](experiments/results/p3_verdict/REPORT.md).
+
+### Epochs and threshold
+
+25 epochs optimal (10 → 0.811, **25 → 0.850**, 50 → 0.837 AUROC, P0 pooled).
+95th-percentile threshold maximises unknown-F1 descriptively (0.516 vs 0.463 at 90th) — adoption needs validation-only selection first.
+
+### UNSW-NB15
+
+| protocol | test AUROC | AUPR | UnkF1 | Known acc |
+|---|---|---|---|---|
+| ours (194 one-hot features) | 0.5195 | 0.0607 | 0.0944 | 0.8548 |
+| designed (deduped) P0 | 0.8116 | 0.1313 | 0.2150 | 0.7940 |
+| designed (deduped) P3 | 0.8250 | 0.1502 | 0.2519 | 0.7797 |
+
+Fails Naman's gate (KRR < 0.10, FAR ≤ 0.01399) either way; the 0.52→0.83 swing is itself the finding. Evidence: `experiments/results/unsw_designed_run/`, `experiments/results/unsw_k5_e32_ep25/`.
+
 ## Primary and secondary datasets
 
 | Dataset | Role | Classes | Status | Notes |
@@ -101,10 +163,12 @@ See [DATASET_PROVENANCE_AND_LICENSE_STATUS.md](DATASET_PROVENANCE_AND_LICENSE_ST
 
 ## Completed experiments
 
-- **Tasks 5B–5P (CICIoT2023):** preprocessing reconstruction, open-set baseline, prototype-movement candidate analysis, frozen-validation evaluation, locked final test evaluation. Baseline locked-test KRR ≈ 10.05%, FAR ≈ 1.51%; prototype-movement candidate KRR ≈ 8.61%, FAR unchanged.
+- **Tasks 5B–5P (CICIoT2023):** preprocessing reconstruction, open-set baseline, prototype-movement candidate analysis, frozen-validation evaluation, locked final test evaluation. Baseline locked-test KRR ≈ 10.05%, FAR ≈ 1.51%; prototype-movement candidate KRR ≈ 8.61%, FAR unchanged. → [Final consolidation](reports/ProtoIDS_Final_Experimental_Consolidation.md) · [all Task 5 reports](reports/)
 - **Tasks 6A–6F (DNN-EdgeIIoT):** implementation, protocol design, grouping/duplicate resolution, model-readiness audit; 79/79 synthetic tests pass under `.venv_repro`.
 - **Task 6G:** baseline training (100 epochs), progress reporting, reliability improvements (checkpoint resume, loss-label validation, known-only validation accuracy).
-- **X17–X22:** scientific readiness audit, additional-dataset discovery/acquisition (X-IIoTID, UNSW-NB15), protocol design, readiness blocker resolution, final dataset clearance & provenance audit.
+- **X17–X22:** scientific readiness audit, additional-dataset discovery/acquisition (X-IIoTID, UNSW-NB15), protocol design, readiness blocker resolution, final dataset clearance & provenance audit. → [X22 clearance](reports/task6g_x22_final_dataset_clearance_report.md) · [provenance](DATASET_PROVENANCE_AND_LICENSE_STATUS.md)
+- **X-IIoTID multiseed + ablation (Ashvin):** 108-cell K sweep, 99-cell cumulative ablation, P3 validation at 25ep+50ep, threshold sweep. → [RESULTS](docs/RESULTS.md) · [Ablation report](colab/REPORT.md) · [P3 verdict](experiments/results/p3_verdict/REPORT.md) · [Cross-validation](results/documented/X-IIoTID/CROSS_VALIDATION.md)
+- **UNSW-NB15 (Ashvin):** Kaggle mirror downloaded + md5-verified; first run AUROC 0.52, designed-protocol run 0.81–0.83. → [RESULTS §UNSW](docs/RESULTS.md)
 - **Task 6G-X24:** collaborator handoff publication — DNN-EdgeIIoT implementation + tests + diagnostics + X-series records on dedicated branch `protoids-x24-handoff`, pushed without force.
 
 ## Current scientific findings

@@ -120,7 +120,7 @@ def main():
                 continue
             cfg = {'name': f"k{k}_e{e}", 'num_prototypes': k, 'embedding_dim': e,
                    'lambda_compact': 0.1, 'dropout_rate': 0.2, 'learning_rate': 1e-3,
-                   'epochs': args.epochs, 'threshold_percentile': 90.0, 'seed': seed}
+                   'epochs': args.epochs, 'threshold_percentile': 95.0, 'seed': seed}
             t0 = time.time()
             r = evaluate_config(cfg, path, device, cache, None, verbose=False)
             r['objective'] = score(r, WEIGHTS)

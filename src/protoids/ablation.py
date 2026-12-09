@@ -353,7 +353,7 @@ def main():
             cfg = {'name': name, 'phase': job['phase'], 'removed': job['removed'],
                    'epochs': job['epochs'], 'seed': seed, 'num_prototypes': args.k,
                    'embedding_dim': args.dim, 'lambda_compact': 0.1, 'dropout_rate': 0.2,
-                   'learning_rate': 1e-3, 'threshold_percentile': 90.0,
+                   'learning_rate': 1e-3, 'threshold_percentile': 95.0,
                    'checkpoint_dir': os.path.join(args.out, 'checkpoints', key.replace('|', '__').replace('/', '_'))}
             try:
                 rec = run_one(cfg, data, device)

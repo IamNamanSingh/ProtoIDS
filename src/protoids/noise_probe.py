@@ -43,7 +43,7 @@ CONFIG = {
     'dropout_rate': 0.2,
     'learning_rate': 1e-3,
     'epochs': 10,
-    'threshold_percentile': 90.0,
+    'threshold_percentile': 95.0,
 }
 WEIGHTS = {'known_accuracy': 0.4, 'unknown_f1': 0.4, 'auroc': 0.2}
 

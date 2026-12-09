@@ -148,7 +148,7 @@ def evaluate_closed_set(model, data_loader, device, threshold=None):
 
 
 def evaluate_open_set(model, known_loader, unknown_loader, device,
-                     threshold_percentile=90, threshold=None):
+                     threshold_percentile=95, threshold=None):
     """
     Evaluate the model in open-set mode (with unknown class detection).
 
@@ -908,7 +908,7 @@ def main():
         known_loader=known_val_loader,
         unknown_loader=unknown_val_loader,
         device=device,
-        threshold_percentile=90  # Use 90th percentile as threshold
+        threshold_percentile=95  # Use 95th percentile as threshold (validation-selected)
     )
 
     print(f"Open-set Validation Results:")
