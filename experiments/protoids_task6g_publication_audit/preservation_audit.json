@@ -1,0 +1,40 @@
+{
+  "task": "6G-X18",
+  "title": "Preservation audit of Task 5B–5P and 6A–X16 artifacts during X18 publication work",
+  "generated_at_utc": "2026-12-08T00:30:00Z",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "git_branch": "protoids-next",
+  "git_commit": "78a6dacc4c16",
+  "restrictions_observed": [
+    "No training, fine-tuning, or inference",
+    "No calibration or threshold work",
+    "No feature extraction or dataset acquisition/modification/deletion/download",
+    "No X-IIoTID access",
+    "No modification of Task 5B–5P or 6A–X16 evidence",
+    "No deletion or overwrite of historical artifacts",
+    "Original report files not overwritten (docx/pdf/source md hash-verified)",
+    "Uncommitted Task 5D.2 changes preserved (src/protoids/train_protoids.py, src/protoids/training.py)",
+    "No process terminated or modified",
+    "X18 writes are new files only"
+  ],
+  "ciciot2023_artifacts_preserved": "experiments/reproducibility_2026_12_05/ (task5b–task5n processed partitions + results) and reports/task5*_* plus reports/ProtoIDS_Final_* (report source, docx, pdf, verification, changelog, consolidation, executive summary, ledger, provenance JSON, figures) — present and unmodified",
+  "dnn_edgeiiot_artifacts_preserved": "Task 6D.2 corrected scaler copy present; original 37 Task 6D files preserved byte-identical; Task 6F implementation frozen under experiments/dnn_edgeiiot_task6f_implementation/; Task 6G baseline directory and run-2 epoch-0 partial checkpoint preserved as forensic evidence (overwrite protection blocks rerun)",
+  "x18_writes_new_files_only": [
+    "experiments/protoids_task6g_publication_audit/claim_correction_log.csv",
+    "experiments/protoids_task6g_publication_audit/metric_verification.csv",
+    "experiments/protoids_task6g_publication_audit/citation_audit.csv",
+    "experiments/protoids_task6g_publication_audit/figure_table_consistency.csv",
+    "experiments/protoids_task6g_publication_audit/document_integrity.json",
+    "experiments/protoids_task6g_publication_audit/preservation_audit.json",
+    "experiments/protoids_task6g_publication_audit/publication_readiness_checklist.csv",
+    "experiments/protoids_task6g_publication_audit/output_hashes.json",
+    "reports/task6g_x18_final_capstone_report_publication_audit.md",
+    "final_submission/ProtoIDS_Final_Capstone_Report_v2.md",
+    "final_submission/ProtoIDS_Final_Capstone_Report_v2.docx",
+    "final_submission/ProtoIDS_Final_Capstone_Report_v2.pdf",
+    "final_submission/figures/fig_*.png (5 copies for v2 portability)"
+  ],
+  "deliverable_integrity": "SHA-256 manifest for all 8 X18 deliverables plus the X18 audit report is recorded in output_hashes.json (the manifest is excluded from its own hash list as self-referential)",
+  "integrity_check_failures": [],
+  "note": "No existing file read, modified, deleted, or overwritten by X18 other than the authorized v2 Markdown correction at final_submission/ProtoIDS_Final_Capstone_Report_v2.md"
+}

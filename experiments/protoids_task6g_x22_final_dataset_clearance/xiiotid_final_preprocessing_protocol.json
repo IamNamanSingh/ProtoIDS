@@ -1,0 +1,64 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X22",
+  "role": "final_preprocessing_protocol",
+  "status": "read_only_policy_specification_no_fitting",
+  "source_of_truth": "xiiotid_missingness_investigation.json; xiiotid_negative_value_investigation.json; xiiotid_duplicate_grouping_policy.json; xiiotid_duplicate_group_distribution.csv; xiiotid_duplicate_label_conflicts.json; cleaning-report.json; README.txt",
+  "label_level": "class2",
+  "known_classes": ["Normal", "RDOS", "Reconnaissance", "Lateral _movement", "Exfiltration", "Tampering", "C&C", "Exploitation"],
+  "known_class_count": 8,
+  "withheld_unknown_class": "Weaponization",
+  "withheld_unknown_support": 67260,
+  "excluded_below_support_floor": {
+    "crypto-ransomware": {"support": 458, "reason": "n<500 reliability floor; near-total missingness of packet/byte metrics"},
+    "Fake_notification": {"support": 28, "reason": "n<500; lacks ALL host resource measurements"}
+  },
+  "predictors": {
+    "raw_predictor_columns": 59,
+    "leakage_safe_predictors": 54,
+    "excluded_predictors": {
+      "Bad_checksum": "constant column",
+      "is_SYN_with_RST": "constant column",
+      "anomaly_alert": "third-party detector output (independent-detector shortcut)",
+      "OSSEC_alert": "third-party detector output (independent-detector shortcut)",
+      "OSSEC_alert_level": "third-party detector output (independent-detector shortcut)",
+      "metadata_columns": "Source File, Source Row, Date, Timestamp, Scr_IP, Scr_port, Des_IP, Des_port, Timestamp Numeric"
+    }
+  },
+  "missing_value_policy": {
+    "mechanism": "class-dependent MNAR-ish missingness from sentinel-marker null conversion (empty, ?, -, #DIV/0!); not random sampling loss",
+    "primary_policy": "preserve_nulls (canonical release policy). No imputation applied to the release.",
+    "model_input_imputation": "If the encoder requires complete inputs, fit SimpleImputer (strategy documented, e.g. median) on KNOWN-ONLY TRAIN and apply the identical transform to val/test; never fit on val/test/unknown.",
+    "missingness_indicator": "Optional missing-indicator columns as a sensitivity experiment; same fit/transform discipline as imputation.",
+    "feature_subset_alternative": "Optionally select a compatible feature subset avoiding high-missingness columns (>=18% missing) as a documented sensitivity experiment.",
+    "not_allowed": "dropna/complete-case deletion as primary (crypto-ransomware 95.4% dropped, Fake_notification 100% dropped, RDOS 45.5% dropped); fill-nulls-with-zero; imputer fit on val/test/unknown."
+  },
+  "negative_value_policy": {
+    "count": "25 negative cells across 11 std/rate columns",
+    "columns": ["Std_system_time", "Std_iowait_time", "Avg_tps", "Std_tps", "Avg_wtps", "Std_wtps", "Std_ldavg_1", "Avg_num_Proc/s", "Std_num_proc/s", "Avg_num_cswch/s", "std_num_cswch/s"],
+    "disposition": "retained as-is; not declared physically valid; not silently repaired",
+    "handling_options": ["(1) robust scaling / clip-at-zero fit on known train", "(2) treat as missingness and impute fit on known train", "(3) leave as-is with documentation"],
+    "required_discipline": "chosen handling fit on known-only train, identical transform to val/test, documented"
+  },
+  "duplicate_policy": {
+    "source_exact_duplicates_beyond_first": 6222,
+    "repeated_predictor_rows_beyond_first": 119689,
+    "unique_predictor_vectors": 701145,
+    "largest_duplicate_group_size": 2759,
+    "conflicting_label_groups": 4,
+    "conflicting_label_observations": 8,
+    "release_policy": "NONE applied; rows retained including duplicates and repeated predictor vectors",
+    "split_co_location_rule": "all rows sharing an identical predictor vector assigned to ONE split; identical vectors never span train/val/test",
+    "conflict_disposition": "preserved as irreducible label noise; not repaired",
+    "groups_exceeding_0_1_percent_of_rows": 53,
+    "grouping_assessment": "no native semantic group key; predictor-vector co-location is strongest available control; no defensible alternative grouping strategy; largest group (2,759) is 0.336% of rows and does not dominate"
+  },
+  "categorical_encoding_policy": {
+    "columns": ["Protocol", "Service"],
+    "discipline": "encoder fit on KNOWN-ONLY TRAIN categories; unknown categories in val/test mapped to reserved handle or dropped; never re-fit"
+  },
+  "scaling_policy": {
+    "discipline": "StandardScaler/RobustScaler fit on KNOWN-ONLY TRAIN (n_samples_seen_ = known-train count); same transform applied to val/test; never refit on val/test/unknown"
+  },
+  "read_only_constraint": "No imputer, scaler, encoder, or other preprocessing object is instantiated, fit, or persisted by this specification. No records removed or modified."
+}

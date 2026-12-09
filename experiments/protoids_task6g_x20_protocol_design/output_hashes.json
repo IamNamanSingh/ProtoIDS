@@ -1,0 +1,84 @@
+{
+  "task": "6G-X20",
+  "title": "SHA-256 integrity hashes for X20 protocol-design deliverables",
+  "generated_at_utc": "2026-12-08T00:00:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). All 16 deliverables plus the protocol-design report were hashed after their final write; no deliverable or report was modified after hashing. No existing file was modified or deleted by this task. All work is read-only protocol specification (no partition creation, training, inference, calibration, prototype initialization, feature extraction for model training, dataset merging, source/config changes, CICIoT23 access, commits/pushes).",
+  "deliverables": [
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_schema_and_label_audit.json",
+      "sha256": "ba2f1676b5063ae4f2d5061d1963770716d3832d7aea58946113368592104bdd"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_class_distribution.csv",
+      "sha256": "437a90eba7a92603ff526cea8b37ab7135039281f0ce462d5cdee16cc721d214"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_feature_quality_audit.csv",
+      "sha256": "080d3f9493d102229d90f5dde268d5e35fa9762d8e0ccd52701b90f70d5e5b5a"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_group_and_leakage_audit.json",
+      "sha256": "018508c8e0d070a03c0605cf504ec1e3d9d59f1915570b9984aebfbce2349b44"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_open_set_protocol.json",
+      "sha256": "554f67b20c16fe8c1bba4abe367cc49e3469ab64467d7fcd52843465cffa589b"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/xiiotid_cross_validation_protocol.json",
+      "sha256": "63618f30dff994b8633faea0c29e76cc708ce87cb53bc68486028975400661b0"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_schema_and_label_audit.json",
+      "sha256": "1e923599d721dde2ca33624f424b64390606b81b183ca99977876326c4d860f5"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_class_distribution.csv",
+      "sha256": "ecc1d423a2b4f1dac31643830361b7467116037c2eee04abdcfdb26c4f387aa7"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_feature_quality_audit.csv",
+      "sha256": "143b0246dab24768953d41f5fe5ab41ba9de3aabab9ee7f0dc6de494e4af27e8"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_overlap_investigation.json",
+      "sha256": "a518704ffe6a80c3b68bec164592bd96701486f39460a8338dba6f9300f78ac2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_open_set_protocol.json",
+      "sha256": "9f2ffec77d6327176cdbae8f5420b7c469c806fc1ea61dfadc899c30db8499f9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/unsw_cross_validation_protocol.json",
+      "sha256": "9452275bc334a1d8d329ab305fdeda82ca9f01a54dd10234ff96c062e58cb4c4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/cross_dataset_feature_compatibility.csv",
+      "sha256": "793f1fd6edbeb6252fb88598225f9470395b098089a9a17c3a79b30d52e44f2d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/cross_dataset_generalisation_protocol.json",
+      "sha256": "7cfce6d80a187cb841f32d8f9a2d37551f87d87ae655daaef59952ffdc162fac"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/protoids_dataset_adaptation_specification.json",
+      "sha256": "52355e17c78f2ff1ba387cbd985cade312ae8aaa521401de05efdea8b16ad2e9"
+    },
+    {
+      "path": "experiments/protoids_task6g_x20_protocol_design/protocol_decision_matrix.csv",
+      "sha256": "82e206053a8492299dd5327fa02958d8366d5a5a21e9d8865c6a14d2616cc82f"
+    }
+  ],
+  "protocol_design_report": {
+    "path": "reports/task6g_x20_dataset_protocol_design_report.md",
+    "sha256": "d4c55a312443a17458d27921d0d75635186a054a9ab740a931d42580f892bdb2"
+  },
+  "readiness_verdicts": {
+    "X-IIoTID": "READY WITH LIMITATIONS",
+    "UNSW-NB15": "READY WITH LIMITATIONS",
+    "CICIoT23_reference": "READY FOR EXPERIMENT (Task 5 baseline, frozen; not part of X20 execution)"
+  },
+  "stop_condition": "STOP after X20 — await explicit user approval before any partitions, ProtoIDS modification, training, inference, calibration, or test-set access"
+}

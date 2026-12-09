@@ -1,0 +1,39 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X22",
+  "role": "provenance_and_license",
+  "status": "read_only_investigation_no_acquisition",
+  "clearance_relevance": "usage license must be resolved before clearance; per X22 instruction an unresolved license => BLOCKED pending clarification",
+  "source_of_record": {
+    "kaggle_dataset_url": "https://www.kaggle.com/datasets/munaalhawawreh/xiiotid-iiot-intrusion-dataset",
+    "kaggle_license_status": "unknown (upstream); Kaggle mirror license page not captured / JavaScript-rendered",
+    "authors": ["Muna Al-Hawawreh", "Elena Sitnikova", "Neda Aboutorab"],
+    "paper": "X-IIoTID: A Connectivity-Agnostic and Device-Agnostic Intrusion Data Set for Industrial Internet of Things",
+    "author_repository": "https://github.com/Alhawawreh/X-IIoTID",
+    "author_repository_license_file": "absent (no LICENSE file, no license mention, no releases/assets, no institution named)",
+    "author_cloudstor_link": "https://cloudstor.aarnet.edu.au/plus/s/uCa6M7IDI1S8VrE (from repo dataset_file.txt; unreachable in this environment, HTTP 000 connection failure; no license info)",
+    "version_1_source_csv_sha256": "7b9290057ee42e784da3c0d84b781815502c9205c74175c96374e71a5ffd98a0",
+    "version_1_source_csv_bytes": 355308902,
+    "version_1_source_csv_rows": 820834,
+    "local_archive": "datasets/additional_datasets/X-IIoTID/x-iiotid.zip",
+    "local_archive_sha256": "efed3830377d249c20f48c8e360d22528b0c1aed4b24c08698f7b604c0111486",
+    "local_archive_integrity": "PASS",
+    "extracted_members": ["README.txt", "X-IIoTID.parquet", "X-IIoTID-labels.parquet", "X-IIoTID-metadata.parquet", "cleaning-report.json", "dropna-ab.parquet", "invalid-values.parquet", "missing-by-class.parquet"],
+    "local_rows": 820834,
+    "local_predictors": 59
+  },
+  "license_findings": {
+    "kaggle_mirror_license": "UNKNOWN",
+    "author_repository_license": "absent",
+    "academic_research_use_can_be_confirmed": false,
+    "publisher_hosted_authoritative_release_located": false,
+    "cleaning_report_license_statement": "license unknown; derivative assigns no new rights; independent cleaned release, not an official author release",
+    "readme_license_statement": "The upstream Kaggle license is unknown. This derivative does not assign new rights to the source data."
+  },
+  "conclusion": {
+    "usage_license_resolved": false,
+    "clearance_implication": "Cannot be cleared. Per X22 Section 7, a dataset with unresolved usage permissions must not be cleared merely because its data files are technically readable. Per X22 Section 1, if licensing remains unresolved, mark the dataset BLOCKED pending clarification.",
+    "unblock_path": "Obtain and record an explicit license from the author repository or publisher, or confirm the Kaggle mirror's license terms, before any non-read-only use."
+  },
+  "verdict_recommendation": "BLOCKED (license unresolved)"
+}

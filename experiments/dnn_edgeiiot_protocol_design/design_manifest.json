@@ -1,0 +1,92 @@
+{
+  "task": "Task 6B — DNN-EdgeIIoT Feature Engineering and Open-Set Experimental Protocol Design",
+  "status": "COMPLETE (design only)",
+  "date": "2026-12-06",
+  "dataset": "datasets/DNN-EdgeIIoT/DNN-EdgeIIoT-dataset.csv",
+  "dataset_rows": 2219201,
+  "dataset_columns": 63,
+  "dataset_sha256": "1d3ef6c7cc22784a528a117f1158f5cad750273679437e18a39c360ee6b79fd7",
+  "source_of_truth": [
+    "experiments/dnn_edgeiiot_initial_audit/dataset_schema_report.json",
+    "experiments/dnn_edgeiiot_initial_audit/class_distribution_label.csv",
+    "experiments/dnn_edgeiiot_initial_audit/class_distribution_type.csv",
+    "experiments/dnn_edgeiiot_initial_audit/feature_statistics.csv",
+    "experiments/dnn_edgeiiot_initial_audit/compatibility_assessment.md",
+    "experiments/dnn_edgeiiot_initial_audit/verification_manifest.json",
+    "reports/task6a_dnn_edgeiiot_initial_audit.md",
+    "src/protoids/encoder.py",
+    "src/protoids/prototype_layer.py",
+    "src/protoids/protoids_model.py",
+    "src/protoids/training.py",
+    "src/protoids/test_open_set_metrics.py",
+    "src/preprocessing/edgeiiot_preprocessing.py"
+  ],
+  "deliverables": [
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/feature_inventory.csv",
+      "phase": 1,
+      "description": "Complete 63-column feature inventory with removal/retention category, evidence, reason, impact, and certainty"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/feature_selection_strategies.md",
+      "phase": 2,
+      "description": "Three feature-selection strategies (A conservative, B protocol-aware, C data-driven) with comparison and a recommended strategy"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/duplicate_handling_strategy.md",
+      "phase": 3,
+      "description": "Duplicate analysis (819 within-chunk, >=807 cross-chunk lower bound) and a group-aware, no-deletion duplicate policy"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/open_set_protocols.md",
+      "phase": 4,
+      "description": "Class taxonomy (15 Attack_type categories) and two open-set protocols (A: known normal+attacks + withheld attacks; B: multiple withheld families)"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/split_and_leakage_prevention.md",
+      "phase": 5,
+      "description": "Split design (group-aware stratified, time-aware conditional) and leakage-prevention checklist"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/protoids_adaptation_design.md",
+      "phase": 6,
+      "description": "ProtoIDS adaptation: input dimension, encoder, prototypes, loss, optimizer, threshold recalibration, artifact isolation"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/evaluation_protocol.md",
+      "phase": 7,
+      "description": "Evaluation plan: KRR/FAR definitions, metric suite, accuracy-insufficiency argument, cross-dataset comparison rules"
+    },
+    {
+      "path": "experiments/dnn_edgeiiot_protocol_design/design_manifest.json",
+      "phase": 8,
+      "description": "This manifest: deliverable inventory, source of truth, safety verification"
+    },
+    {
+      "path": "reports/task6b_dnn_edgeiiot_protocol_design.md",
+      "phase": 8,
+      "description": "Main report: executive summary, all eight phases, recommendations, limitations, verification checklist"
+    }
+  ],
+  "safety_verification": {
+    "original_csv_untouched": true,
+    "isolated_csv_untouched": true,
+    "no_training_performed": true,
+    "no_inference_performed": true,
+    "no_scaler_or_encoder_fitted": true,
+    "no_splits_generated": true,
+    "no_threshold_tuning_performed": true,
+    "no_source_code_modified": true,
+    "no_model_checkpoints_modified": true,
+    "no_existing_reports_modified": true,
+    "no_preprocessing_pipeline_created": true,
+    "deliverable_types": ["markdown", "json", "csv"]
+  },
+  "open_questions": [
+    "Final feature count depends on Strategy A/B/C adoption and verification of columns with schema/content mismatch (http.request.method, dns.qry.name.len)",
+    "Final N_known and withheld-family list depend on Protocol A/B adoption",
+    "frame.time parseability and continuity must be verified before time-aware splitting",
+    "Conflicting-label duplicate rows must be checked (read-only data-quality audit)",
+    "num_prototypes_per_class, learning rate, lambda_compact, and threshold percentile require a training experiment to validate"
+  ]
+}

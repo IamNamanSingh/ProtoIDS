@@ -1,0 +1,74 @@
+{
+  "task": "6G-X19",
+  "title": "SHA-256 integrity hashes for X19 deliverables",
+  "generated_at_utc": "2026-12-08T00:45:00Z",
+  "hash_algorithm": "SHA-256",
+  "hash_utility": "sha256sum (Git Bash)",
+  "note": "output_hashes.json is excluded from its own hash list (self-referential). All 15 deliverables plus the acquisition report were hashed after their final write; no deliverable was modified after hashing. No existing file was modified or deleted by this task.",
+  "deliverables": [
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_source_verification.csv",
+      "sha256": "2c2876c02cf2af4226e945b51e2927da464ac2fff32386f5bcad6f60043f9cf6"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_license_and_provenance.csv",
+      "sha256": "1bac90359d79e43eb14886cb02e56b79ef6fdf7c1ba721079185d822659d78e3"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_candidate_comparison.csv",
+      "sha256": "a08019357cbd3a1f3734df99ce7ff060efd1ab1768058e88aa84423e3f3d56e2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/download_inventory.csv",
+      "sha256": "757114407c31a35fda61d91522a67b650c38d9d83074b633597c8ca035122740"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/download_hashes.json",
+      "sha256": "e259cd7cdb7b583251cccfb72bb96efd739d2a5e982deddee82049f8de8326e1"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/extracted_file_inventory.csv",
+      "sha256": "defe592c711f42a56efd5f2b05e9c3896ddc34ca0b4527b53aa9d6fbbc8f214a"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_initial_audit.csv",
+      "sha256": "dde35436afe097117e9c11644080ce1d2bd2ba69475afad3a5b30252b7affb6d"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/class_distribution.csv",
+      "sha256": "86ac7c467e813d873d457a4e31e541031161b342a1b633f2de4f5014c20c0796"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/feature_quality_audit.csv",
+      "sha256": "d5722870cc16cce17f313e93b4396909dad384aac091efc28500647280b60b10"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/leakage_risk_assessment.csv",
+      "sha256": "592ba851b358aaddaed4681fdbd2262d4cefe9566dfb2c222816f352369ac1f4"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/cross_validation_feasibility.csv",
+      "sha256": "ed27337f1548bacc0a99b182954eef74b204095e5baa086df0b0f00fd69ca6a2"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/cross_dataset_compatibility.csv",
+      "sha256": "48f4aa3bf5806ca68308ece8d47d06ee611f438412d7f990feeca2be762db188"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/protoids_adaptation_requirements.csv",
+      "sha256": "fee7afa6a79a7fe5658e3902e7d23d0aa013386878ad6ff3555a21c9bcf36c96"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/acquisition_metadata.json",
+      "sha256": "37ff162547d1ea99827e702929e6eedf08328368c5be5660b25dda45aa7d87b3"
+    },
+    {
+      "path": "experiments/protoids_task6g_x19_dataset_discovery_acquisition/preservation_audit.json",
+      "sha256": "e064377d328ae8d2483e14db0263954ad19075c258b481a9ed1daf3c4ec6d748"
+    }
+  ],
+  "acquisition_report": {
+    "path": "reports/task6g_x19_additional_dataset_discovery_and_acquisition_report.md",
+    "sha256": "2cf3d083e2d8e9ce4a58d1132b465fbf600363c0a9e8033650189b9c2e242d29"
+  }
+}

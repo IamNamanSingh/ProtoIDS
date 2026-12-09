@@ -1,0 +1,58 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X21",
+  "role": "negative_value_investigation",
+  "status": "read-only_investigation_specification",
+  "source_of_truth": "datasets/additional_datasets/X-IIoTID/cleaning-report.json (section \"negative_predictor_values\") + README.txt (README line 45); X-IIoTID.parquet inspected read-only",
+  "distinction_from_missingness": "Negative values are separate from the \"-\"/\"?\"/\"'\"/\"#DIV/0!\" missing markers documented in xiiotid_missingness_investigation.json. These are actual negative numeric readings present after cleaning.",
+  "negative_predictor_values": {
+    "Std_system_time": 2,
+    "Std_iowait_time": 4,
+    "Avg_tps": 1,
+    "Std_tps": 1,
+    "Avg_wtps": 1,
+    "Std_wtps": 1,
+    "Std_ldavg_1": 12,
+    "Avg_num_Proc/s": 1,
+    "Std_num_proc/s": 1,
+    "Avg_num_cswch/s": 1,
+    "std_num_cswch/s": 1,
+    "total_rows_affected": 25,
+    "total_negative_cells": 25
+  },
+  "negative_value_magnitudes_observed": {
+    "Std_system_time": {"n": 2, "min": -0.199, "max": -0.199},
+    "Std_iowait_time": {"n": 4, "min": -0.498, "max": -0.0833},
+    "Avg_tps": {"n": 1, "min": -45.5, "max": -45.5},
+    "Std_tps": {"n": 1, "min": -19.15, "max": -19.15},
+    "Avg_wtps": {"n": 1, "min": -46.3, "max": -46.3},
+    "Std_wtps": {"n": 1, "min": -42.04, "max": -42.04},
+    "Std_ldavg_1": {"n": 12, "min": -0.164, "max": -0.00305},
+    "Avg_num_Proc/s": {"n": 1, "min": -11.9, "max": -11.9},
+    "Std_num_proc/s": {"n": 1, "min": -24.7, "max": -24.7},
+    "Avg_num_cswch/s": {"n": 1, "min": -861.4, "max": -861.4},
+    "std_num_cswch/s": {"n": 1, "min": -1918, "max": -1918}
+  },
+  "classification_assessment": {
+    "valid_measurement": false,
+    "rationale_physically_invalid": "Standard deviations, transaction/process rates and load averages are non-negative quantities by definition. Negative readings are physically implausible for these fields.",
+    "sentinel_value": "unconfirmed",
+    "rationale_sentinel_unconfirmed": "No documentation labels them as sentinels; magnitudes are irregular (e.g., -861.4, -1918 for cswch/s; -0.003 to -0.498 for time stds), not a uniform sentinel like -1 or -999.",
+    "parsing_artifact": "plausible",
+    "rationale_parsing_defect": "They appear only in host resource / rate columns (Std_*, tps, wtps, num_*, cswch/s, ldavg_1), suggesting a localized parsing or source instrument defect rather than a domain-valid negative.",
+    "invalid_record": "not classified as invalid",
+    "rationale_retained_as_is": "The README deliberately keeps them visible and does not drop or repair the rows. They are retained as-is."
+  },
+  "release_disposition": {
+    "declaration": "Not declared physically valid and not silently repaired (README line 45: \"This is structural cleanup, not a repair of the authors' measurement process.\")",
+    "retention": "Retained visible in the canonical release.",
+    "audit_trail": "Counts recorded in cleaning-report.json negative_predictor_values; no separate row-level audit table (unlike invalid-values.parquet for tokens)."
+  },
+  "recommended_preprocessing_handling": {
+    "option_1_robust_scaling_preferred": "Use a robust scaler / clip at zero or use absolute value applied identically across train/val/test, fit on known-train only. Document choice.",
+    "option_2_leave_as_null_like": "Treat the 25 cells as additional missingness (convert to null, impute fit-on-known-train). Justified if negative is deemed non-informative.",
+    "option_3_no_repair_acceptable": "Leave negatives as-is if the downstream model/scaler is robust; document that 25 cells are negative.",
+    "required_discipline": "Whatever handling is chosen MUST be fit on known-only train and applied identically to val/test. Never refit on val/test/unknown. Negative handling must be identical across splits.",
+    "verdict": "Not a blocker: only 25 cells across 820,834 (<<0.01%), confined to 11 std/rate columns, and the canonical release retains them. Policy must document handling rather than silently repair."
+  }
+}

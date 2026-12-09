@@ -1,0 +1,34 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X20",
+  "role": "cross_validation_protocol",
+  "status": "read-only_protocol_specification",
+  "group_aware_5fold_feasibility": {
+    "feasible": false,
+    "reason": "no native grouping key (no device/session/capture identifier in predictors; metadata identifiers excluded from model input per release policy)",
+    "closest_approximation": "predictor-vector-hash co-location (exact duplicate flow vectors stay in one split)",
+    "source_row_grouping": "requires release-policy approval before any use; metadata-only"
+  },
+  "recommended_split_strategy": "fixed stratified train/val/test split over known class2 classes with exact-duplicate-predictor-vector co-location and fixed RNG seed",
+  "split_procedure": {
+    "step1": "drop excluded class crypto-ransomware (n=458); set aside withheld unknown Weaponization (n=67260) -- never in train/scaler/prototype/val/threshold",
+    "step2": "build groups = sets of rows sharing an identical 59-column predictor vector; assign whole groups to splits",
+    "step3": "stratify by class2 across known classes (Normal, RDOS, Reconnaissance, Lateral_movement, Exfiltration, Tampering, C&C, Exploitation); recommended proportions 70% train / 15% val / 15% test (group-weighted)",
+    "step4": "fit scaler/encoder/imputer on known train only; compute prototypes from known-train embeddings only; calibrate frozen threshold tau on known-val min-distance (90th percentile reference method) only",
+    "step5": "evaluate once on test: known samples for KRR, withheld Weaponization samples for FAR",
+    "fixed_seed_required": true,
+    "document_split_assignments": true
+  },
+  "fold_count": "single fixed split (recommended); optional 5-fold stratified sensitivity over unique predictor vectors (descriptive only, withheld unknown excluded from all folds)",
+  "minimum_support": {
+    "smallest_known_class": "Exploitation (1133)",
+    "at_5fold": ">= ~226 samples per class per fold -- adequate",
+    "withheld_unknown": "Weaponization (67260) -- ample",
+    "excluded": "crypto-ransomware (458) below reliability floor -- excluded from both known and unknown roles"
+  },
+  "discipline": [
+    "no unknown-class rows in train/scaler/prototype/val/threshold",
+    "no test-set use in threshold or prototype selection",
+    "stop before test set: finalize pipeline on val, then consume test exactly once"
+  ]
+}

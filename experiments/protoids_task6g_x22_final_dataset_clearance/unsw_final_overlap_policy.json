@@ -1,0 +1,51 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X22",
+  "role": "final_overlap_policy",
+  "status": "read_only_policy_specification_no_dataset_created",
+  "source_of_truth": "unsw_overlap_multiplicity_audit.json; unsw_duplicate_policy.json; unsw_final_open_set_protocol.json; UNSW_NB15_training-set.parquet / UNSW_NB15_testing-set.parquet inspected read-only",
+  "overlap_reconfirmed": {
+    "unique_shared_hash_count": 1571,
+    "affected_train_rows": 48549,
+    "affected_train_pct": 27.6883,
+    "affected_test_rows": 18596,
+    "affected_test_pct": 22.5866,
+    "label_mismatches_on_shared_hashes": 0,
+    "interpretation": "cross-split near-duplicate leakage, not label noise; every overlapping exact row carries identical (label, attack_cat)"
+  },
+  "within_split_duplicates": {
+    "within_train_exact_dups_beyond_first": 78519,
+    "within_train_dup_pct": 44.7844,
+    "within_test_exact_dups_beyond_first": 32361,
+    "within_test_dup_pct": 39.3026,
+    "deduped_unique_test_rows": 49971
+  },
+  "training_side_duplicates": {
+    "excluded_at_experiment_time": true,
+    "handling": "remove cross-split-overlap rows from train (48,549 -> 126,792 remain), then remove ALL remaining DoS (8,319 -> 118,473 known-only train rows), then dedupe within train to train-unique",
+    "zero_dos_in_train": true,
+    "note": "deduplication is specified for experiment time; no cleaned dataset is created by this task"
+  },
+  "official_test_split": {
+    "locked_and_closed": true,
+    "consumed_exactly_once": true,
+    "metrics_reported": ["raw-test (82,332 rows)", "deduped-unique-test (49,971 rows)"],
+    "within_test_dups_retained": true,
+    "never_used_for_training_scaling_prototype_val_or_threshold": true
+  },
+  "withheld_unknown": {
+    "class": "DoS",
+    "train_rows_that_also_appear_in_test": 3945,
+    "test_rows_that_also_appear_in_train": 1350,
+    "policy": "because DoS is the withheld-unknown class, ALL DoS rows removed from train (not merely the 3,945 that overlap test); zero DoS in train/scaler/prototype/val/threshold",
+    "excluded_class": {"Worms": {"support": {"train": 130, "test": 44}, "reason": "n<500 reliability floor"}}
+  },
+  "validation_construction": {
+    "source": "stratified val carved from cleaned known-only train",
+    "fixed_seed_required": true,
+    "known_classes_only": true,
+    "test_never_contaminated": true,
+    "threshold_never_fit_on_test": true
+  },
+  "read_only_constraint": "No partition is created, no cleaned dataset is written, and no records are removed or modified by this specification."
+}

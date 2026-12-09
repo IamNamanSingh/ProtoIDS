@@ -1,0 +1,35 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X22",
+  "role": "authoritative_vs_mirror_comparison",
+  "status": "read_only_investigation_no_download_possible",
+  "authoritative_source": {
+    "publisher": "UNSW Sydney / UNSW Research",
+    "page": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "training_set_records_stated": 175341,
+    "testing_set_records_stated": 82332,
+    "stated_file_format": "CSV (UNSW_NB15_training-set.csv, UNSW_NB15_testing-set.csv)",
+    "download_host": "UNSW SharePoint (HTTP 403 auth required; download not performed)"
+  },
+  "local_mirror": {
+    "source": "Kaggle mirror (uploader dhoogla), URL not captured, license unverified",
+    "archive": "datasets/additional_datasets/UNSW-NB15/unswnb15.zip",
+    "archive_sha256": "3dadc85ef4b0f6545361476dd699b309b23abe32a94729dc8f3a68b3880d06fd",
+    "extracted_rows": {"training": 175341, "testing": 82332, "total": 257673},
+    "extracted_format": "Parquet (UNSW_NB15_training-set.parquet, UNSW_NB15_testing-set.parquet)",
+    "columns": 36
+  },
+  "comparison": {
+    "row_counts_match": true,
+    "row_count_assessment": "strong but not conclusive evidence of byte-identity to the authoritative release",
+    "byte_identity_confirmed": false,
+    "reason_byte_identity_unconfirmed": "authoritative re-download blocked by HTTP 403 (auth/SAML); cannot hash compare",
+    "format_difference": "authoritative stated CSV vs local Parquet (formatting-only difference if content identical; unverified)",
+    "substantive_difference_possible": "cannot be ruled out without authoritative download"
+  },
+  "conclusion": {
+    "mirror_verified": false,
+    "do_not_silently_treat_mirror_as_verified": true,
+    "condition_before_non_read_only_use": "re-download from authoritative UNSW SharePoint, capture source URL + license, and confirm the re-downloaded files match the local files (or at least the stated row counts / authoritative release) before any partitioning, training, inference or calibration"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "task": "6G-X19",
+  "title": "Preservation audit of prior artifacts during additional dataset discovery and acquisition",
+  "generated_at_utc": "2026-12-08T00:45:00Z",
+  "working_directory": "C:\\Users\\LENOVO\\Desktop\\workspace\\Capstone Project",
+  "restrictions_observed": [
+    "No training, fine-tuning, or inference",
+    "No calibration, threshold tuning, or feature-extraction modeling",
+    "No partitioning of either dataset (splits left exactly as released; UNSW-NB15 predefined train/test split untouched; X-IIoTID has no predefined split and none was constructed)",
+    "No source or configuration modifications",
+    "No modification, deletion, or overwrite of any Task 5B–5P or 6A–X18 artifact",
+    "No redistribution of datasets; both archive files preserved unmodified (x-iiotid.zip, unswnb15.zip)",
+    "No git operations or commits",
+    "CICIoT2023 artifacts frozen and untouched throughout",
+    "X19 writes are new files only: datasets/additional_datasets/{X-IIoTID,UNSW-NB15}/ and experiments/protoids_task6g_x19_dataset_discovery_acquisition/"
+  ],
+  "x19_writes_new_files_only": [
+    "datasets/additional_datasets/X-IIoTID/x-iiotid.zip (new acquisition)",
+    "datasets/additional_datasets/X-IIoTID/{README.txt, X-IIoTID.parquet, X-IIoTID-labels.parquet, X-IIoTID-metadata.parquet, cleaning-report.json, dropna-ab.parquet, invalid-values.parquet, missing-by-class.parquet} (extracted members)",
+    "datasets/additional_datasets/UNSW-NB15/unswnb15.zip (new acquisition)",
+    "datasets/additional_datasets/UNSW-NB15/{UNSW_NB15_training-set.parquet, UNSW_NB15_testing-set.parquet} (extracted members)",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_source_verification.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_license_and_provenance.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_candidate_comparison.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/download_inventory.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/download_hashes.json",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/extracted_file_inventory.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/dataset_initial_audit.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/class_distribution.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/feature_quality_audit.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/leakage_risk_assessment.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/cross_validation_feasibility.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/cross_dataset_compatibility.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/protoids_adaptation_requirements.csv",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/acquisition_metadata.json",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/preservation_audit.json",
+    "experiments/protoids_task6g_x19_dataset_discovery_acquisition/output_hashes.json",
+    "reports/task6g_x19_additional_dataset_discovery_and_acquisition_report.md"
+  ],
+  "integrity_check_failures": [],
+  "note": "No existing artifact was read, modified, deleted, or overwritten by X19. All X19 writes are new files under datasets/additional_datasets/ and experiments/protoids_task6g_x19_dataset_discovery_acquisition/. Per-deliverable SHA-256 manifest is recorded in output_hashes.json (the manifest excludes its own hash as self-referential)."
+}

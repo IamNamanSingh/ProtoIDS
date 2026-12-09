@@ -1,0 +1,48 @@
+{
+  "task": "6G-X21",
+  "role": "cross_dataset_final_compatibility",
+  "status": "read_only_analysis_specification",
+  "datasets": ["CICIoT2023 (Task 5 reference, frozen)", "X-IIoTID", "UNSW-NB15"],
+  "reassessment_of_x20_partial_compatibility": "CONFIRMED with additional X21 evidence.",
+  "feature_dimensions": {
+    "CICIoT2023": 41,
+    "X-IIoTID": 59,
+    "UNSW-NB15": 34
+  },
+  "feature_dimension_notes": {
+    "X-IIoTID": "59 raw predictors; leakage-safe retention is 54 after excluding 2 constant columns and 3 detector-output columns",
+    "UNSW-NB15": "34 predictors retained; release parquet clean (0 missing, 0 negatives, no constants)"
+  },
+  "feature_semantics_genuine_alignment": {
+    "aligned_subset": "Duration, bytes (src/dst/total), packets (src/dst), rates (packet rate, byte rate) — the small network-flow telemetry subset",
+    "alignment_quality": "Semantic overlap only; units, aggregation windows, and definitions are NOT identical across datasets (not a shared measurement schema).",
+    "x_iiotid_specific_not_shared": "18+ host/OS telemetry columns (Avg/Std user/nice/system/iowait/ideal/tps/rtps/wtps/ldavg_1/kbmemused/num_Proc/s/num_cswch/s) plus Protocol/Service/Conn_state — absent from UNSW-NB15 and CICIoT2023",
+    "unsw_nb15_specific_not_shared": "TCP-window/TCP-handshake fields (swin/stcpb/dtcpb/tcprtt/synack/ackdat/trans_depth/response_body_len/smean/dmean/is_ftp_login/ct_* connection-count features) — largely absent or different from X-IIoTID/CICIoT2023",
+    "ciciot2023_specific": "IoT-specific flow fields per Task 5 reference",
+    "conclusion": "No shared full feature set; not mergeable into one encoder input space without lossy harmonization."
+  },
+  "label_taxonomy": {
+    "CICIoT2023": "per Task 5 (IoT attack families; withheld unknown per Task 5)",
+    "X-IIoTID": "class2 (Normal, RDOS, Reconnaissance, Weaponization-withheld, Lateral_movement, Exfiltration, Tampering, C&C, Exploitation)",
+    "UNSW-NB15": "Normal + 8 known attack categories + DoS-withheld",
+    "shared_known_classes": "none (label taxonomies differ; no 1:1 class mapping)",
+    "withheld_unknown_classes": "differ across datasets (Weaponization vs DoS)"
+  },
+  "shared_feasible_experiment": "false — NOT DEFENSIBLE",
+  "justification": [
+    "No shared encoder input space (feature sets differ; only small network-flow subset semantically overlaps; units/definitions not identical)",
+    "Domains differ (IIoT host+network telemetry vs enterprise network flow vs IoT flow) -> domain shift inseparable from model quality",
+    "Label taxonomies differ -> no 1:1 class mapping; withheld-unknown classes differ",
+    "Encoder/prototypes/threshold are dataset-specific; cross-dataset evaluation conflates architecture, preprocessing-fit data, and domain"
+  ],
+  "defensible_alternative": "Independent per-dataset ProtoIDS evaluation (own encoder, own prototypes, own frozen threshold from own val), then a descriptive side-by-side comparison of KRR/FAR patterns (hypothesis-generating only).",
+  "guardrails": [
+    "Separate encoders, prototypes, thresholds per dataset",
+    "No shared prototypes across datasets",
+    "No merging/dedupe across datasets",
+    "No cross-dataset prototype reuse",
+    "No model selection using another dataset's results",
+    "No CICIoT2023 access (frozen; per standing instruction)"
+  ],
+  "recommendation": "Separate dataset-specific evaluations; cautious cross-dataset comparison rather than forced direct transfer."
+}

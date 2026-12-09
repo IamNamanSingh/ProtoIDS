@@ -1,0 +1,37 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X22",
+  "role": "final_experiment_protocol",
+  "status": "read_only_policy_specification_no_training",
+  "source_of_truth": "xiiotid_final_preprocessing_protocol.json; xiiotid_final_preprocessing_spec.json; xiiotid_final_split_spec.json; xiiotid_duplicate_label_conflicts.json; cleaning-report.json",
+  "method_reference": "ProtoIDS reference: encoder -> L2-normalized 32-D embedding, 3 L2 prototypes/known class, cosine distance d=1-z.p, class distance min over prototypes, logits=-16 x D_c, loss CE + 0.1*compactness, unknown class index 31 withheld from training/scaler/prototype/threshold, frozen threshold tau from known-val 90th-percentile min-distance, metrics KRR=FP/(FP+TN) on known, FAR=FN/(FN+TP) with unknown as positive",
+  "input_dimension": 54,
+  "features": "54 leakage-safe predictors of 59 raw (Bad_checksum, is_SYN_with_RST constants; anomaly_alert/OSSEC_alert/OSSEC_alert_level detector outputs; metadata identifiers/time excluded)",
+  "label_level": "class2",
+  "known_classes": ["Normal", "RDOS", "Reconnaissance", "Lateral _movement", "Exfiltration", "Tampering", "C&C", "Exploitation"],
+  "known_class_count": 8,
+  "withheld_unknown_class": "Weaponization",
+  "withheld_unknown_support": 67260,
+  "excluded_classes": {"crypto-ransomware": 458, "Fake_notification": 28},
+  "duplicate_handling": "predictor-vector co-location: all rows sharing an identical predictor vector assigned to ONE split; 4 conflicting-label groups (8 obs) preserved as label noise",
+  "preprocessing": "preserve nulls; optional imputer/missing-indicator/robust-negative handling fit on KNOWN-ONLY TRAIN only; scaler/encoder fit on known-train; never refit on val/test/unknown",
+  "split_policy": {
+    "predefined_split": false,
+    "procedure": "drop crypto-ransomware/Fake_notification; set aside Weaponization (test-only unknown); build predictor-vector co-location groups; stratify known classes 70% train / 15% val / 15% test group-weighted; fixed RNG seed documented; split assignments documented",
+    "unknown_in_test_only": true,
+    "stop_before_test": true
+  },
+  "responsibilities": {
+    "training": "known-only train; scaler/encoder/prototype fit on known-train",
+    "validation": "known-only val; threshold calibration (90th-percentile known-val min-distance) on val only",
+    "testing": "locked final test once: known samples for KRR + Weaponization unknown samples for FAR"
+  },
+  "metrics_and_reporting": {
+    "KRR": "FP/(FP+TN) on known test samples",
+    "FAR": "FN/(FN+TP) on withheld unknown test samples (Weaponization)",
+    "unknown_class_index": 31,
+    "val_gate": "val KRR < 0.100000 AND val FAR <= frozen 0.0139884 (CICIoT23 Task 5 reference gate)",
+    "stop_before_test_rule": "No threshold/prototype/model selection on test. Test consumed exactly once."
+  },
+  "read_only_constraint": "No partition created, no training, no inference, no calibration, no prototype initialization, no source/config change by this specification."
+}

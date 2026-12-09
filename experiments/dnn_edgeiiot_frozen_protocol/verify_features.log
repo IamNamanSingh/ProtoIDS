@@ -1,0 +1,96 @@
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,39) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,39) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,39) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,39) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,13,14,16,17,34,39,45,51,54,55) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,11,13,14,15,16,17,31) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6,11,13,14,15,16,17,31) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (6,11,13,14,15,16,17,31,32) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (2,3) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+C:\Users\LENOVO\Desktop\workspace\Capstone Project\experiments\dnn_edgeiiot_frozen_protocol\verify_features.py:34: DtypeWarning: Columns (3,6) have mixed types. Specify dtype option on import or set low_memory=False.
+  for chunk in pd.read_csv(CSV_PATH, chunksize=CHUNK, encoding="utf-8", on_bad_lines="skip"):
+Feature                      count      zero   zero%        min        max       mean    neg  missing   inf
+http.content_length        2219201   2174864   98.0%          0   8.37e+04       4.81      0        0     0
+   unique(sampled): [0.0, 1.0, 5.0, 12.0, 22.0, 36.0, 37.0, 38.0, 44.0, 57.0, 115.0, 273.0, 277.0, 280.0, 298.0, 301.0, 303.0, 307.0, 315.0, 714.0, 1155.0, 1404.0, 1415.0, 1465.0, 1824.0]
+tcp.len                    2219201   1563132   70.4%          0   6.52e+04        121      0        0     0
+   unique(sampled): [0.0, 2.0, 4.0, 12.0, 14.0, 25.0, 28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 35.0, 36.0, 41.0, 61.0, 62.0, 67.0, 81.0, 112.0, 262.0, 340.0, 540.0, 564.0]
+udp.time_delta             2219201   2216607   99.9%          0        529      0.354      0        0     0
+   unique(sampled): [0.0, 31.0, 97.0, 98.0, 99.0, 100.0, 101.0, 102.0, 103.0, 104.0, 105.0, 106.0, 107.0, 108.0, 109.0, 110.0, 111.0, 112.0, 113.0, 114.0, 115.0, 116.0, 117.0, 118.0, 119.0]
+dns.qry.qu                 2219201   2217129   99.9%          0   1.03e+03     0.0725      0        0     0
+   unique(sampled): [0.0, 15.0, 17.0, 21.0, 22.0, 37.0, 38.0, 70.0, 71.0, 95.0, 96.0, 120.0, 121.0, 166.0, 167.0, 197.0, 198.0, 243.0, 244.0, 268.0, 271.0, 325.0, 326.0, 342.0, 346.0]
+dns.retransmission         2219201   2217356   99.9%          0         28     0.0118      0        0     0
+   unique(sampled): [0.0, 1.0, 12.0, 28.0]
+mqtt.hdrflags              2219201   1887118   85.0%          0        224         12      0        0     0
+   unique(sampled): [0.0, 16.0, 32.0, 48.0, 224.0]
+mqtt.len                   2219201   1970133   88.8%          0         39       1.98      0        0     0
+   unique(sampled): [0.0, 2.0, 12.0, 39.0]
+mbtcp.len                  2219201   2219051  100.0%          0         27     0.0013      0        0     0
+   unique(sampled): [0.0, 5.0, 6.0, 9.0, 17.0, 19.0, 21.0, 27.0]
+
+--- Attack_label ---
+  0: 1,615,643
+  1: 603,558
+--- Attack_type ---
+  Normal: 1,615,643
+  DDoS_UDP: 121,568
+  DDoS_ICMP: 116,436
+  SQL_injection: 51,203
+  Password: 50,153
+  Vulnerability_scanner: 50,110
+  DDoS_TCP: 50,062
+  DDoS_HTTP: 49,911
+  Uploading: 37,634
+  Backdoor: 24,862
+  Port_Scanning: 22,564
+  XSS: 15,915
+  Ransomware: 10,925
+  MITM: 1,214
+  Fingerprinting: 1,001
+
+Rows where Attack_label consistency with Attack_type=='Normal' violated: 0
+Total rows accounted: 2,219,201
+
+Header position of recommended features:
+  http.content_length: index 12
+  tcp.len: index 30
+  udp.time_delta: index 37
+  dns.qry.qu: index 40
+  dns.retransmission: index 42
+  mqtt.hdrflags: index 48
+  mqtt.len: index 49
+  mbtcp.len: index 58

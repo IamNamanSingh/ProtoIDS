@@ -1,0 +1,49 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X21",
+  "role": "final_split_spec",
+  "status": "read_only_policy_specification_no_partition_created",
+  "source_of_truth": "xiiotid_duplicate_grouping_policy.json; xiiotid_final_preprocessing_spec.json; cleaning-report.json; class distribution from X20",
+  "predefined_split": false,
+  "note": "X-IIoTID ships as one table with no predefined train/val/test split. A split MUST be constructed and documented before any experiment.",
+  "excluded_classes_before_splitting": {
+    "crypto-ransomware": {"support": 458, "reason": "below n<500 reliability floor; extensive missingness"},
+    "Fake_notification": {"support": 28, "reason": "below n<500 reliability floor"}
+  },
+  "label_level": "class2",
+  "known_classes": ["Normal","RDOS","Reconnaissance","Lateral _movement","Exfiltration","Tampering","C&C","Exploitation"],
+  "known_class_count": 8,
+  "withheld_unknown_class": "Weaponization",
+  "withheld_unknown_support": 67260,
+  "withholding_rule": "Weaponization rows are excluded from train/scaler/prototype/val/threshold entirely; they appear ONLY in the held-out test set as the unknown (positive) class.",
+  "minimum_support": {
+    "smallest_known_class": "Exploitation (1,133)",
+    "at_5fold_floor": "~226 per class per fold",
+    "verdict": "adequate for open-set holdout"
+  },
+  "split_procedure": {
+    "step1": "Drop crypto-ransomware (458) and Fake_notification (28) from all roles.",
+    "step2": "Set aside all Weaponization rows (67,260) as test-only unknown; never in train/scaler/prototype/val/threshold.",
+    "step3": "Build groups = sets of rows sharing an identical 59-column predictor vector. Assign whole groups to one split (co-location rule).",
+    "step4": "Stratify the remaining known classes (Normal/RDOS/Reconnaissance/Lateral_movement/Exfiltration/Tampering/C&C/Exploitation) into train/val/test. Recommended proportions 70% train / 15% val / 15% test, group-weighted.",
+    "step5": "Fit scaler/encoder/imputer on known-only train; compute prototypes from known-train embeddings only; calibrate frozen threshold on known-val min-distance only.",
+    "step6": "Evaluate ONCE on test: known samples for KRR + Weaponization unknown samples for FAR.",
+    "fixed_seed": "Required. Document the exact RNG seed and split assignments.",
+    "document_split_assignments": true
+  },
+  "duplicate_co_location_in_split": {
+    "rule": "All rows sharing an identical predictor vector are assigned to the same split. Identical vectors never appear in both train and val/test.",
+    "groups_are_weighted": "Stratification weights a group by its row count so class proportions reflect duplicate multiplicity honestly."
+  },
+  "conflicting_label_duplicate_handling": {
+    "count": 8,
+    "disposition": "Preserved; not repaired. Documented as irreducible label noise. Co-location means a model may see both labels for the same vector at train time."
+  },
+  "group_aware_cv": {
+    "feasible": false,
+    "reason": "No native group key; predictor-vector co-location is the strongest available control.",
+    "optional_sensitivity": "5-fold stratified sensitivity on unique predictor vectors (descriptive only; Weaponization excluded from every fold)."
+  },
+  "stop_before_test_rule": "No threshold, prototype, or model selection on test. Test consumed exactly once after val-calibrated frozen pipeline.",
+  "read_only_constraint": "No partition is created by this specification. No records removed or modified."
+}

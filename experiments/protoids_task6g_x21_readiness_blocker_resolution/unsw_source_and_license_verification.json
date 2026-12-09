@@ -1,0 +1,64 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X21",
+  "role": "source_and_license_verification",
+  "status": "read_only_investigation_specification",
+  "local_files": {
+    "archive": "datasets/additional_datasets/UNSW-NB15/unswnb15.zip",
+    "archive_bytes": 12286680,
+    "archive_sha256": "3dadc85ef4b0f6545361476dd699b309b23abe32a94729dc8f3a68b3880d06fd",
+    "integrity_test": "PASS (unzip -t OK)",
+    "extracted_members": ["UNSW_NB15_training-set.parquet", "UNSW_NB15_testing-set.parquet"],
+    "rows": {"training": 175341, "testing": 82332, "total": 257673},
+    "columns": 36
+  },
+  "x19_acquisition_record": {
+    "source_recorded_as": "Kaggle mirror (official unsw.adfa.edu.au page returns no direct file listing; requires interactive SAML login — not performable)",
+    "source_url_recorded_as": "Kaggle mirror — URL not captured at download; Kaggle mirror license terms unverified",
+    "license_status_at_x19": "unverified (mirror page not fetched)",
+    "archive_sha256_matches_x19_manifest": true,
+    "prohibitions_observed": ["no redistribution; archive preserved unmodified; no commits; CICIoT2023 frozen"]
+  },
+  "authoritative_source": {
+    "publisher": "UNSW Sydney / UNSW Research",
+    "key_contact": "Associate Professor Nour Moustafa, UNSW Canberra",
+    "core_papers": "Nour Moustafa and Jill Slay",
+    "authoritative_page": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "verified_via": "WebFetch of research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "files_stated": ["UNSW-NB15_1.csv..4.csv", "UNSW-NB15_GT.csv", "UNSW-NB15_LIST_EVENTS.csv", "UNSW_NB15_training-set.csv", "UNSW_NB15_testing-set.csv"],
+    "total_records_stated": 2540044,
+    "training_set_records_stated": 175341,
+    "testing_set_records_stated": 82332,
+    "row_counts_match_local_parquet": true,
+    "download_host": "UNSW SharePoint (account z5025758_ad_unsw_edu_au)",
+    "authoritative_download_url": "https://unsw-my.sharepoint.com/:f:/g/personal/z5025758_ad_unsw_edu_au/EnuQZZn3XuNBjgfcUu4DIVMBLCHyoLHqOswirpOQifr1ag?e=gKWkLS"
+  },
+  "license_terms": {
+    "authoritative_license_statement": "Free use of the UNSW-NB15 dataset for academic research purposes is hereby granted in perpetuity.",
+    "source_of_statement": "research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "academic_research_use": "PERMITTED (in perpetuity) by the authoritative publisher",
+    "commercial_use": "Should be agreed by the authors",
+    "citation_requirement": "Users must cite five specified papers",
+    "redistribution_terms_beyond_citation": "not stated on the page"
+  },
+  "kaggle_mirror": {
+    "observed_uploader": "dhoogla (same account as X-IIoTID cleaning notebook)",
+    "license_displayed_on_mirror": "could not be fetched (Kaggle page is JavaScript-rendered; no license text captured)",
+    "mirror_license_verified": false,
+    "caveat_applied": "Do not assume a Kaggle mirror has the same license as the original dataset (per X21 instruction)."
+  },
+  "university_capstone_use_assessment": {
+    "permitted_by_authoritative_publisher": true,
+    "basis": "Authoritative UNSW Research page grants free academic research use in perpetuity; a university capstone is academic research.",
+    "residual_uncertainty": "The LOCAL files were obtained via an unverified Kaggle mirror; the exact mirror download URL and mirror license were not captured at acquisition; we cannot prove the local parquet files are byte-identical to the authoritative release (row counts match exactly, which is strong but not conclusive evidence of identity).",
+    "condition_before_non_read_only_use": "Re-download from the authoritative UNSW SharePoint URL, capture and record the source URL + license, and confirm the re-downloaded files match the local files (or at least the stated row counts/authoritative release) before any partitioning, training, inference or calibration."
+  },
+  "verification_summary": {
+    "publisher_identified": true,
+    "authoritative_source_confirmed": true,
+    "academic_use_permitted": true,
+    "local_mirror_provenance_fully_verified": false,
+    "local_files_match_authoritative_row_counts": true,
+    "overall": "PARTIALLY_VERIFIED — adequate for academic-capstone intent with an explicit confirmation condition; mirror-provenance gap documented."
+  }
+}

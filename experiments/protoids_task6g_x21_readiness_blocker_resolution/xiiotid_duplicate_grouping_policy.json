@@ -1,0 +1,51 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X21",
+  "role": "duplicate_grouping_policy",
+  "status": "read-only_investigation_specification",
+  "source_of_truth": "datasets/additional_datasets/X-IIoTID/cleaning-report.json + README.txt (README lines 43-44); X-IIoTID.parquet inspected read-only",
+  "duplicate_counts": {
+    "source_exact_duplicate_rows_beyond_first": 6222,
+    "repeated_predictor_rows_beyond_first": 119689,
+    "repeated_predictor_pct_of_rows": 14.58
+  },
+  "source_vs_predictor_duplicate_discrepancy_explained": {
+    "explanation": "Source-level exact duplicates (6,222) consider the full source record including identifiers; predictor-level repeated vectors (119,689) consider only the 59 predictors. Identical flow vectors recur across different source files / identifier fields, so source-unique rows can share an identical predictor vector. Therefore source-row grouping would split identical predictor vectors across partitions; predictor-vector co-location is the correct leak-control grouping key.",
+    "implication": "Group-aware splitting MUST co-locate all rows sharing an identical 59-column predictor vector in the same split. Source Row (metadata, unique) is NOT a reliable grouping key for leak control because identical flows carry different identifiers."
+  },
+  "conflicting_label_duplicates": {
+    "count": 8,
+    "description": "Eight observations share identical predictor vectors but have contradictory labels at all three class resolutions (class1, class2, class3).",
+    "disposition": "Labels preserved as-is (no repair). These are irreducible label noise at the duplicate-vector level; co-location training will necessarily expose the model to both labels for the same vector.",
+    "impact": "Minimal absolute count (8 of 820,834); documented, not removed."
+  },
+  "grouping_key_candidates": {
+    "candidate_1": {
+      "key": "exact 59-column predictor vector hash",
+      "feasible": true,
+      "coverage": "rows sharing an identical predictor vector (119,689 beyond first)",
+      "purpose": "leak control: identical vectors must not appear in both train and val/test"
+    },
+    "candidate_2": {
+      "key": "Source Row (metadata)",
+      "feasible": false,
+      "reason": "Source Row is unique per observation (820,834 unique). Grouping on it is equivalent to random row assignment and does not co-locate identical flows. Metadata (IP/port/timestamp) is excluded from predictors per release policy.",
+      "allowed_use": "documentation/traceability only, requires release-policy approval if ever used"
+    },
+    "candidate_3": {
+      "key": "class2 label stratum",
+      "feasible": true,
+      "purpose": "stratification for class balance across train/val/test"
+    }
+  },
+  "recommended_duplicate_policy": {
+    "deduplication": "NONE applied to the canonical release. Rows retained, including source duplicates and repeated predictor vectors.",
+    "reason": "Retaining avoids assuming duplicates are accidental copies rather than repeated observations (README line 43). Complete-case / dedup changes class coverage and distribution.",
+    "split_co_location_rule": "When constructing train/val/test, assign whole groups = all rows sharing an identical 59-column predictor vector to a single split. Never split identical predictor vectors across train/val/test.",
+    "effect_on_split_sizes": "Group-weighted stratification; effective unique-vector count < 820,834; val/test sizes computed after co-location."
+  },
+  "group_aware_cv_feasibility": {
+    "feasible": false,
+    "reason": "No native group key (no device/session/capture identifier in predictors; metadata identifiers excluded from predictors). Closest approximation is predictor-vector co-location. Group-aware 5-fold CV on a semantic group is not expressible from predictors alone."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "6G-X22",
+  "role": "authoritative_source_verification",
+  "status": "read_only_investigation_acquisition_attempted_blocked_by_auth",
+  "local_files": {
+    "archive": "datasets/additional_datasets/UNSW-NB15/unswnb15.zip",
+    "archive_bytes": 12286680,
+    "archive_sha256": "3dadc85ef4b0f6545361476dd699b309b23abe32a94729dc8f3a68b3880d06fd",
+    "integrity_test": "PASS",
+    "extracted_members": ["UNSW_NB15_training-set.parquet", "UNSW_NB15_testing-set.parquet"],
+    "rows": {"training": 175341, "testing": 82332, "total": 257673},
+    "columns": 36,
+    "source_recorded_as": "Kaggle mirror (uploader dhoogla); mirror URL not captured at download; Kaggle mirror license unverified"
+  },
+  "authoritative_source": {
+    "publisher": "UNSW Sydney / UNSW Research",
+    "key_contact": "Associate Professor Nour Moustafa, UNSW Canberra",
+    "core_papers": "Nour Moustafa and Jill Slay",
+    "authoritative_page": "https://research.unsw.edu.au/projects/unsw-nb15-dataset (accessible, HTTP 200)",
+    "files_stated": ["UNSW-NB15_1.csv..4.csv", "UNSW-NB15_GT.csv", "UNSW-NB15_LIST_EVENTS.csv", "UNSW_NB15_training-set.csv", "UNSW_NB15_testing-set.csv"],
+    "training_set_records_stated": 175341,
+    "testing_set_records_stated": 82332,
+    "row_counts_match_local_parquet": true,
+    "download_host": "UNSW SharePoint (account z5025758_ad_unsw_edu_au)"
+  },
+  "license_terms": {
+    "authoritative_license_statement": "Free use of the UNSW-NB15 dataset for academic research purposes is hereby granted in perpetuity.",
+    "source_of_statement": "research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "academic_research_use": "PERMITTED (in perpetuity) by the authoritative publisher; a university capstone is academic research",
+    "commercial_use": "Should be agreed by the authors",
+    "citation_requirement": "Users must cite five specified papers"
+  },
+  "kaggle_mirror": {
+    "observed_uploader": "dhoogla",
+    "license_displayed_on_mirror": "could not be fetched (Kaggle page JavaScript-rendered; no license text captured)",
+    "mirror_license_verified": false,
+    "caveat": "Do not assume a Kaggle mirror has the same license as the original dataset"
+  },
+  "authoritative_reacquisition_attempt": {
+    "attempted": true,
+    "requested_files": ["UNSW_NB15_training-set.csv", "UNSW_NB15_testing-set.csv"],
+    "source_url": "https://unsw-my.sharepoint.com/:f:/g/personal/z5025758_ad_unsw_edu_au/EnuQZZn3XuNBjgfcUu4DIVMBLCHyoLHqOswirpOQifr1ag?e=gKWkLS",
+    "result": "HTTP 403 Forbidden (auth/SAML required); download NOT performed; no files added",
+    "timestamp_utc": "2026-12-08T00:00:00Z",
+    "disk_headroom_note": "~0.6 GB above the 30 GB free-disk floor; no large download feasible in any case"
+  },
+  "conclusion": {
+    "usage_license_resolved": true,
+    "local_file_byte_identity_to_authoritative_release": "unconfirmed (SharePoint re-download blocked by auth; row-count match only)",
+    "clearance_implication": "Usage permission is resolved (academic, in perpetuity). Local provenance remains a documented limitation, not a usage-permission block. Do not silently treat the Kaggle mirror as verified."
+  }
+}

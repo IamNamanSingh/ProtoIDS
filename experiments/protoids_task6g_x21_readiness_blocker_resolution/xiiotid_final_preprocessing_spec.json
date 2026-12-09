@@ -1,0 +1,47 @@
+{
+  "dataset": "X-IIoTID",
+  "task": "6G-X21",
+  "role": "final_preprocessing_spec",
+  "status": "read_only_policy_specification_no_fitting",
+  "source_of_truth": "xiiotid_missingness_investigation.json; xiiotid_negative_value_investigation.json; xiiotid_duplicate_grouping_policy.json; cleaning-report.json; README.txt",
+  "excluded_predictors_with_reason": {
+    "Bad_checksum": "constant column",
+    "is_SYN_with_RST": "constant column",
+    "anomaly_alert": "third-party detector output (independent-detector shortcut)",
+    "OSSEC_alert": "third-party detector output (independent-detector shortcut)",
+    "OSSEC_alert_level": "third-party detector output (independent-detector shortcut)",
+    "metadata_columns": "Source File, Source Row, Date, Timestamp, Scr_IP, Scr_port, Des_IP, Des_port, Timestamp Numeric (identifiers/time excluded from predictors per release policy)"
+  },
+  "leakage_safe_predictor_count": 54,
+  "flagged_not_auto_excluded": {
+    "high_missingness_ge_18_pct_impute_train_only_or_drop": ["Scr_bytes","Des_bytes","total_bytes","paket_rate","byte_rate","Scr_bytes_ratio","Des_bytes_ratio","Scr_pkts","Scr_ip_bytes","Des_pkts","Des_ip_bytes","total_packet","Scr_packts_ratio","Des_pkts_ratio"],
+    "negative_value_structural_artifacts": ["Std_system_time","Std_iowait_time","Avg_tps","Std_tps","Avg_wtps","Std_wtps","Std_ldavg_1","Avg_num_Proc/s","Std_num_proc/s","Avg_num_cswch/s","std_num_cswch/s"]
+  },
+  "missing_value_policy": {
+    "primary_policy": "preserve_nulls (canonical release policy). No imputation applied to the release.",
+    "model_input_imputation": "If the encoder requires complete inputs, fit a SimpleImputer (strategy documented, e.g. median) on KNOWN-ONLY TRAIN and apply the SAME transform to val/test. Do NOT fit on val/test/unknown.",
+    "imputation_scope": "fit on known-only train statistics only; identical statistics reused for val/test; never recompute per split.",
+    "alternative_feature_subset": "Optionally select a compatible feature subset avoiding high-missingness columns (>=18%) as a sensitivity experiment, documented separately.",
+    "missingness_indicator": "Optional missing-indicator columns may be added as a sensitivity experiment; fit/transform discipline identical to imputation.",
+    "not_allowed": "dropna / complete-case deletion as primary policy (distorts class distribution: crypto-ransomware 95.4% dropped, Fake_notification 100% dropped, RDOS 45.5% dropped); fill-nulls-with-zero; imputer fit on val/test/unknown."
+  },
+  "negative_value_policy": {
+    "disposition": "retain as-is; do not silently repair.",
+    "options": "(1) robust scaling / clip-at-zero fit on known train; (2) treat as missingness and impute fit on known train; (3) leave as-is with documentation.",
+    "required_discipline": "chosen handling fit on known-only train, identical transform to val/test; documented."
+  },
+  "categorical_encoding_policy": {
+    "columns": "Protocol, Service (category dtypes)",
+    "discipline": "encoder (e.g., OneHotEncoder / OrdinalEncoder) fit on KNOWN-ONLY TRAIN categories; unknown categories in val/test mapped to a reserved \"unknown\" handle or dropped, never re-fit.",
+    "not_allowed": "fit encoder on val/test/unknown."
+  },
+  "scaling_policy": {
+    "discipline": "StandardScaler / RobustScaler fit on KNOWN-ONLY TRAIN; n_samples_seen_ = known-train count. Same transform applied to val/test. Never refit on val/test/unknown.",
+    "scaler_leakage_prohibition": "val/test/unknown data must never contribute to mean/variance."
+  },
+  "class_exclusion_for_model_training": {
+    "crypto-ransomware": {"support": 458, "reason": "n<500 reliability floor; near-total missingness of packet/byte metrics (95.4% drop under complete-case)"},
+    "Fake_notification": {"support": 28, "reason": "n<500; lacks ALL host resource measurements (100% drop under complete-case)"}
+  },
+  "read_only_constraint": "No fit, no scaler, no imputer, no encoder is instantiated or persisted. This is a policy specification only."
+}
