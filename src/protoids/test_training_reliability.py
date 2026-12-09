@@ -121,5 +121,5 @@ def test_resume_continues_epoch_numbering(tmp_path):
                           checkpoint_dir=str(other), start_epoch=state['start_epoch'],
                           best_val_loss=state['best_val_loss'], optimizer=opt, scheduler=sched)
     assert len(hist['val_loss']) == 1
-    saved = torch.load(other / 'best_model.pth', map_location='cpu', weights_only=False)
+    saved = torch.load(other / 'last.pth', map_location='cpu', weights_only=False)
     assert saved['epoch'] == state['start_epoch']

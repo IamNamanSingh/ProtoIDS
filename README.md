@@ -163,6 +163,16 @@ The X-IIoTID license question from X22 remains open and is now the gating
 decision — see `docs/STATUS.md`. Branch `protoids-handoff-docs` is the merged
 line (this README's docs + the X-IIoTID work); `main`/`protoids-next` mirror it.
 
+### Update: handoff branches consolidated (Dec 2026)
+
+`protoids-handoff-docs` and `protoids-x24-handoff` are merged into `main`. The
+latter supplied the previously missing `src/protoids/dnn_edgeiiot/` implementation,
+its 79-test suite (all passing), X15/X16 verification records, and the full
+X17–X22 protocol/clearance set. DNN-EdgeIIoT itself stays dropped (class collapse);
+the code is kept for the record. `test_open_set_metrics.py` has been rewritten
+(it was referenced but never uploaded). One line of history now: `main` =
+`protoids-next` = `protoids-handoff-docs` = `protoids-x24-handoff` content.
+
 ## How to continue development
 
 1. Read `README.md`, `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md`.

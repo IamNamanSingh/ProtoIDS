@@ -38,7 +38,8 @@ We keep our protocol; the difference is documented in `docs/WORKLOG.md`.
 |---|---|---|
 | `main` | this work | X-IIoTID pipeline, multiseed/ablation/noise harnesses, Colab SSH tooling, Task 5D.2 reliability port |
 | `protoids-next` | same as `main` | mirror of `main` (this line) |
-| `protoids-handoff-docs` | `a1711f9` | **Naman's line — leave separate.** 6 handoff docs + Task 5D.2 source (already ported to `main` as `8132405`). References code not in git: `src/protoids/dnn_edgeiiot/`, both test files, X-series deliverables |
+| `protoids-handoff-docs` | merged | Naman's handoff line. Merged into `main`; his 6 docs now carry addendums recording the X-IIoTID override and current state. |
+| `protoids-x24-handoff` | merged | Naman's Dec 9 branch: DNN-EdgeIIoT impl + 79 tests, X-series records, debugging guide. Merged into `main` — the previously missing files now exist in git. |
 | `protoids-edgeiiot` | `97f4821` | untouched |
 | `protoids-merge` | `86901a5` | untouched |
 | `archive/protoids-next-e6cadb3` | `e6cadb3` | Ashvin's pre-rewrite line, preserved |
@@ -84,10 +85,10 @@ ashvin-to`). If it resolves to `b4ldw1nN`, pushes to upstream return 403.
 ## Open items
 
 - [x] X-IIoTID license decision — taken: use the public Kaggle release, no permission sought (see above)
-- [ ] Merge `protoids-handoff-docs` docs (updated), stop keeping 3 lines
+- [x] Merge `protoids-handoff-docs` + `protoids-x24-handoff` into `main` (one line; experiment_log.json union-merged, 20 entries, no ID overlap)
 - [ ] Apply ablation finding: simplified encoder (no dropout/BN/fc2) at 25
       epochs — validate at 6 seeds across all 3 protocols before adopting
-- [ ] `test_open_set_metrics.py` still missing (referenced by Naman's docs)
+- [x] `test_open_set_metrics.py` rewritten (12/12 with reliability suite); DNN-EdgeIIoT suite present and 79/79 green
 - [ ] UNSW-NB15: authoritative re-download (SharePoint 403) + byte-identity
       check before any use
 - [ ] Colab results already mirrored to `colab/` — keep that habit
