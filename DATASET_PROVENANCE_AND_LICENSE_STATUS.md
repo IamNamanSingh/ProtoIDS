@@ -109,3 +109,7 @@ C: free ≈ 30.6 GB vs. 30 GB working floor (~0.6 GB headroom after `.venv_repro
 | DNN-EdgeIIoT (Edge-IIoTset) | resolved (Task 6F synthetic) | cleared / synthetic only | diagnostic, not benchmark |
 | X-IIoTID | UNRESOLVED | **BLOCKED** | Kaggle license unknown; author repo no LICENSE; CloudStor unreachable; no publisher-hosted release |
 | UNSW-NB15 | resolved academically (UNSW publisher) | CLEARED WITH LIMITATIONS | Kaggle-mirror byte-identity unconfirmed (SharePoint 403); mirror license unverified |
+
+## 8. Remote-force-update caution (Task 6G-X24 finding)
+
+Remote branch `origin/protoids-next` was force-updated after preflight to commit `1b2c62e`, which adds X-IIoTID experiment artifacts (multiseed/ablation results, pipeline + loader, downloader, training scripts, `results/documented/X-IIoTID/*`) not present in the cleared local record. Remote presence of experiment outputs is NOT license clearance: the X-IIoTID BLOCKED verdict stands ("a dataset with unresolved usage permissions must not be cleared merely because its data files are technically readable"). No X-IIoTID remote changes were merged, overwritten, deleted, or silently accepted in this publication; the handoff was published on a new dedicated branch (`protoids-x24-handoff`) containing only the vetted file set. Do not re-baseline or sync against `1b2c62e` without explicit approval and license resolution.
