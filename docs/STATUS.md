@@ -12,9 +12,9 @@
   `protoids-x24-handoff`) but kept for the record only. Do not present as a benchmark.
 - **X-IIoTID** — active dataset. See license decision below.
 - **UNSW-NB15** — downloaded (Kaggle `mrwellsdavid/unsw-nb15`, 4 part files
-  md5-verified vs Zenodo), loader built, first run done: **AUROC 0.5195 on
-  withheld DoS — fails Naman's gate** (KRR 0.1495 > 0.10, FAR 0.809 ≫ 0.01399).
-  Designed-protocol variant (unsw_designed, deduped) built but not yet run.
+  md5-verified vs Zenodo), loader built, two runs done: ours AUROC 0.5195;
+  designed-protocol (deduped) AUROC **0.81–0.83** — the first was largely a
+  feature/protocol artefact. Still fails Naman's gate (FAR 0.44–0.58 ≫ 0.01399).
 
 ## X-IIoTID license — decision taken (Ashvin, Dec 2026)
 
@@ -92,13 +92,14 @@ ashvin-to`). If it resolves to `b4ldw1nN`, pushes to upstream return 403.
 - [x] Merge `protoids-handoff-docs` + `protoids-x24-handoff` into `main` (one line; experiment_log.json union-merged, 20 entries, no ID overlap)
 - [x] Simplified encoder (no dropout/BN/fc2) validated: P3 beats P0 paired on
       AUROC/AUPR/unknown-F1 at 25ep (18 pairs) and 50ep (9 pairs); applied to
-      `encoder.py`. K re-validation on the simplified model running (kval lanes).
+      `encoder.py`. K re-validated on P3 (108 cells): **all configs paired-
+      indistinguishable** — frozen choice K=3/dim32/25ep.
 - [x] `test_open_set_metrics.py` rewritten (12/12 with reliability suite); DNN-EdgeIIoT suite present and 79/79 green
 - [x] UNSW-NB15 downloaded from Kaggle; all 4 part files md5-match Zenodo's
       published values (byte-identity confirmed by hash, not by SharePoint,
       which returned 403). Note the partition filenames in that archive are
       swapped vs row counts (training-set file holds 82,332 rows) — loader
       uses files by content.
-- [ ] UNSW designed-protocol run (`unsw_designed` split, deduped) — decides
-      whether the 0.52 AUROC is a feature/protocol artefact or real
+- [x] UNSW designed-protocol run done: AUROC 0.52 → 0.81–0.83 with deduped
+      split (protocol artefact confirmed); still fails the gate, known acc drops
 - [ ] Colab results already mirrored to `colab/` — keep that habit

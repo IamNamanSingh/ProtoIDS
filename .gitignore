@@ -104,3 +104,6 @@ colab/logs/
 
 # Per-trial epoch checkpoints from ablation runs
 experiments/results/*/checkpoints/
+
+# Per-trial epoch checkpoints
+experiments/results/*/checkpoints/

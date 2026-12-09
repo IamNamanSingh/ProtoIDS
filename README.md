@@ -2,6 +2,27 @@
 
 **Prototype-Based Open-Set IoT Intrusion Detection**
 
+## 📑 Presentation index — tap to jump
+
+| # | Document | What it answers |
+|---|---|---|
+| 1 | [**Results**](docs/RESULTS.md) | What we measured: K sweep, component ablation, epoch curve, threshold sweep |
+| 2 | [**Ablation report**](colab/REPORT.md) | Per-phase deltas P0→P8, P3 verdict, epoch curve |
+| 3 | [**P3 verdict**](experiments/results/p3_verdict/REPORT.md) | Paired P3 vs P0 at 25ep + 50ep, threshold percentiles |
+| 4 | [**Status**](docs/STATUS.md) | Where we are: datasets, branches, remotes, rules, open items |
+| 5 | [**Worklog**](docs/WORKLOG.md) | How we got here, including retracted claims |
+| 6 | [**Cross-validation**](results/documented/X-IIoTID/CROSS_VALIDATION.md) | X-IIoTID under 3 withholding protocols |
+| 7 | [**Handoff**](COLLABORATOR_HANDOFF.md) | Naman's original handoff (with Dec 2026 addendum) |
+| 8 | [**Experiment status**](EXPERIMENT_STATUS.md) | Task-by-task ledger 5B–X24 (with addendum) |
+| 9 | [**Next steps**](NEXT_STEPS_FOR_COLLABORATOR.md) | Phased plan (with addendum) |
+| 10 | [**Dataset provenance & licence**](DATASET_PROVENANCE_AND_LICENSE_STATUS.md) | Per-dataset clearance verdicts |
+| 11 | [**Reproducibility**](REPRODUCIBILITY.md) | Environment, pinned deps, safe test commands |
+| 12 | [**Publication audit**](reports/github_collaborator_handoff_publication_audit.md) | Pre-push audit trail |
+| 13 | [**Publication manifest**](PUBLICATION_MANIFEST.json) | Machine-readable publishable file set + hashes |
+| 14 | [**DNN-EdgeIIoT debugging guide**](DNN_EDGEIIOT_DEBUGGING_GUIDE.md) | Why the secondary dataset was dropped |
+
+**Jump to:** [Datasets](#primary-and-secondary-datasets) · [Completed experiments](#completed-experiments) · [Findings](#current-scientific-findings) · [Install](#installation) · [Tests](#how-to-run-safe-synthetic-tests) · [Reports](#where-to-find-reports-and-evidence) · [Status](#current-project-status) · [Continue](#how-to-continue-development) · [Git rules](#git-collaboration)
+
 ## What ProtoIDS is
 
 ProtoIDS is an experimental deep-learning approach for IoT/IIoT intrusion detection. Traditional classifiers draw boundaries between known attack classes, which causes them to confidently misclassify unseen / zero-day attacks as "normal" or some known attack type.
@@ -9,7 +30,7 @@ ProtoIDS is an experimental deep-learning approach for IoT/IIoT intrusion detect
 ProtoIDS solves this by learning **prototypes** — representative embeddings of known network behaviors. At inference, an input's embedding is compared (cosine distance) to the learned prototypes. If it is too far from every known-class prototype, it is flagged as **UNKNOWN** rather than being forced into a known class. This is **open-set recognition**: the model can reject attacks it was never trained on.
 
 ### Reference ProtoIDS method
-- Encoder: `input_dim -> 128 -> BatchNorm -> ReLU -> Dropout -> 64 -> ReLU -> embedding_dim -> L2-normalize` (embedding_dim = 32)
+- Encoder: `input_dim -> 128 -> ReLU -> embedding_dim -> L2-normalize` — **simplified after ablation** (dropout/BatchNorm/fc2 removed; see [Results](docs/RESULTS.md)). Originally: `128 -> BatchNorm -> Dropout -> 64 -> ReLU`.
 - Prototypes: `num_prototypes` L2-normalized prototypes per known class
 - Class distance: cosine distance `d = 1 - z.p` to the nearest prototype of each class; final class distance = min over prototypes
 - Logits: `-16 x D_c`
@@ -21,17 +42,19 @@ ProtoIDS solves this by learning **prototypes** — representative embeddings of
 
 ```
 Capstone Project/
-├── README.md                      # this file
-├── COLLABORATOR_HANDOFF.md        # detailed notes for the next developer
-├── DNN_EDGEIIOT_DEBUGGING_GUIDE.md  # DNN-EdgeIIoT inspection/repair guide (Task 6G-X24)
-├── EXPERIMENT_STATUS.md           # task-by-task completion status (5B–5P, 6A–6F, 6G, X1–X24)
-├── NEXT_STEPS_FOR_COLLABORATOR.md # prioritized plan for continuing development
-├── DATASET_PROVENANCE_AND_LICENSE_STATUS.md  # dataset clearance & license status
-├── REPRODUCIBILITY.md             # environment, dependencies, safe test commands
+├── [README.md](README.md)                      # this file
+├── [COLLABORATOR_HANDOFF.md](COLLABORATOR_HANDOFF.md)        # detailed notes for the next developer
+├── [DNN_EDGEIIOT_DEBUGGING_GUIDE.md](DNN_EDGEIIOT_DEBUGGING_GUIDE.md)  # DNN-EdgeIIoT inspection/repair guide (Task 6G-X24)
+├── [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md)           # task-by-task completion status (5B–5P, 6A–6F, 6G, X1–X24)
+├── [NEXT_STEPS_FOR_COLLABORATOR.md](NEXT_STEPS_FOR_COLLABORATOR.md) # prioritized plan for continuing development
+├── [DATASET_PROVENANCE_AND_LICENSE_STATUS.md](DATASET_PROVENANCE_AND_LICENSE_STATUS.md)  # dataset clearance & license status
+├── [REPRODUCIBILITY.md](REPRODUCIBILITY.md)             # environment, dependencies, safe test commands
+├── [docs/](docs/)                         # OUR docs: RESULTS · STATUS · WORKLOG
+├── [colab/REPORT.md](colab/REPORT.md)         # ablation report (mirrored)
 ├── requirements.txt               # pinned Python dependencies
-├── .gitignore
-├── HANDOVER.md                    # legacy developer handoff
-├── PUBLICATION_MANIFEST.json      # Task 6G-X24 publication manifest (include/exclude + hashes)
+├── [.gitignore](.gitignore)
+├── [HANDOVER.md](HANDOVER.md)                    # legacy developer handoff
+├── [PUBLICATION_MANIFEST.json](PUBLICATION_MANIFEST.json)      # Task 6G-X24 publication manifest (include/exclude + hashes)
 ├── src/
 │   ├── baselines/                 # closed-set baselines (RF, GB, MLP) + ablation
 │   ├── preprocessing/             # CICIoT2023 / Edge-IIoTset preprocessing pipelines
@@ -63,7 +86,7 @@ Capstone Project/
 └── results/                       # baseline results and manifests (tracked)
 ```
 
-**NOT tracked (intentionally):** raw datasets, Kaggle/UNSW archives, `.venv*`, large processed training memmaps/parquet (e.g. `experiments/reproducibility_2026_12_05/`), model checkpoints, temp/scratch logs. See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` and `COLLABORATOR_HANDOFF.md`.
+**NOT tracked (intentionally):** raw datasets, Kaggle/UNSW archives, `.venv*`, large processed training memmaps/parquet (e.g. `experiments/reproducibility_2026_12_05/`), model checkpoints, temp/scratch logs. See [DATASET_PROVENANCE_AND_LICENSE_STATUS.md](DATASET_PROVENANCE_AND_LICENSE_STATUS.md) and [COLLABORATOR_HANDOFF.md](COLLABORATOR_HANDOFF.md).
 
 ## Primary and secondary datasets
 
@@ -71,10 +94,10 @@ Capstone Project/
 |---|---|---|---|---|
 | CICIoT2023 | Primary experiment | 31 known + 3 withheld | Frozen / ready | Baseline open-set results recorded; test set locked |
 | DNN-EdgeIIoT (Edge-IIoTset) | Secondary diagnostic | 12 known + unknown Uploading | Exploratory | Class collapse observed; not a second benchmark |
-| X-IIoTID | Active (Ashvin's line) | 19 `class1` → 16 known + 3 withheld (s1) / disjoint (s2) / 3 families (fam) | **In use** | License: public Kaggle release used by collaborator decision, overriding Naman's X22 BLOCKED verdict — see `docs/STATUS.md`. Full multiseed + ablation results in `docs/RESULTS.md`. |
+| X-IIoTID | Active (Ashvin's line) | 19 `class1` → 16 known + 3 withheld (s1) / disjoint (s2) / 3 families (fam) | **In use** | License: public Kaggle release used by collaborator decision, overriding Naman's X22 BLOCKED verdict — see [STATUS](docs/STATUS.md). Full multiseed + ablation results in [RESULTS](docs/RESULTS.md). |
 | UNSW-NB15 | Candidate additional dataset | 8 known + DoS withheld | Cleared w/ limitations | Academic use permitted. Kaggle mirror (`mrwellsdavid/unsw-nb15`) downloaded, all 4 part files md5-verified against Zenodo's published values. First run: AUROC 0.52 on withheld DoS — fails the Task 5 gate, not yet pursued further. |
 
-See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and conditions.
+See [DATASET_PROVENANCE_AND_LICENSE_STATUS.md](DATASET_PROVENANCE_AND_LICENSE_STATUS.md) for the full clearance table and conditions.
 
 ## Completed experiments
 
@@ -88,7 +111,7 @@ See `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` for the full clearance table and 
 
 - CICIoT2023 primary experiment is scientifically ready under its defined protocol; prototype movement reduced known-rejection rate modestly with FAR unchanged.
 - DNN-EdgeIIoT is a diagnostic secondary study — four of twelve known classes had zero F1 in one recorded validation diagnostic; no threshold calibration or test evaluation was performed. **Do not present it as a successful second benchmark.**
-- X-IIoTID: Naman's X22 audit marked it BLOCKED (license unresolved); the collaborator (Ashvin) explicitly rejected that verdict and ran it anyway from the public Kaggle release — see `docs/STATUS.md`. UNSW-NB15: academic permission confirmed by the authoritative publisher (UNSW Sydney, in perpetuity); Kaggle-mirror copy now downloaded and md5-verified against Zenodo's published values for all four part files, though not re-downloaded from the authoritative SharePoint.
+- X-IIoTID: Naman's X22 audit marked it BLOCKED (license unresolved); the collaborator (Ashvin) explicitly rejected that verdict and ran it anyway from the public Kaggle release — see [STATUS](docs/STATUS.md). UNSW-NB15: academic permission confirmed by the authoritative publisher (UNSW Sydney, in perpetuity); Kaggle-mirror copy now downloaded and md5-verified against Zenodo's published values for all four part files, though not re-downloaded from the authoritative SharePoint.
 
 ## Installation
 
@@ -120,37 +143,38 @@ python -m pytest src/protoids/test_training_reliability.py -q
 python -m pytest tests/dnn_edgeiiot/ -q
 ```
 
-These are CPU-safe and quick. Full training on the real datasets is **not** a casual operation and must not be run without explicit approval (see `NEXT_STEPS_FOR_COLLABORATOR.md`).
+These are CPU-safe and quick. Full training on the real datasets is **not** a casual operation and must not be run without explicit approval (see [NEXT_STEPS_FOR_COLLABORATOR.md](NEXT_STEPS_FOR_COLLABORATOR.md)).
 
 ## Where to find reports and evidence
 
-- **`docs/RESULTS.md`** — measured results (K sweep, component ablation, epoch curve). Read this first.
-- **`docs/STATUS.md`** — current state, branches, remotes, environment, standing rules, open items.
-- **`docs/WORKLOG.md`** — condensed history, including retracted claims.
-- **`colab/REPORT.md`** — ablation report (mirrored copy in `experiments/results/ablation_phase_report/`).
-- `reports/` — all experiment reports (Tasks 5B–5P, 6A–6G, X17–X22)
-- `reports/figures/` — SVG figures
-- `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md` — state inventory (with Dec 2026 addendums)
-- `reports/github_collaborator_handoff_publication_audit.md` — this publication's audit
-- `PUBLICATION_MANIFEST.json` — Task 6G-X24 publication manifest (include/exclude lists + hashes)
+- **[`docs/RESULTS.md`](docs/RESULTS.md)** — measured results (K sweep, component ablation, epoch curve, threshold sweep). **Read this first.**
+- **[`docs/STATUS.md`](docs/STATUS.md)** — current state, branches, remotes, environment, standing rules, open items.
+- **[`docs/WORKLOG.md`](docs/WORKLOG.md)** — condensed history, including retracted claims.
+- **[`colab/REPORT.md`](colab/REPORT.md)** — ablation report (mirrored copy in [`experiments/results/ablation_phase_report/`](experiments/results/ablation_phase_report/)).
+- **[`experiments/results/p3_verdict/REPORT.md`](experiments/results/p3_verdict/REPORT.md)** — paired P3-vs-P0 verdict at 25ep and 50ep.
+- **[`results/documented/X-IIoTID/CROSS_VALIDATION.md`](results/documented/X-IIoTID/CROSS_VALIDATION.md)** — X-IIoTID across 3 withholding protocols.
+- [`reports/`](reports/) — all experiment reports (Tasks 5B–5P, 6A–6G, X17–X22). Figures live with their consolidation artifacts, e.g. [`reports/ProtoIDS_Final_Experimental_Consolidation.md`](reports/ProtoIDS_Final_Experimental_Consolidation.md).
+- [COLLABORATOR_HANDOFF.md](COLLABORATOR_HANDOFF.md), [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md) — state inventory (with Dec 2026 addendums)
+- [reports/github_collaborator_handoff_publication_audit.md](reports/github_collaborator_handoff_publication_audit.md) — this publication's audit
+- [PUBLICATION_MANIFEST.json](PUBLICATION_MANIFEST.json) — Task 6G-X24 publication manifest (include/exclude lists + hashes)
 
 ## Dataset acquisition restrictions
 
 - **CICIoT2023:** existing frozen primary experiment; do not modify.
 - **DNN-EdgeIIoT:** dropped (see below); do not re-download raw PCAP.
-- **X-IIoTID:** Naman's X22 verdict was BLOCKED (license unresolved). **Overridden by Ashvin (Dec 2026):** the public Kaggle release is used like any other open Kaggle dataset — train, publish, cite authors. His `DATASET_PROVENANCE_AND_LICENSE_STATUS.md` keeps the original verdict for the record; `docs/STATUS.md` records the override.
+- **X-IIoTID:** Naman's X22 verdict was BLOCKED (license unresolved). **Overridden by Ashvin (Dec 2026):** the public Kaggle release is used like any other open Kaggle dataset — train, publish, cite authors. His [DATASET_PROVENANCE_AND_LICENSE_STATUS.md](DATASET_PROVENANCE_AND_LICENSE_STATUS.md) keeps the original verdict for the record; [docs/STATUS.md](docs/STATUS.md) records the override.
 - **UNSW-NB15:** academic research use permitted by the authoritative publisher (UNSW Sydney, in perpetuity). Kaggle mirror (`mrwellsdavid/unsw-nb15`) downloaded by the user; all four part files md5-verified against Zenodo's published values (byte-identity confirmed by hash, not by authoritative SharePoint re-download, which returned 403 earlier). Note: the partition filenames in that archive are swapped relative to row counts — loader uses files by content.
 
 ## Current project status
 
-ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22, and the collaborator handoff publication is complete through Task 6G-X24. **Since then (Ashvin, Dec 2026):** X23 was executed at the collaborator's direction — X-IIoTID multiseed + cumulative ablation complete, UNSW-NB15 downloaded and given a first run (AUROC 0.52 on withheld DoS; fails its gate), DNN-EdgeIIoT dropped, and the handoff branches consolidated into one line. Details: `docs/RESULTS.md`, `docs/STATUS.md`.
+ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22, and the collaborator handoff publication is complete through Task 6G-X24. **Since then (Ashvin, Dec 2026):** X23 was executed at the collaborator's direction — X-IIoTID multiseed + cumulative ablation complete, UNSW-NB15 downloaded and given a first run (AUROC 0.52 on withheld DoS; fails its gate), DNN-EdgeIIoT dropped, and the handoff branches consolidated into one line. Details: [RESULTS](docs/RESULTS.md), [STATUS](docs/STATUS.md).
 
 ### Update: X-IIoTID multiseed + ablation (Ashvin, Dec 2026)
 
 X-IIoTID **has been run** by the collaborator under the true open-set protocol
 (scaler fitted on known-train only, withheld classes absent from training),
-with multi-seed paired comparisons — see `docs/RESULTS.md` and
-`docs/STATUS.md`. Headlines, all paired across 3 withholding protocols × 6 seeds:
+with multi-seed paired comparisons — see [RESULTS](docs/RESULTS.md) and
+[STATUS](docs/STATUS.md). Headlines, all paired across 3 withholding protocols × 6 seeds:
 
 - Run-to-run noise is large: **AUROC sd ≈ 0.05–0.07 within one config**, so
   single-run config gaps below ~0.10 are indistinguishable from noise.
@@ -180,9 +204,9 @@ the code is kept for the record. `test_open_set_metrics.py` has been rewritten
 
 ## How to continue development
 
-1. Read `README.md`, `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md`.
-2. Set up the environment per `REPRODUCIBILITY.md`; run the safe synthetic tests above.
-3. Resolve dataset permissions (`NEXT_STEPS_FOR_COLLABORATOR.md` Phase 2) before any additional dataset work.
+1. Read [README.md](README.md), [COLLABORATOR_HANDOFF.md](COLLABORATOR_HANDOFF.md), [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md).
+2. Set up the environment per [REPRODUCIBILITY.md](REPRODUCIBILITY.md); run the safe synthetic tests above.
+3. Resolve dataset permissions ([NEXT_STEPS_FOR_COLLABORATOR.md](NEXT_STEPS_FOR_COLLABORATOR.md) Phase 2) before any additional dataset work.
 4. Decide on additional experiments vs. finalizing the capstone report (Phases 3–5).
 
 ## Git collaboration
@@ -191,3 +215,7 @@ the code is kept for the record. `test_open_set_metrics.py` has been rewritten
 - **Consolidated (Dec 2026):** `protoids-handoff-docs` and `protoids-x24-handoff` were merged into `main`; all four branch names now point at the same merged history. The earlier note that `protoids-next` was force-updated to `1b2c62e` with X-IIoTID artifacts is superseded — that work is now reviewed, tested, and documented in `docs/RESULTS.md`.
 - Do not force-push; do not overwrite remote history; do not delete historical artifacts.
 - Ask before running long CPU experiments or starting new tasks (X23 requires explicit approval).
+- **Branch state (Dec 2026):** `main` = `protoids-next` = `protoids-handoff-docs` =
+  `protoids-x24-handoff` — one merged line. Push target is `upstream`
+  (`IamNamanSingh/ProtoIDS`) as the `ashvin-to` collaborator; `backup`
+  (`b4ldw1nN`) is read-only. See [STATUS](docs/STATUS.md).

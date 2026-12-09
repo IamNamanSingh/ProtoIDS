@@ -1,0 +1,30 @@
+{
+  "multiclass": {
+    "label_to_int": {
+      "Analysis": 0,
+      "Backdoor": 1,
+      "Exploits": 2,
+      "Fuzzers": 3,
+      "Generic": 4,
+      "Normal": 5,
+      "Reconnaissance": 6,
+      "Shellcode": 7,
+      "Worms": 8
+    }
+  },
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Normal",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "withheld_classes": [
+    "DoS"
+  ],
+  "unknown_class_index": 9
+}

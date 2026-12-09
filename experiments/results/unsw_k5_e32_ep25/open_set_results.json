@@ -1,0 +1,18 @@
+{
+  "known_accuracy": 0.8985691573926868,
+  "known_macro_f1": 0.4920088367696519,
+  "known_recall": 0.48944936445067483,
+  "unknown_precision": 0.0,
+  "unknown_recall": 0.0,
+  "unknown_f1": 0.0,
+  "far": 0.0,
+  "fdr": 1.0,
+  "krr": 0.10003270378546317,
+  "auc_roc": NaN,
+  "auc_pr": 0.0,
+  "threshold": 0.06213725358247757,
+  "known_samples_correctly_accepted": 22015,
+  "known_samples_rejected_as_unknown": 2447,
+  "unknown_samples_correctly_rejected": 0,
+  "unknown_samples_incorrectly_accepted": 0
+}

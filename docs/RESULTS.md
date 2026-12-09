@@ -9,10 +9,13 @@
 
 ## TL;DR
 
-- **K=5, dim 64** is the only config significantly better than the K=3/dim32
-  incumbent — on **AUPR only** (+0.056 ± 0.029). AUROC and unknown-F1 are
-  indistinguishable for every K/dim combination tested.
-- **K=1 is significantly worse** than K=3 on AUPR (−0.056…−0.075) and unknown-F1.
+- **On the simplified (P3) encoder, K and embedding dimension no longer
+  matter:** every config is paired-indistinguishable from k3_e32 on AUROC and
+  AUPR (108 cells). Keep K=3/dim32 — simplest, no measurable loss.
+- **On the old encoder** (superseded table below), K=5/dim64 was the only
+  config significantly better than the incumbent, on AUPR only (+0.056 ± 0.029),
+  and K=1 was significantly worse. That K effect **does not survive** the
+  encoder simplification — it was partly an artefact of the larger model.
 - **L2 normalization is the load-bearing component** (−0.202 AUROC when removed).
   Dropout, BatchNorm, the second hidden layer, and KMeans init are removable
   for free — removing fc2 actually *helps*.
@@ -36,6 +39,26 @@ Local K=1/K=3 (`experiments/results/multiseed`), Colab K=5
 
 Paired = same protocol + same seed, so shared variance cancels. "n.s." =
 95% CI of the mean difference includes zero.
+
+### K re-validation on the simplified P3 encoder (108 cells)
+
+Same grid, encoder now P3 (no dropout/BatchNorm/fc2), 25 epochs.
+**Every config is paired-indistinguishable from k3_e32 on both AUROC and
+AUPR** — the K/dim differences measured on the old encoder vanish once the
+encoder is simplified. Absolute levels are higher across the board
+(AUROC 0.88–0.90 vs 0.81–0.84 on the old encoder).
+
+| config | n | AUROC mean±sd | AUPR | UnkF1 | paired ΔAUROC | paired ΔAUPR |
+|---|---|---|---|---|---|---|
+| k1_e32 | 18 | 0.886 ± 0.040 | 0.531 | 0.465 | −0.010 (n.s.) | −0.022 (n.s.) |
+| k1_e64 | 18 | 0.890 ± 0.036 | 0.519 | 0.458 | −0.006 (n.s.) | −0.034 (n.s.) |
+| **k3_e32** | 18 | **0.896 ± 0.041** | **0.553** | **0.476** | — incumbent | — |
+| k3_e64 | 18 | 0.898 ± 0.046 | 0.555 | 0.477 | +0.001 (n.s.) | +0.002 (n.s.) |
+| k5_e32 | 18 | 0.892 ± 0.042 | 0.552 | 0.466 | −0.004 (n.s.) | −0.001 (n.s.) |
+| k5_e64 | 18 | 0.880 ± 0.069 | 0.549 | 0.462 | −0.017 (n.s.) | −0.004 (n.s.) |
+
+**Frozen choice: K=3, dim 32, P3 encoder, 25 epochs.** cells in
+`experiments/results/p3_kval_{s1,s2,fam}/`.
 
 ## Component ablation (cumulative removal, P0→P8)
 
@@ -79,7 +102,8 @@ P3 (dropout + BatchNorm + fc2 removed) vs P0, paired by protocol×seed:
 Positive on every protocol (s1 +0.056, s2 +0.030, fam +0.026 AUROC at 25ep;
 15/18 seeds improved). **Adopted:** `encoder.py` is now the P3 form
 (one hidden layer, 15,040 params vs 25,760). K re-validation on the simplified
-model is in progress (`experiments/results/p3_kval_*`).
+model is complete (`experiments/results/p3_kval_*`, 108 cells): all configs
+paired-indistinguishable — frozen choice K=3/dim32/25ep.
 
 ### Threshold percentile sensitivity (test, pooled cells, P3)
 
@@ -104,7 +128,8 @@ Keep: fc1, L2 normalization, compactness loss, learnable prototypes,
 KMeans init is optional. Drop or simplify: dropout, BatchNorm, fc2.
 A single-hidden-layer encoder at 25 epochs is as good as or better than the
 current two-layer design, and cheaper. **Done:** `encoder.py` simplified to P3;
-headline config is now K=5/dim64 pending the kval re-validation.
+headline config frozen at **K=3, dim 32, 25 epochs** after kval showed no
+significant K/dim effect on the simplified model.
 
 ## Retracted claims (do not cite)
 
@@ -113,7 +138,7 @@ headline config is now K=5/dim64 pending the kval re-validation.
 - "K=1 beats K=3" — false under paired multi-seed testing; K=1 is worse.
 - Any single-run AUROC/AUPR figure from the earlier 18-config sweep.
 
-## UNSW-NB15 (first run, designed protocol not yet followed)
+## UNSW-NB15
 
 Downloaded from Kaggle (`mrwellsdavid/unsw-nb15`); all four part files
 md5-identical to Zenodo's published values. Note the partition filenames in
@@ -131,8 +156,23 @@ that archive are swapped vs row counts — loader uses files by content.
 
 Near chance: DoS flows sit inside the known distribution in this feature
 space. Fails Naman's gate (KRR < 0.10, FAR ≤ 0.01399) by a wide margin.
-Designed-protocol loader (34 features, dedupe) is built
-(`src/protoids/unsw_designed.py`) but not yet run — see `docs/STATUS.md`.
+
+**Designed-protocol run** (`src/protoids/unsw_designed.py`: deduped split,
+83,778 train rows, same 194 one-hot features) — the 0.52 was largely a
+feature/protocol artefact:
+
+| protocol | test AUROC | AUPR | UnkF1 | Known acc |
+|---|---|---|---|---|
+| ours (194 feat, no dedupe) | 0.5195 | 0.0607 | 0.0944 | 0.8548 |
+| designed P0 (mean, 3 seeds) | 0.8116 | 0.1313 | 0.2150 | 0.7940 |
+| designed P3 (mean, 3 seeds) | 0.8250 | 0.1502 | 0.2519 | 0.7797 |
+
+Still fails the gate (FAR 0.44–0.58 ≫ 0.01399) and known accuracy drops, so
+UNSW remains a hard, weakly-separable dataset — but it is not hopeless, and
+the honest finding is that protocol/feature choices swing AUROC by 0.3 here,
+consistent with the X-IIoTID protocol sensitivity. Known-recall caveat:
+macro-recall 0.47 in the first run indicates several known classes are barely
+learned, independent of the unknown-detection problem.
 
 ## Where the evidence lives
 
