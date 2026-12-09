@@ -134,6 +134,28 @@ These are CPU-safe and quick. Full training on the real datasets is **not** a ca
 
 ProtoIDS core implementation + CICIoT2023 primary experiments are complete through Task 6G-X22. No experiment execution (training/inference/calibration/evaluation) occurred in X22 or X23. The next developer should not start X23 (dataset experiments on X-IIoTID/UNSW-NB15) until explicit user approval and dataset clearance conditions are met.
 
+### Update: X-IIoTID multiseed + ablation (Ashvin, Dec 2026)
+
+X-IIoTID **has been run** by the collaborator under the true open-set protocol
+(scaler fitted on known-train only, withheld classes absent from training),
+with multi-seed paired comparisons — see `docs/RESULTS.md` and
+`docs/STATUS.md`. Headlines, all paired across 3 withholding protocols × 6 seeds:
+
+- Run-to-run noise is large: **AUROC sd ≈ 0.05–0.07 within one config**, so
+  single-run config gaps below ~0.10 are indistinguishable from noise.
+- **k5_e64** is the only config significantly better than the k3_e32 incumbent,
+  and only on AUPR (+0.056 ± 0.029). K=1 is significantly worse on AUPR/unknown-F1.
+- **25 epochs is optimal** (10 → 0.811, 25 → 0.850, 50 → 0.837 AUROC).
+- Cumulative ablation (P0→P8): **L2 normalization is load-bearing** (−0.202 AUROC),
+  then fc1, learnable prototypes, compactness. Dropout, BatchNorm, and the second
+  hidden layer are removable for free — P3 (those removed) beats the full model.
+- Known accuracy stays ≈ 0.98 across every ablation; architecture choices move
+  open-set separation, not closed-set accuracy.
+
+The X-IIoTID license question from X22 remains open and is now the gating
+decision — see `docs/STATUS.md`. Branch `protoids-handoff-docs` is the merged
+line (this README's docs + the X-IIoTID work); `main`/`protoids-next` mirror it.
+
 ## How to continue development
 
 1. Read `README.md`, `COLLABORATOR_HANDOFF.md`, `EXPERIMENT_STATUS.md`.
